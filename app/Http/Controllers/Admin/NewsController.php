@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Validator;
 use Exception;
 use App\Helpers\StorageHelper;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 class NewsController extends Controller
 {
     public $path;

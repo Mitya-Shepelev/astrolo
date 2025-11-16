@@ -15,7 +15,9 @@ use App\Models\User;
 use Exception;
 
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class AuthController extends Controller
 {

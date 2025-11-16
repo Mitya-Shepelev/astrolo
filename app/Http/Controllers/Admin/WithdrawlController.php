@@ -15,7 +15,9 @@ use Exception;
 use PDF;
 
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class WithdrawlController extends Controller
 {

@@ -13,8 +13,12 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-define('DESTINATIONPATH', 'public/storage/images/');
-define('LOGINPATH', '/admin/login');
+               if (!defined('DESTINATIONPATH')) {
+    define('DESTINATIONPATH', 'public/storage/images/');
+               }
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class AstroMallController extends Controller
 {

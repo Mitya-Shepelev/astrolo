@@ -20,7 +20,9 @@ use Illuminate\Support\Str;
 use PDF;
 use Response;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class MasterAiChatBotController extends Controller
 {

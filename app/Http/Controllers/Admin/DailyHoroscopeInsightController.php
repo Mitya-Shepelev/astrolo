@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\Storage;
 use Exception;
 
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 class DailyHoroScopeInsightController extends Controller
 {
     public function getDailyHoroscopeInsight(Request $request)

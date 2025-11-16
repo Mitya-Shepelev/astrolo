@@ -18,7 +18,9 @@ use Exception;
 use App\Helpers\StorageHelper;
 
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class TeamRoleController extends Controller
 {

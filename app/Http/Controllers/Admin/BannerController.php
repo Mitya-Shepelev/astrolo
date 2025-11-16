@@ -13,7 +13,9 @@ use App\Models\AdminModel\Banner;
 use Carbon\Carbon;
 use App\Helpers\StorageHelper;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class BannerController extends Controller
 {

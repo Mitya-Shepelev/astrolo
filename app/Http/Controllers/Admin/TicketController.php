@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\services\OneSignalService;
 
-define('NOTIFICATIONDESC', 'Notification for customer support status update');
+                if (!defined('NOTIFICATIONDESC')) {
+    define('NOTIFICATIONDESC', 'Notification for customer support status update');
+                }
 
 class TicketController extends Controller
 {

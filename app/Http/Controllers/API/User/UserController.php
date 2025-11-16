@@ -30,7 +30,9 @@ use App\Helpers\StorageHelper;
 
 
 
-define('DESTINATIONPATH', 'public/storage/images/');
+               if (!defined('DESTINATIONPATH')) {
+    define('DESTINATIONPATH', 'public/storage/images/');
+               }
 
 class UserController extends Controller
 {

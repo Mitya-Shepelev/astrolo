@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\AdminModel\HelpSupport;
 use App\Models\AdminModel\HelpSupportQuation;
 use Illuminate\Support\Facades\DB;
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 class HelpSupportController extends Controller
 {
     public function addHelpSupport(Request $request)
