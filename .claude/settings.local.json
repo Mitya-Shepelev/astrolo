@@ -9,7 +9,11 @@
       "Bash(composer update:*)",
       "Bash(composer remove:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(tee:*)",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(composer dump-autoload:*)"
     ],
     "deny": [],
     "ask": []

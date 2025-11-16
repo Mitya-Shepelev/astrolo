@@ -1,0 +1,15 @@
+[32mLoading composer repositories with package information[39m
+[30;43mDependency monolog/monolog is also a root requirement. Package has not been listed as an update argument, so keeping locked at old version. Use --with-all-dependencies (-W) to include root dependencies.[39;49m
+[32mUpdating dependencies[39m
+[37;41mYour requirements could not be resolved to an installable set of packages.[39;49m
+
+  Problem 1
+    - Root composer.json requires google/cloud 0.197.0 (exact version match: 0.197.0 or 0.197.0.0), found google/cloud[v0.197.0] but the package is fixed to v0.230.0 (lock file version) by a partial update and that version does not match. Make sure you list it as an argument for the update command.
+  Problem 2
+    - Root composer.json requires guzzlehttp/psr7 ^1.9, found guzzlehttp/psr7[1.9.0, 1.9.1] but the package is fixed to 2.8.0 (lock file version) by a partial update and that version does not match. Make sure you list it as an argument for the update command.
+  Problem 3
+    - Root composer.json requires kreait/firebase-php 7.0.3 (exact version match: 7.0.3 or 7.0.3.0), found kreait/firebase-php[7.0.3] but the package is fixed to 7.10.0 (lock file version) by a partial update and that version does not match. Make sure you list it as an argument for the update command.
+  Problem 4
+    - Root composer.json requires kreait/laravel-firebase 5.1.0 (exact version match: 5.1.0 or 5.1.0.0), found kreait/laravel-firebase[5.1.0] but the package is fixed to 5.8.0 (lock file version) by a partial update and that version does not match. Make sure you list it as an argument for the update command.
+
+Use the option --with-all-dependencies (-W) to allow upgrades, downgrades and removals for packages currently locked to specific versions.
