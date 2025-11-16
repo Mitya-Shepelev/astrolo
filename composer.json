@@ -13,7 +13,6 @@
         "grpc/grpc": "^1.38",
         "guzzlehttp/guzzle": "^7.6",
         "guzzlehttp/psr7": "^1.9",
-        "illuminate/support": "10.0",
         "instamojo/instamojo-php": "^0.4.0",
         "iyzico/iyzipay-php": "~2.0.51",
         "kreait/firebase-php": "7.0.3",
@@ -36,7 +35,6 @@
         "stripe/stripe-php": "~10.12.1",
         "taylanunutmaz/agora-token-builder": "^1.1",
         "theafolayan/100ms-laravel": "^1.1",
-        "tymon/jwt-auth": "^2.0",
         "wixel/gump": "^2.0.0",
         "yabacon/paystack-php": "^2.2",
         "yasserbelhimer/agora-access-token-generator": "^1.0"

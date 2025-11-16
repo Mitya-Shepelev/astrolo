@@ -12,7 +12,7 @@ use App\Models\UserModel\UserWallet;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use App\Models\AstrologerModel\Astrologer;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Str;
 use App\Models\UserModel\CallRequest;
 

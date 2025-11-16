@@ -21,7 +21,7 @@ use App\Models\Horosign;
 use App\Models\WebHomeFaq;
 use App\Models\UserModel\UserDeviceDetail;
 use Illuminate\Support\Facades\Cache;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use App\Models\AstrologerModel\AstrologerCategory;
 use App\Models\UserModel\UserWallet;
 use App\Models\PujaCategory;
