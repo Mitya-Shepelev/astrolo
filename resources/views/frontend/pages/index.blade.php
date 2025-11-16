@@ -4,12 +4,10 @@
 @php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-->get();
+session()->get();
 
 
-use Symfony\Component\HttpFoundation\Session\Session;
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 
 @endphp
 
@@ -577,8 +575,7 @@ $(document).ready(function() {
 
             @php
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             @endphp
 
 

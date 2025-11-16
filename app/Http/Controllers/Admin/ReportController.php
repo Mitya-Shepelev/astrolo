@@ -101,7 +101,7 @@ public function addReportApi(Request $req)
             $reportTypeCount = $reportType->count();
             $reportType->skip($paginationStart);
             $reportType->take($this->limit);
-            $reports = $reportType->get();
+            $reports = $reportTypesession()->get();
             $totalPages = (int) ceil($reportTypeCount / $this->limit);
             $totalRecords = $reportTypeCount;
             $start = ($this->limit * ($page - 1)) + 1;
@@ -241,7 +241,7 @@ public function editReportApi(Request $req)
                 $start = ($this->limit * ($page - 1)) + 1;
                 $end = min($this->limit * $page, $totalRecords);
 
-                $exotelHistory = $exotel->skip($paginationStart)->take($this->limit)->get();
+                $exotelHistory = $exotel->skip($paginationStart)->take($this->limit)session()->get();
 
                 return view('pages.exotel-reports', compact('exotelHistory', 'searchString', 'totalPages', 'totalRecords', 'start', 'end', 'page'));
             } else {

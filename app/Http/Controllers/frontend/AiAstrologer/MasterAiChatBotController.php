@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Auth;
 use DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 use App\Models\User;
 use Carbon\Carbon;
@@ -51,14 +50,14 @@ class MasterAiChatBotController extends Controller
                 })
                 ->where('type','master')
                 ->orderBy('id','DESC')
-                ->get();
+                session()->get();
 
                 $totalRecords = $aiAstrologers->count();
                 // Calculate total pages
                 $totalPages = ceil($totalRecords / $this->limit);
                 // Adjust page number if it exceeds total pages
                 $page = min($page, $totalPages);
-                //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)->get();
+                //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)session()->get();
                 $aiAstrologers = $aiAstrologers->forPage($page, $this->limit);
                 // Calculate start and end records for the current page
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -196,8 +195,7 @@ class MasterAiChatBotController extends Controller
         if (authcheck()) {
             $userId=authcheck()['id'];
             // $getsystemflag  = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                 'token' => $token,
                 ])->json();
@@ -233,8 +231,7 @@ class MasterAiChatBotController extends Controller
             if (authcheck()) {
                 $userId=authcheck()['id'];
                 // $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-                $session = new Session();
-                $token = $session->get('token');
+                $token = session()->get('token');
                 $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();

@@ -7,7 +7,6 @@ use App\Models\AdminModel\SystemFlag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Product;
 use Illuminate\Support\Facades\DB;
 
@@ -66,11 +65,11 @@ class ProductController extends Controller
         ->select('astromall_products.*', 'product_categories.name as productCategory')
         ->first();
         // dd($getproductdetails);
-        $productfaq=DB::table('product_details')->where('astromallProductId',$getproductdetails->id)->get();
+        $productfaq=DB::table('product_details')->where('astromallProductId',$getproductdetails->id)session()->get();
         $getsystemflag = SystemFlag::all();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
 
-        $productlist = Product::query()->where('isActive', 1)->where('id', '!=', $request->id)->orderBy('created_at', 'desc')->take(4)->get();
+        $productlist = Product::query()->where('isActive', 1)->where('id', '!=', $request->id)->orderBy('created_at', 'desc')->take(4)session()->get();
         
 
         return view('frontend.pages.product-details', [
@@ -123,8 +122,7 @@ class ProductController extends Controller
         if(!authcheck())
             return redirect()->route('front.home');
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
 
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById',[

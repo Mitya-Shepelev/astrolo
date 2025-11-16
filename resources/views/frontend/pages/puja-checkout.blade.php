@@ -10,11 +10,11 @@
 </style>
 @php
         $countries = DB::table('countries2')
-    ->get();
+    session()->get();
 
     $countries2 = DB::table('countries')
     ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-    ->get();
+    session()->get();
 @endphp
     <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
         <div class="container">
@@ -465,9 +465,7 @@ $(document).ready(function () {
                 }
                 
                 @php
-                    use Symfony\Component\HttpFoundation\Session\Session;
-                    $session = new Session();
-                    $token = $session->get('token');
+                    $token = session()->get('token');
 
                 @endphp
 

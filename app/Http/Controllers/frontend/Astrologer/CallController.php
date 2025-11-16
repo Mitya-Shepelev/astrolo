@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class CallController extends Controller
 {
@@ -22,8 +21,7 @@ class CallController extends Controller
             if($callrequest->callStatus=='Completed' || $callrequest->callStatus=='Pending')
                 return redirect()->route('front.astrologerindex');
 
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
 
         Artisan::call('cache:clear');
 

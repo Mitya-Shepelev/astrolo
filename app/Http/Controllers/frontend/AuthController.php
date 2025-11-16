@@ -8,7 +8,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class AuthController extends Controller
 {
@@ -19,8 +18,7 @@ class AuthController extends Controller
         return redirect()->route('front.home');
 
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
         $logout = Http::withoutVerifying()->post(url('/') . '/api/logout', [
             'token' => $token,
         ])->json();
@@ -32,8 +30,7 @@ class AuthController extends Controller
             $userDeviceDetail->updated_at = Carbon::now()->timestamp;
             $userDeviceDetail->update();
         }
-        $session = new Session();
-        $session->remove('token');
+        session()->remove('token');
 
         return response()->json([
             "message" => "Logout User Successfully",
@@ -52,8 +49,7 @@ class AuthController extends Controller
         if(!empty($request->fromWeb)) {
             
             $countryCode = !empty($request->countryCode) ? $request->countryCode : '+91';
-            $session = new Session();
-            $reftoken = $session->get('referrel_token');
+            $reftoken = session()->get('referrel_token');
             
             if (!empty($request->isGoogleLogin)) {
 
@@ -67,8 +63,7 @@ class AuthController extends Controller
                 ])->json();
 
                 if($login['status']!=400){
-                    $session = new Session();
-                    $session->set('token',$login['token']);
+                    session()->put('token',$login['token']);
                     return response()->json([
                         'status' => 200,
                         'message' => "Login Successfully",
@@ -86,7 +81,7 @@ class AuthController extends Controller
                 $fullMobile = (string)$countryCode.$request->contactNo;
                 $response = Http::withHeaders([
                   'authkey' => $msg91AuthKey,
-                ])->get('https://control.msg91.com/api/v5/otp/verify', [
+                ])session()->get('https://control.msg91.com/api/v5/otp/verify', [
                     'otp' => $request->otp,
                     'mobile' => $fullMobile
                 ]);
@@ -99,8 +94,7 @@ class AuthController extends Controller
                     ])->json();
                 
                 if($login['status']!=400){
-                    $session = new Session();
-                    $session->set('token',$login['token']);
+                    session()->put('token',$login['token']);
                     // return redirect()->back();
                     return response()->json([
                         'status' => 200,

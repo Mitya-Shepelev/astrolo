@@ -29,7 +29,7 @@ class BlogController extends Controller
             }
             $blogCount = Blog::count();
             return response()->json([
-                'recordList' => $blog->get(),
+                'recordList' => $blogsession()->get(),
                 'status' => 200,
                 'totalRecords' => $blogCount,
             ], 200);
@@ -55,7 +55,7 @@ class BlogController extends Controller
             $blogQuery->skip($req->startIndex)
                       ->take($req->fetchRecord);
         }
-        $blogs = $blogQuery->get();
+        $blogs = $blogQuerysession()->get();
         $convertToAsset = function ($value) {
             if (empty($value)) return null;
             if (Str::startsWith($value, ['http://', 'https://'])) {
@@ -127,7 +127,7 @@ class BlogController extends Controller
                 $blog->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $blog->get(),
+                'recordList' => $blogsession()->get(),
                 'status' => 200,
                 'totalRecords' => $blogCount,
             ], 200);

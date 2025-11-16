@@ -31,7 +31,7 @@ class EmailTemplateController extends Controller
                 $emailCount = $email->count();
                 $email->skip($paginationStart);
                 $email->take($this->limit);
-                $emails = $email->get();
+                $emails = $emailsession()->get();
                 $totalPages = ceil($emailCount / $this->limit);
                 $totalRecords = $emailCount;
                 $start = ($this->limit * ($page - 1)) + 1;

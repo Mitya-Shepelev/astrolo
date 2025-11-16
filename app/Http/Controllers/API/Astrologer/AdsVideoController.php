@@ -19,7 +19,7 @@ class AdsVideoController extends Controller
                 $adsVideo = $adsVideo->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $adsVideo->get(),
+                'recordList' => $adsVideosession()->get(),
                 'status' => 200,
                 'totalRecords' => $adsVideoCount,
             ], 200);

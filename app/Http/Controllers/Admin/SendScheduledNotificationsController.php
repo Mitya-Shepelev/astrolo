@@ -24,7 +24,7 @@ class SendScheduledNotificationsController extends Controller
                 ->where('isActive', 1)
                 ->where('isDelete', 0)
                 ->where('auto_send_time', '<=', $now)
-                ->get();
+                session()->get();
 
             $sentCount = 0;
 

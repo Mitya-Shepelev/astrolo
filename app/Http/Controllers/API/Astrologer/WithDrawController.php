@@ -166,12 +166,12 @@ public function sendWithdrawRequest(Request $req)
             );
             $withDrawAmount = DB::table('withdrawrequest')
                 ->where('id', $req->id)
-                ->get();
+                session()->get();
 
             $amount = DB::table('user_wallets')
             ->join('astrologers', 'astrologers.userId', '=', 'user_wallets.userId')
             ->where('astrologers.id', '=', $req->astrologerId)
-            ->select('amount', 'user_wallets.id')->get();
+            ->select('amount', 'user_wallets.id')session()->get();
 
             if($req->withdrawAmount>$withDrawAmount[0]->withdrawAmount+$amount[0]->amount)
             {
@@ -222,14 +222,14 @@ public function sendWithdrawRequest(Request $req)
 //             $walletTransaction = WalletTransaction::join('astrologers', 'astrologers.userId', '=', 'wallettransaction.userId')
 //                 ->select('wallettransaction.*')
 //                 ->where('astrologers.id', $req->astrologerId)
-//                 ->get();
+//                 session()->get();
 
 //             $payment = DB::table('payment')
 //                 ->join('astrologers', 'astrologers.userId', '=', 'payment.userId')
 //                 ->select('payment.*', DB::raw("'recharge' as transactionType"))
 //                 ->where('astrologers.id', $req->astrologerId)
 //                 ->orderBy('payment.id', 'DESC')
-//                 ->get();
+//                 session()->get();
 
 //             $mergedData = $walletTransaction->merge($payment)->sortByDesc('created_at')->values();
 //         } else {
@@ -240,7 +240,7 @@ public function sendWithdrawRequest(Request $req)
 //             $withdrawRequestQuery->skip($req->startIndex)->take($req->fetchRecord);
 //         }
 
-//         $withdrawRequests = $withdrawRequestQuery->orderBy('withdrawrequest.id', 'DESC')->get();
+//         $withdrawRequests = $withdrawRequestQuery->orderBy('withdrawrequest.id', 'DESC')session()->get();
 
 //         // Fetch wallet and transaction summaries
 //         $amount = 0;
@@ -313,7 +313,7 @@ public function getWithdrawRequest(Request $req)
             $walletTransaction = WalletTransaction::join('astrologers', 'astrologers.userId', '=', 'wallettransaction.userId')
                 ->select('wallettransaction.*')
                 ->where('astrologers.id', $req->astrologerId)
-                ->get();
+                session()->get();
 
             // Fetch payment data
             $payment = DB::table('payment')
@@ -321,7 +321,7 @@ public function getWithdrawRequest(Request $req)
                 ->select('payment.*', DB::raw("'recharge' as transactionType"))
                 ->where('astrologers.id', $req->astrologerId)
                 ->orderBy('payment.id', 'DESC')
-                ->get();
+                session()->get();
 
             // Merge and sort both collections
             $mergedData = collect($walletTransaction)
@@ -334,7 +334,7 @@ public function getWithdrawRequest(Request $req)
             $withdrawRequestQuery->skip($req->startIndex)->take($req->fetchRecord);
         }
 
-        $withdrawRequests = $withdrawRequestQuery->orderBy('withdrawrequest.id', 'DESC')->get();
+        $withdrawRequests = $withdrawRequestQuery->orderBy('withdrawrequest.id', 'DESC')session()->get();
 
         // Fetch wallet and transaction summaries
         $amount = 0;
@@ -429,7 +429,7 @@ public function getWithdrawRequest(Request $req)
     {
         try {
             $withdrawMethod = DB::table('withdrawmethods')
-                ->get();
+                session()->get();
 
             return response()->json([
                 'message' => 'Get Withdrawl method successfully',
@@ -453,7 +453,7 @@ public function getWithdrawRequest(Request $req)
     //         $astrologerId = $req->astrologerId;
 
     //         $withdrawMethods = DB::table('withdrawmethods')
-    //             ->get();
+    //             session()->get();
 
     //         if ($withdrawMethods->isEmpty()) {
     //             return response()->json([

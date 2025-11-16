@@ -17,7 +17,6 @@ use App\Models\AstrologerModel\AstrologyVideo;
 use App\Models\AstrologerModel\Blog;
 use App\Models\UserModel\AstrotalkInNews;
 use App\Models\UserModel\ProductCategory;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Horosign;
 use App\Models\WebHomeFaq;
 use App\Models\UserModel\UserDeviceDetail;
@@ -31,8 +30,7 @@ class HomeController extends Controller
 {
     public function home(Request $request)
     {
-//    $session = new Session();
-//      $token = $session->get('token');
+//      $token = session()->get('token');
 //     JWTAuth::setToken($token);
 //             $user = JWTAuth::authenticate();
 //             // $user->load('wallet');
@@ -43,28 +41,26 @@ class HomeController extends Controller
         $userId=authcheck()['id'];
         }
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $banner = Banner::query()->join('banner_types','banner_types.id','banners.bannerTypeId')->where('banners.isActive', '=', '1')->whereDate('fromDate', '<=', Carbon::today())->whereDate('ToDate', '>=', Carbon::today())
-                ->limit(10)->select('banners.*','banner_types.name as bannerType')->orderBy('banners.id', 'DESC')->get();
-        $blogs = Blog::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)->get();
-        $productCategory = ProductCategory::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)->get();
-        $astrotalkInNews = AstrotalkInNews::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)->get();
-        $astrologyVideo = AstrologyVideo::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)->get();
+                ->limit(10)->select('banners.*','banner_types.name as bannerType')->orderBy('banners.id', 'DESC')session()->get();
+        $blogs = Blog::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)session()->get();
+        $productCategory = ProductCategory::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)session()->get();
+        $astrotalkInNews = AstrotalkInNews::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)session()->get();
+        $astrologyVideo = AstrologyVideo::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)session()->get();
 
 
         $liveAstrologer = DB::table('liveastro')->join('astrologers', 'astrologers.id', '=', 'liveastro.astrologerId')->join('skills', function ($join) {
         $join->whereRaw('FIND_IN_SET(skills.id, astrologers.primarySkill)');})->where('liveastro.isActive', true)->select('astrologers.name','astrologers.profileImage',
         'liveastro.*','astrologers.charge','astrologers.videoCallRate',DB::raw('GROUP_CONCAT(skills.name) as skill_names'))->groupBy('liveastro.id','astrologers.name',
-        'astrologers.profileImage','astrologers.charge','astrologers.videoCallRate')->orderBy('liveastro.id', 'DESC')->get();
+        'astrologers.profileImage','astrologers.charge','astrologers.videoCallRate')->orderBy('liveastro.id', 'DESC')session()->get();
 
 
-        $horosign = Horosign::query()->where('isActive',1)->get();
+        $horosign = Horosign::query()->where('isActive',1)session()->get();
 
           $boostCutoff = Carbon::now()->subHours(24);
           $astrologerQuery = Astrologer::query()
@@ -100,14 +96,14 @@ class HomeController extends Controller
       ')->inRandomOrder();
 
       // Fetch the results
-      $astrologer = $astrologerQuery->take(50)->get();
+      $astrologer = $astrologerQuery->take(50)session()->get();
 
 
         $astr = [];
         foreach ($astrologer as $astro) {
             $review = DB::table('user_reviews')
                 ->where('astrologerId', '=', $astro['id'])
-                ->get();
+                session()->get();
 
                 $astro['rating'] = 0;
             if ($review && count($review) > 0) {
@@ -126,19 +122,19 @@ class HomeController extends Controller
         $astrologer = $astr;
 
 
-        $astromallProduct= AstromallProduct::orderBy('id', 'DESC')->get();
+        $astromallProduct= AstromallProduct::orderBy('id', 'DESC')session()->get();
         $getsystemflag = SystemFlag::all();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
         $freekundali = $getsystemflag->where('name', 'FreeKundali')->first();
         $kundali_matching = $getsystemflag->where('name', 'KundaliMatching')->first();
         $panchang = $getsystemflag->where('name', 'TodayPanchang')->first();
         // $blog = $getsystemflag->where('name', 'Blog')->first();
-        $blog = Blog::query()->where('isActive',1)->orderBy('created_at', 'desc')->take(3)->get();
+        $blog = Blog::query()->where('isActive',1)->orderBy('created_at', 'desc')->take(3)session()->get();
         $shop = $getsystemflag->where('name', 'Astromall')->first();
         $daily_horoscope = $getsystemflag->where('name', 'DailyHoroscope')->first();
         $puja = $getsystemflag->where('name', 'Puja')->first();
 
-        $webfaqs = WebHomeFaq::query()->get();
+        $webfaqs = WebHomeFaq::query()session()->get();
         // Stories
         $twentyFourHoursAgo = Carbon::now()->subHours(24);
         if (authcheck()) {
@@ -158,7 +154,7 @@ class HomeController extends Controller
                 )
                 ->groupBy('astrologer_stories.astrologerId', 'astrologers.name', 'astrologers.profileImage')
                 ->orderBy('latest_story_date', 'DESC')
-                ->get();
+                session()->get();
         } else {
             $stories = AstrologerStory::join('astrologers', 'astrologers.id', '=', 'astrologer_stories.astrologerId')
                 ->where('astrologer_stories.created_at', '>=', $twentyFourHoursAgo)
@@ -172,16 +168,16 @@ class HomeController extends Controller
                 )
                 ->groupBy('astrologer_stories.astrologerId', 'astrologers.name', 'astrologers.profileImage')
                 ->orderBy('latest_story_date', 'DESC')
-                ->get();
+                session()->get();
         }
         $getstoriesbyid = AstrologerStory::select('*', DB::raw('(Select Count(story_view_counts.id) as StoryViewCount from story_view_counts where storyId=astrologer_stories.id) as StoryViewCount'))
             ->where('created_at', '>=', $twentyFourHoursAgo)
             ->where('created_at', '<=', Carbon::now())
             ->where('astrologerId', $request->astrologerId)
             ->orderBy('created_at', 'DESC')
-            ->get();
+            session()->get();
 
-            $Productlist = AstromallProduct::query()->where('isActive',1)->orderBy('created_at', 'desc')->take(3)->get();
+            $Productlist = AstromallProduct::query()->where('isActive',1)->orderBy('created_at', 'desc')->take(3)session()->get();
             $api_key=DB::table('systemflag')->where('name','vedicAstroAPI')->first();
 
             // $Todayspanchang= Http::get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
@@ -218,12 +214,12 @@ class HomeController extends Controller
             $sessionKey = 'panchang_data_' . $ip . '_' . date('Y-m-d');
 
             // Check if the panchang data is already stored in the session
-            if ($session->has($sessionKey)) {
-                $sessionData = $session->get($sessionKey);
+            if (session()->has($sessionKey)) {
+                $sessionData = session()->get($sessionKey);
 
                 // Check if the session data has expired
                 if (time() > $sessionData['expires_at']) {
-                    $session->remove($sessionKey);
+                    session()->remove($sessionKey);
                 } else {
                     // Use the existing session data
                     $Tpanchangs = $sessionData['data'];
@@ -231,10 +227,10 @@ class HomeController extends Controller
             }
 
             // If the session does not exist or has expired, fetch new data from the API
-            if (!$session->has($sessionKey)) {
+            if (!session()->has($sessionKey)) {
 
 
-                $Todayspanchang = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
+                $Todayspanchang = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
                     'date' => $date,
                     'time' => urlencode($time),
                     'tz' => $this->getTimezoneOffset($timezone),
@@ -247,14 +243,14 @@ class HomeController extends Controller
                 $Tpanchangs = $Todayspanchang->json();
 
                 // Store the panchang data in the session with a 24-hour expiry
-                $session->set($sessionKey, [
+                session()->put($sessionKey, [
                     'data' => $Tpanchangs,
                     'expires_at' => time() + (24 * 60 * 60), // 24 hours from now
                 ]);
             }
 
         if($request->ref){
-            $session->set('referrel_token', $request->ref);
+            session()->put('referrel_token', $request->ref);
         }
 
         $sortBy = $request->sortBy;
@@ -284,7 +280,7 @@ class HomeController extends Controller
         }
 
 
-        $getAstrologerCategory = AstrologerCategory::where('isActive',1)->get();
+        $getAstrologerCategory = AstrologerCategory::where('isActive',1)session()->get();
 
 
         $boostCutoff = Carbon::now()->subHours(24);
@@ -469,7 +465,7 @@ class HomeController extends Controller
             ->where('created_at', '<=', Carbon::now())
             ->where('astrologerId', $id)
             ->orderBy('created_at', 'DESC')
-            ->get();
+            session()->get();
 
 
         return response()->json($stories);
@@ -542,13 +538,13 @@ class HomeController extends Controller
 
     public function getStates($countryId)
     {
-        $states = DB::table('states')->where('country_id', $countryId)->get();
+        $states = DB::table('states')->where('country_id', $countryId)session()->get();
         return response()->json($states);
     }
 
     public function getCities($stateId)
     {
-        $cities =DB::table('cities')->where('state_id', $stateId)->get();
+        $cities =DB::table('cities')->where('state_id', $stateId)session()->get();
         return response()->json($cities);
     }
 
@@ -600,7 +596,7 @@ class HomeController extends Controller
             'astrologers.profileImage'
         )
         ->orderBy('call_request_apoinments.id', 'DESC')
-        ->get();
+        session()->get();
 
     return view('frontend.pages.my-appointment', compact('appointments'));
 }
@@ -652,10 +648,10 @@ public function show($id)
 {
     $news = AstrotalkInNews::findOrFail($id);
 
-    $relatedServices = AstrotalkInNews::take(4)->get(); // Example
-    $astrologers = Astrologer::inRandomOrder()->where('isVerified', '1')->take(15)->get();
-    $recentBlogs = Blog::where('id', '!=', $id)->latest()->take(5)->get();
-    $astrologyVideo = AstrologyVideo::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)->get();
+    $relatedServices = AstrotalkInNews::take(4)session()->get(); // Example
+    $astrologers = Astrologer::inRandomOrder()->where('isVerified', '1')->take(15)session()->get();
+    $recentBlogs = Blog::where('id', '!=', $id)->latest()->take(5)session()->get();
+    $astrologyVideo = AstrologyVideo::query()->where('isActive', '=', '1')->orderBy('id', 'DESC')->limit(10)session()->get();
 
     return view('frontend.pages.newsdetails', compact('news', 'relatedServices', 'astrologers', 'recentBlogs', 'astrologyVideo'));
 }
@@ -722,8 +718,7 @@ public function show($id)
         if($callrequest->callStatus!='Confirmed')
             return redirect()->route('front.home');
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
 
         Artisan::call('cache:clear');
 
@@ -765,8 +760,7 @@ public function show($id)
         if(!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById',[
             'userId' => authcheck()['id'],

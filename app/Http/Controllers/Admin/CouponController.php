@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class CouponController extends Controller
 {
@@ -34,8 +33,7 @@ class CouponController extends Controller
             $minAmount = $request->minAmount;
             $maxAmount = $request->maxAmount;
             $description = $request->description;
-            $session = new Session();
-            $tokenValue = $session->get('tokenVal');
+            $tokenValue = session()->get('tokenVal');
 
             $http->post($this->path . '/couponcode/add', [
                 'headers' => [
@@ -67,8 +65,7 @@ class CouponController extends Controller
             $page = $request->page;
             $this->paginationStart = ($page - 1) * $this->limit;
             $http = new \GuzzleHttp\Client;
-            $session = new Session();
-            $tokenValue = $session->get('tokenVal');
+            $tokenValue = session()->get('tokenVal');
             $page = $request->page ? $request->page : 1;
             $response = $http->post($this->path . '/getCouponcode', [
                 'headers' => [
@@ -102,8 +99,7 @@ class CouponController extends Controller
         try {
             $this->path = env('API_URL');
             $http = new \GuzzleHttp\Client;
-            $session = new Session();
-            $tokenValue = $session->get('tokenVal');
+            $tokenValue = session()->get('tokenVal');
             $page = $request->page ? $request->page : 1;
             $response = $http->post($this->path . '/getCouponcode', [
                 'headers' => [
@@ -147,8 +143,7 @@ class CouponController extends Controller
         try {
             $this->path = env('API_URL');
             $http = new \GuzzleHttp\Client;
-            $session = new Session();
-            $tokenValue = $session->get('tokenVal');
+            $tokenValue = session()->get('tokenVal');
 
             $eid = $request->filed_id;
             $response = $http->post($this->path . '/couponcode/update', [
@@ -207,8 +202,7 @@ class CouponController extends Controller
         try {
             $this->path = env('API_URL');
             $http = new \GuzzleHttp\Client;
-            $session = new Session();
-            $tokenValue = $session->get('tokenVal');
+            $tokenValue = session()->get('tokenVal');
             $sid = $request->status_id;
             $response = $http->post($this->path . '/couponStatus/update/' . $sid, [
                 'headers' => [

@@ -88,7 +88,7 @@ class PaymentController extends Controller
     public function getRechargeAmount()
     {
         try {
-            $rechargeAmount = RechargeAmount::orderBy('amount', 'ASC')->get();
+            $rechargeAmount = RechargeAmount::orderBy('amount', 'ASC')session()->get();
              return response()->json([
                 'recordList' => RechargeAmountResource::collection($rechargeAmount),
                 'status' => 200,

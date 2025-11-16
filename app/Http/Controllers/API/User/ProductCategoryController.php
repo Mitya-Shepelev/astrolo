@@ -37,7 +37,7 @@ class ProductCategoryController extends Controller
             $productCategory = $productCategory->take($req->fetchRecord);
         }
 
-        $productCategoryList = $productCategory->get();
+        $productCategoryList = $productCategorysession()->get();
 
         // ✅ Convert categoryImage to full URL
         foreach ($productCategoryList as $category) {
@@ -63,7 +63,7 @@ class ProductCategoryController extends Controller
     public function gettopthreeproductcategory(Request $req)
     {
         try {
-            $topCategory = DB::table('order_request')->join('product_categories', 'product_categories.id', 'order_request.productCategoryId')->whereNotNull('productCategoryId')->where('orderType', 'astromall')->groupBy('product_categories.id')->orderByRaw('count(product_categories.id) DESC')->limit(3)->select('product_categories.id','product_categories.name')->get();
+            $topCategory = DB::table('order_request')->join('product_categories', 'product_categories.id', 'order_request.productCategoryId')->whereNotNull('productCategoryId')->where('orderType', 'astromall')->groupBy('product_categories.id')->orderByRaw('count(product_categories.id) DESC')->limit(3)->select('product_categories.id','product_categories.name')session()->get();
             return response()->json([
                 'recordList' => $topCategory,
                 'status' => 200,

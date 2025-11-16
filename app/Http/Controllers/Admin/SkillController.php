@@ -58,7 +58,7 @@ class SkillController extends Controller
                 $skills->orderBy('id', 'DESC');
                 $skills->skip($paginationStart);
                 $skills->take($this->limit);
-                $skills = $skills->get();
+                $skills = $skillssession()->get();
                 $skillCount = Skill::query();
                 $skillCount = $skillCount->count();
                 $totalPages = ceil($skillCount / $this->limit);

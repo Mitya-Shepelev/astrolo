@@ -15,7 +15,7 @@ class PageManagementController extends Controller
     {
         try {
             if (Auth::guard('web')->check()) {
-               $pages=DB::table('pages')->get();
+               $pages=DB::table('pages')session()->get();
                 return view('pages.pages', compact('pages'));
             } else {
                 return redirect(LOGINPATH);

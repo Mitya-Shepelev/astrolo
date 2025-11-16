@@ -38,7 +38,7 @@ class HoroController extends Controller
             $hororscopeSign->take($req->fetchRecord);
         }
 
-        $hororscopeSignList = $hororscopeSign->get();
+        $hororscopeSignList = $hororscopeSignsession()->get();
 
         // Convert image paths to full URLs
         foreach ($hororscopeSignList as $sign) {
@@ -67,7 +67,7 @@ class HoroController extends Controller
         try {
             $hororscopeSign = HororscopeSign::query()->where('isActive', '=', '1');
             return response()->json([
-                'recordList' => $hororscopeSign->get(),
+                'recordList' => $hororscopeSignsession()->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception$e) {

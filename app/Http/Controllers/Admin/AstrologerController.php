@@ -91,7 +91,7 @@ class AstrologerController extends Controller
                 $astrologers = $astrologers->orderBy('id', 'DESC')
                     ->skip($paginationStart)
                     ->take($this->limit)
-                    ->get();
+                    session()->get();
 
                 if ($astrologers->isNotEmpty()) {
                     foreach ($astrologers as $astrologer) {
@@ -178,13 +178,13 @@ class AstrologerController extends Controller
                 $astrologers->skip($paginationStart);
                 $astrologers->take($this->limit);
 
-                $astrologers = $astrologers->get();
+                $astrologers = $astrologerssession()->get();
 
                 if ($astrologers && count($astrologers) > 0) {
                     foreach ($astrologers as $astro) {
                         $review = DB::table('user_reviews')
                             ->where('astrologerId', '=', $astro->id)
-                            ->get();
+                            session()->get();
                         if ($review && count($review) > 0) {
                             $avgRating = 0;
                             foreach ($review as $re) {
@@ -300,7 +300,7 @@ class AstrologerController extends Controller
             if (Auth::guard('web')->check()) {
                 $astrologer = DB::table('astrologers')
                     ->where('id', '=', $req->id)
-                    ->get();
+                    session()->get();
                 if ($astrologer) {
                     $astrologer[0]->allSkill = array_map('intval', explode(',', $astrologer[0]->allSkill));
                     $astrologer[0]->primarySkill = array_map('intval', explode(',', $astrologer[0]->primarySkill));
@@ -309,26 +309,26 @@ class AstrologerController extends Controller
                     $allSkill = DB::table('skills')
                         ->whereIn('id', $astrologer[0]->allSkill)
                         ->select('name', 'id')
-                        ->get();
+                        session()->get();
                     $primarySkill = DB::table('skills')
                         ->whereIn('id', $astrologer[0]->primarySkill)
                         ->select('name', 'id')
-                        ->get();
+                        session()->get();
                     $languageKnown = DB::table('languages')
                         ->whereIn('id', $astrologer[0]->languageKnown)
                         ->select('languageName', 'id')
-                        ->get();
+                        session()->get();
                     $category = DB::table('astrologer_categories')
                         ->whereIn('id', $astrologer[0]->astrologerCategoryId)
                         ->select('name', 'id')
-                        ->get();
+                        session()->get();
                     $astrologer[0]->allSkill = $allSkill;
                     $astrologer[0]->primarySkill = $primarySkill;
                     $astrologer[0]->languageKnown = $languageKnown;
                     $astrologer[0]->astrologerCategoryId = $category;
                     $astrologerAvailability = DB::table('astrologer_availabilities')
                         ->where('astrologerId', '=', $req->id)
-                        ->get();
+                        session()->get();
                     if ($astrologerAvailability && count($astrologerAvailability) > 0) {
                         $day = [];
                         $working = [];
@@ -367,13 +367,13 @@ class AstrologerController extends Controller
                         ->select('chatrequest.*', 'users.name', 'users.contactNo', 'users.profile', 'astrologers.name as astrologerName', 'astrologers.charge')
                         ->where('chatrequest.astrologerId', '=', $req->id)
                         ->orderBy('chatrequest.id', 'DESC')
-                        ->get();
+                        session()->get();
                     $callHistory = CallRequest::join('users', 'users.id', '=', 'callrequest.userId')
                         ->join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                         ->select('callrequest.*', 'users.name', 'users.contactNo', 'users.profile', 'astrologers.name as astrologerName', 'astrologers.charge')
                         ->where('callrequest.astrologerId', '=', $req->id)
                         ->orderBy('callrequest.id', 'DESC')
-                        ->get();
+                        session()->get();
 
                      $wallet = WalletTransaction::leftjoin('order_request', 'order_request.id', '=', 'wallettransaction.orderId')
                         ->leftjoin('users', 'users.id', '=', 'order_request.userId')
@@ -381,7 +381,7 @@ class AstrologerController extends Controller
                         ->select('wallettransaction.*', 'users.name', 'order_request.totalMin','user_wallet.name as productRefName')
                         ->where('wallettransaction.userId', '=', $astrologer[0]->userId)
                         ->orderBy('wallettransaction.id', 'DESC')
-                        ->get();
+                        session()->get();
 
 
                     $review = DB::table('user_reviews')
@@ -389,14 +389,14 @@ class AstrologerController extends Controller
                         ->where('astrologerId', '=', $req->id)
                         ->select('user_reviews.*', 'u.name as userName', 'u.profile')
                         ->orderBy('user_reviews.id', 'DESC')
-                        ->get();
+                        session()->get();
 
                     $reports = UserReport::join('users as u', 'u.id', '=', 'user_reports.userId')
                         ->join('report_types', 'report_types.id', '=', 'user_reports.reportType')
                         ->where('astrologerId', '=', $req->id)
                         ->select('user_reports.*', 'u.name as userName', 'u.profile', 'u.contactNo', 'report_types.reportImage', 'report_types.title as reportType')
                         ->orderBy('user_reports.id', 'DESC')
-                        ->get();
+                        session()->get();
 
                         $pujaorder = PujaOrder::where('astrologer_id', '=', $req->id);
                         $pujaorder->select('puja_orders.*'
@@ -406,7 +406,7 @@ class AstrologerController extends Controller
                             $pujaorder->skip($req->startIndex);
                             $pujaorder->take($req->fetchRecord);
                         }
-                        $pujaorder = $pujaorder->get();
+                        $pujaorder = $pujaordersession()->get();
 
                     $callMin = DB::table('callrequest')
                         ->where('astrologerId', '=', $req->id)
@@ -419,14 +419,14 @@ class AstrologerController extends Controller
                         ->join('users', 'users.id', '=', 'astrologer_followers.userId')
                         ->where('astrologerId', '=', $req->id)
                         ->select('astrologer_followers.*', 'users.name as userName', 'users.contactNo', 'users.profile', 'users.id as userId')
-                        ->get();
+                        session()->get();
 
                     $notification = DB::table('user_notifications')
                         ->join('astrologers', 'astrologers.userId', 'user_notifications.userId')
                         ->where('astrologers.id', '=', $req->id)
                         ->select('user_notifications.*')
                         ->orderBy('user_notifications.id', 'DESC')
-                        ->get();
+                        session()->get();
 
                     $gift = AstrologerGift::join('users', 'users.id', '=', 'astrologer_gifts.userId')
                         ->join('gifts', 'gifts.id', '=', 'astrologer_gifts.giftId')
@@ -434,7 +434,7 @@ class AstrologerController extends Controller
                         ->select('astrologer_gifts.*', 'users.name as userName',
                             'users.profile', 'users.contactNo', 'gifts.name as giftName', 'gifts.image as giftImage', 'gifts.amount as giftAmount'
                         )
-                        ->get();
+                        session()->get();
                     $fiveStarRating = 0;
                     $fourStarRating = 0;
                     $threeStarRating = 0;
@@ -513,12 +513,12 @@ class AstrologerController extends Controller
                 });
             }
             $astrologers = $astrologers->orderBy('id', 'DESC');
-            $astrologers = $astrologers->get();
+            $astrologers = $astrologerssession()->get();
             if ($astrologers && count($astrologers) > 0) {
                 foreach ($astrologers as $astro) {
                     $review = DB::table('user_reviews')
                         ->where('astrologerId', '=', $astro->id)
-                        ->get();
+                        session()->get();
                     if ($review && count($review) > 0) {
                         $avgRating = 0;
                         foreach ($review as $re) {
@@ -567,12 +567,12 @@ class AstrologerController extends Controller
             });
         }
         $astrologers = $astrologers->orderBy('id', 'DESC');
-        $astrologers = $astrologers->get();
+        $astrologers = $astrologerssession()->get();
         if ($astrologers && count($astrologers) > 0) {
             foreach ($astrologers as $astro) {
                 $review = DB::table('user_reviews')
                     ->where('astrologerId', '=', $astro->id)
-                    ->get();
+                    session()->get();
                 if ($review && count($review) > 0) {
                     $avgRating = 0;
                     foreach ($review as $re) {
@@ -627,19 +627,19 @@ class AstrologerController extends Controller
         // return back()->with('error','This Option is disabled for Demo!');
         $country = Country::all();
         $astrologer = Astrologer::find($req->id);
-        $astrologerCategory = AstrologerCategory::query()->where('isActive', true)->where('isDelete', false)->get();
-        $skills = Skill::query()->where('isActive', true)->where('isDelete', false)->get();
-        $language = Language::query()->get();
-        $mainSourceBusiness = MainSourceOfBusiness::query()->get();
-        $highestQualification = HighestQualification::query()->get();
-        $qualifications = DegreeOrDiploma::query()->get();
-        $jobs = FulltimeJob::query()->get();
-        $countryTravel = TravelCountry::query()->get();
-        $astrologerAvailability = DB::table('astrologer_availabilities')->where('astrologerId', $req->id)->get();
+        $astrologerCategory = AstrologerCategory::query()->where('isActive', true)->where('isDelete', false)session()->get();
+        $skills = Skill::query()->where('isActive', true)->where('isDelete', false)session()->get();
+        $language = Language::query()session()->get();
+        $mainSourceBusiness = MainSourceOfBusiness::query()session()->get();
+        $highestQualification = HighestQualification::query()session()->get();
+        $qualifications = DegreeOrDiploma::query()session()->get();
+        $jobs = FulltimeJob::query()session()->get();
+        $countryTravel = TravelCountry::query()session()->get();
+        $astrologerAvailability = DB::table('astrologer_availabilities')->where('astrologerId', $req->id)session()->get();
         $day = [];
         $working = [];
         $day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        $documents = AstrologerDocument::query()->get();
+        $documents = AstrologerDocument::query()session()->get();
         if ($astrologerAvailability && count($astrologerAvailability) > 0) {
 
             foreach ($day as $days) {
@@ -1024,15 +1024,15 @@ class AstrologerController extends Controller
 
     public function addAstrologer()
     {
-        $astrologerCategory = AstrologerCategory::query()->where('isActive', true)->where('isDelete', false)->get();
-        $skills = Skill::query()->where('isActive', true)->where('isDelete', false)->get();
-        $language = Language::query()->get();
-        $mainSourceBusiness = MainSourceOfBusiness::query()->get();
-        $highestQualification = HighestQualification::query()->get();
-        $qualifications = DegreeOrDiploma::query()->get();
-        $jobs = FulltimeJob::query()->get();
-        $countryTravel = TravelCountry::query()->get();
-        $documents = AstrologerDocument::query()->get();
+        $astrologerCategory = AstrologerCategory::query()->where('isActive', true)->where('isDelete', false)session()->get();
+        $skills = Skill::query()->where('isActive', true)->where('isDelete', false)session()->get();
+        $language = Language::query()session()->get();
+        $mainSourceBusiness = MainSourceOfBusiness::query()session()->get();
+        $highestQualification = HighestQualification::query()session()->get();
+        $qualifications = DegreeOrDiploma::query()session()->get();
+        $jobs = FulltimeJob::query()session()->get();
+        $countryTravel = TravelCountry::query()session()->get();
+        $documents = AstrologerDocument::query()session()->get();
 
         $country = Country::all();
 
@@ -1296,7 +1296,7 @@ class AstrologerController extends Controller
             $astrologer->upi= $req->upi;
             $astrologer->accountHolderName= $req->accountHolderName;
 
-            $documents = AstrologerDocument::query()->get();
+            $documents = AstrologerDocument::query()session()->get();
             foreach ($documents as $document) {
                 $columnName = Str::snake($document->name);
 
@@ -1411,7 +1411,7 @@ class AstrologerController extends Controller
                      ->join('astrologers', 'astrologers.id', '=', 'astrologer_assistants.astrologerId')
                      ->select('astrologer_assistants.*','astrologers.name as astrologerName','astrologers.profileImage');
                  // Pagination
-                 $assistants = $assistants->skip($paginationStart)->take($this->limit)->get();
+                 $assistants = $assistants->skip($paginationStart)->take($this->limit)session()->get();
 
                  $totalRecords = $assistants->count();
 

@@ -61,7 +61,7 @@ class PujaController extends Controller
 
                   $pujalist = $query->skip($paginationStart)
                                      ->take($this->limit)
-                                     ->get();
+                                     session()->get();
                   return view('pages.puja-list', compact('pujalist',  'totalPages', 'totalRecords', 'start', 'end', 'page'));
               } else {
                   return redirect(LOGINPATH);
@@ -381,13 +381,13 @@ public function store(Request $request)
                     $pujaOrderlist = $query->orderBy('created_at', 'desc')  // Replace 'created_at' with the desired column
                         ->skip($paginationStart)
                         ->take($this->limit)
-                        ->get();
+                        session()->get();
     // return $pujaOrderlist;
 
                     $astrologers = Astrologer::where('isVerified', 1)
                     ->where('isActive', 1)
                     ->where('isDelete', 0)
-                    ->get();
+                    session()->get();
 
 
                      $currency = DB::table('systemflag')
@@ -420,7 +420,7 @@ public function store(Request $request)
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
                 ->WHERE('astrologers.id', '=', $request->astrologer_id)
                 ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-                ->get();
+                session()->get();
 
 
 
@@ -489,7 +489,7 @@ public function store(Request $request)
                 ->orderBy('puja_recommends.id', 'DESC')
                 ->skip($paginationStart)
                 ->take($this->limit)
-                ->get();
+                session()->get();
 
                 // dd( $pujarecommend );
 
@@ -540,7 +540,7 @@ public function store(Request $request)
 
                 $pujalist = $query->skip($paginationStart)
                                    ->take($this->limit)
-                                   ->get();
+                                   session()->get();
                                 //    dd($pujalist);
                 return view('pages.astrologer-puja-list', compact('pujalist', 'searchString', 'totalPages', 'totalRecords', 'start', 'end', 'page'));
             } else {
@@ -576,7 +576,7 @@ public function store(Request $request)
             ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
             ->WHERE('astrologers.id', '=', $puja->astrologerId)
             ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-            ->get();
+            session()->get();
         // dd($userDeviceDetail);
         if ($userDeviceDetail && count($userDeviceDetail) > 0) {
             $oneSignalService = new OneSignalService();

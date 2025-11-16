@@ -54,7 +54,7 @@ class ReportRequestController extends Controller
                  }
                 $report = $report->skip($paginationStart);
                 $report = $report->take($this->limit);
-                $reportRequest = $report->get();
+                $reportRequest = $reportsession()->get();
                 $reportCount = DB::table('user_reports as rep')
                     ->join('astrologers as astro', 'astro.id', '=', 'rep.astrologerId')
                     ->join('users as us', 'us.id', '=', 'rep.userId')
@@ -100,7 +100,7 @@ class ReportRequestController extends Controller
                         ->orWhere('astr.contactNo', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $reportHistory = $reportHistory->get();
+            $reportHistory = $reportHistorysession()->get();
             $data = [
                 'title' => 'Report History Report',
                 'date' => Carbon::now()->format('d-m-Y h:i'),
@@ -131,7 +131,7 @@ class ReportRequestController extends Controller
                     ->orWhere('astr.contactNo', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $reportHistory = $reportHistory->get();
+        $reportHistory = $reportHistorysession()->get();
         // $callHistory =
 
         $headers = array(

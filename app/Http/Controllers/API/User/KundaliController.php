@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 
 class KundaliController extends Controller
@@ -555,7 +554,7 @@ public function getKundaliPrice(Request $req)
             }
 
             return response()->json([
-                'recordList' => $kundali->get(),
+                'recordList' => $kundalisession()->get(),
                 'status' => 200,
                 'totalRecords' => $id,
 				'kundliList' => json_decode('{"status":200,"response":"https://s3.ap-south-1.amazonaws.com/vapi.public.pdf/Tue%20Jan%2009%202024/hor_Karan%20Test-03011996-0904-1704796707150.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAVSWEL6DIXT6LAQVK%2F20240109%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20240109T103827Z&X-Amz-Expires=21600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEFMaCmFwLXNvdXRoLTEiSDBGAiEAriZ4vzJ0CAA2H0N29ZMW1neGqFa1IdcDyOCHnPh5%2FE8CIQDJja9Kos0jIqMPoJs5WUmimBnymLdPx4zmpsjPp5BdSCr4Agjs%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAQaDDM4MzczNzY1NTUwNSIMWoYe92QqOOym96aCKswCGx7RjJjuAPolXNSBpB2XNNTFQESlMDoA7R4uQHhiLNMbk7BllB9j3Gz5ajQAPnIoiyyDEhaN9XFVLayAeU%2F8i%2Bk8LLrwwrv16NZ%2F4DR%2BTjkfrViKbKyNUXaJpRMT4t8iWP5%2FKEdkpVNfAjCoVvXFX3Nq1nE%2BBI2jf2AIPjgfXRjinYLuPVsErK2mMxk0V2C8wl5%2BPAkPlSsKuTbo1vvnGNd6Ny0mKsnA8U642CJUvaxKGIDSHAiNn7jYTcLsN9Un%2FOtQntNRNmGrRbEa3SJvVZLIgVqpTsOusvRLNIOCVpE5wQX3JpoOPWYr302nA%2FQ0zj4j9%2F4hmxzMJWDbZVlzNOIwxNdRlCbh%2FtcOAi9Sg00SPLxUFB1FzPz9hHphfVIoZwWy5vEJ1fVXx%2BpCwaCNom%2Bltyccr%2FL915Yrto8oHhoKl3YeFaqJNlvEWx0wiML0rAY6nQEB0myq%2B%2FG9KzhzoGh9t9NGpbr8bfzgcj273Ru6sn8CzATeYOIKSK8Lusd9KVv7s2VvwRMmlcenuRSOIJEMObOxPUqaO2hG9SjnpCbu8DMShd%2BUoHo505%2BEm9K520gEA5cvhVieGHwlFxk4BbSN4bh8A2b7F4j17G9Stp1q6XrMGmLcY3RVmMYdRfjQ2u%2BQu2hr%2FiSu9olOUXtLyDg0&X-Amz-Signature=d50e3e354b5c1cfab0953c1eaf088a750b804af4d03185e63060e9a169b6cddc&X-Amz-SignedHeaders=host"}'),//$kundaliList,
@@ -760,7 +759,7 @@ public function getKundaliPrice(Request $req)
             } else {
                 $id = Auth::guard('api')->user()->id;
             }
-            $trackPlanetKundali = DB::table('kundalis')->where('createdBy', '=', $id)->where('isForTrackPlanet', '=', true)->get();
+            $trackPlanetKundali = DB::table('kundalis')->where('createdBy', '=', $id)->where('isForTrackPlanet', '=', true)session()->get();
 
             return response()->json([
                 'recordList' => $trackPlanetKundali,
@@ -786,15 +785,14 @@ public function getKundaliPrice(Request $req)
       public function getBasicKundali(Request $request)
       {
           // Initialize session
-          $session = new Session();
       
           // Create unique session key
           $sessionKey = 'basic_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
       
           // Check if data exists in session
-          if ($session->has($sessionKey)) {
+          if (session()->has($sessionKey)) {
             // dd($sessionKey);
-              return response()->json($session->get($sessionKey), 200);
+              return response()->json(session()->get($sessionKey), 200);
           }
       
           // Fetch kundali data
@@ -822,7 +820,7 @@ public function getKundaliPrice(Request $req)
           $api_key = DB::table('systemflag')->where('name', 'vedicAstroAPI')->first();
       
           // Make API call for planet details
-          $planet = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-details', [
+          $planet = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-details', [
               'dob' => date('d/m/Y', strtotime($kundali->birthDate)),
               'tob' => Carbon::parse($kundali->birthTime)->format('H:i'),
               'tz' => $kundali->timezone,
@@ -841,7 +839,7 @@ public function getKundaliPrice(Request $req)
           ];
       
           // Store in session before returning
-          $session->set($sessionKey, $responseData);
+          session()->put($sessionKey, $responseData);
       
           return response()->json($responseData, 200);
       }
@@ -850,15 +848,14 @@ public function getKundaliPrice(Request $req)
     public function getChartKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
     
         // Create unique session key
         $sessionKey = 'chart_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en') . '_' . ($request->div ?? 'D1') . '_' . ($request->style ?? 'north');
     
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
+        if (session()->has($sessionKey)) {
             
-            return response()->json($session->get($sessionKey), 200);
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         // Fetch kundali data
@@ -883,7 +880,7 @@ public function getKundaliPrice(Request $req)
         $api_key = DB::table('systemflag')->where('name', 'vedicAstroAPI')->first();
     
         // Make API call for chart image
-        $chart = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/chart-image', [
+        $chart = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/chart-image', [
             'dob' => date('d/m/Y', strtotime($kundali->birthDate)),
             'tob' => Carbon::parse($kundali->birthTime)->format('H:i'),
             'tz' => $kundali->timezone,
@@ -909,7 +906,7 @@ public function getKundaliPrice(Request $req)
         ];
     
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }
@@ -919,14 +916,13 @@ public function getKundaliPrice(Request $req)
     public function getAstakvargaKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
     
         // Create unique session key
         $sessionKey = 'astakvarga_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
     
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         // Fetch kundali data
@@ -951,7 +947,7 @@ public function getKundaliPrice(Request $req)
         $api_key = DB::table('systemflag')->where('name', 'vedicAstroAPI')->first();
     
         // API call for Ashtakvarga
-        $ashtakvarga = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/ashtakvarga', [
+        $ashtakvarga = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/ashtakvarga', [
             'dob' => date('d/m/Y', strtotime($kundali->birthDate)),
             'tob' => Carbon::parse($kundali->birthTime)->format('H:i'),
             'tz' => $kundali->timezone,
@@ -962,7 +958,7 @@ public function getKundaliPrice(Request $req)
         ]);
     
         // API call for Binnashtakvarga
-        $binnashtakvarga = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/binnashtakvarga', [
+        $binnashtakvarga = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/binnashtakvarga', [
             'dob' => date('d/m/Y', strtotime($kundali->birthDate)),
             'tob' => Carbon::parse($kundali->birthTime)->format('H:i'),
             'tz' => $kundali->timezone,
@@ -982,7 +978,7 @@ public function getKundaliPrice(Request $req)
         ];
     
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }
@@ -992,14 +988,13 @@ public function getKundaliPrice(Request $req)
     public function getAscendantKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
     
         // Create unique session key
         $sessionKey = 'ascendant_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
     
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         // Fetch kundali data
@@ -1024,7 +1019,7 @@ public function getKundaliPrice(Request $req)
         $api_key = DB::table('systemflag')->where('name', 'vedicAstroAPI')->first();
     
         // API call for Ascendant report
-        $ascendant = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/ascendant-report', [
+        $ascendant = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/ascendant-report', [
             'dob' => date('d/m/Y', strtotime($kundali->birthDate)),
             'tob' => Carbon::parse($kundali->birthTime)->format('H:i'),
             'tz' => $kundali->timezone,
@@ -1042,7 +1037,7 @@ public function getKundaliPrice(Request $req)
         ];
     
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }
@@ -1052,14 +1047,13 @@ public function getKundaliPrice(Request $req)
     public function getPlanetKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
 
         // Create unique session key (include planet for uniqueness)
         $sessionKey = 'planet_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en') . '_' . strtolower($request->planet ?? 'all');
 
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
 
         // Fetch kundali data
@@ -1084,7 +1078,7 @@ public function getKundaliPrice(Request $req)
         $api_key = DB::table('systemflag')->where('name', 'vedicAstroAPI')->first();
 
         // API call for Planet Report
-        $planet_report = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-report', [
+        $planet_report = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-report', [
             'dob' => date('d/m/Y', strtotime($kundali->birthDate)),
             'tob' => Carbon::parse($kundali->birthTime)->format('H:i'),
             'tz' => $kundali->timezone,
@@ -1103,7 +1097,7 @@ public function getKundaliPrice(Request $req)
         ];
 
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
 
         return response()->json($responseData, 200);
     }
@@ -1113,14 +1107,13 @@ public function getKundaliPrice(Request $req)
     // Dasha
     public function getDashaKundali(Request $request)
         {
-            $session = new Session();
 
             $sessionKey = 'dasha_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
 
             // Check if cached in session
-            if ($session->has($sessionKey)) {
+            if (session()->has($sessionKey)) {
                 
-                return response()->json($session->get($sessionKey), 200);
+                return response()->json(session()->get($sessionKey), 200);
             }
             
             // Fetch kundali data
@@ -1153,13 +1146,13 @@ public function getKundaliPrice(Request $req)
                 'lang' => $request->language,
             ];
 
-            $maha_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha', $commonParams);
-            $maha_dasha_predictions = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha-predictions', $commonParams);
-            $antar_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/antar-dasha', $commonParams);
-            $char_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-current', $commonParams);
-            $char_dasha_main = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-main', $commonParams);
-            $yogini_dasha_main = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/yogini-dasha-main', $commonParams);
-            $paryantar_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/paryantar-dasha', $commonParams);
+            $maha_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha', $commonParams);
+            $maha_dasha_predictions = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha-predictions', $commonParams);
+            $antar_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/antar-dasha', $commonParams);
+            $char_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-current', $commonParams);
+            $char_dasha_main = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-main', $commonParams);
+            $yogini_dasha_main = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/yogini-dasha-main', $commonParams);
+            $paryantar_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/paryantar-dasha', $commonParams);
 
             $responseData = [
                 'message' => 'Kundali Report Fetched Successfully',
@@ -1173,7 +1166,7 @@ public function getKundaliPrice(Request $req)
                 'status' => 200,
             ];
 
-            $session->set($sessionKey, $responseData);
+            session()->put($sessionKey, $responseData);
 
             return response()->json($responseData, 200);
         }
@@ -1182,13 +1175,12 @@ public function getKundaliPrice(Request $req)
     // Dosha
     public function getDoshaKundali(Request $request)
     {
-        $session = new Session();
     
         $sessionKey = 'dosha_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
     
         // Return cached data if available
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         $kundali = Kundali::where('id', $request->id)->first();
@@ -1220,11 +1212,11 @@ public function getKundaliPrice(Request $req)
             'lang' => $request->language,
         ];
     
-        $mangal_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/mangal-dosh', $params);
-        $kaalsarp_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/kaalsarp-dosh', $params);
-        $manglik_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', $params);
-        $pitra_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/pitra-dosh', $params);
-        $papasamaya = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/papasamaya', $params);
+        $mangal_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/mangal-dosh', $params);
+        $kaalsarp_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/kaalsarp-dosh', $params);
+        $manglik_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', $params);
+        $pitra_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/pitra-dosh', $params);
+        $papasamaya = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/papasamaya', $params);
     
         $responseData = [
             'message' => 'Kundali Report Fetched Successfully',
@@ -1236,7 +1228,7 @@ public function getKundaliPrice(Request $req)
             'status' => 200,
         ];
     
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }

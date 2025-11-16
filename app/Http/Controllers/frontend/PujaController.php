@@ -21,7 +21,6 @@ use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Session;
-use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 
 class PujaController extends Controller
 {
@@ -65,7 +64,7 @@ class PujaController extends Controller
 
         $puja = Puja::where('slug',$slug)->first();
 
-        $latestPujalists = Puja::where('slug', '!=', $slug)->latest()->take(5)->get();
+        $latestPujalists = Puja::where('slug', '!=', $slug)->latest()->take(5)session()->get();
 
 
         $currency = SystemFlag::where('name', 'currencySymbol')->first();
@@ -103,7 +102,7 @@ class PujaController extends Controller
         if ($s = $request->input(key: 's')) {
             $getOrderAddressed->where('name', 'LIKE', '%' . $s . '%');
         }
-        $getOrderAddressed=$getOrderAddressed->get();
+        $getOrderAddressed=$getOrderAddressedsession()->get();
 
         $gstvalue = DB::table('systemflag')->where('name', 'Gst')->first();
         $currency = SystemFlag::where('name', 'currencySymbol')->first();
@@ -189,7 +188,7 @@ class PujaController extends Controller
 
             $wallet = DB::table('user_wallets')
             ->where('userId', '=', $id)
-            ->get();
+            session()->get();
 
 
             if (!$wallet->isEmpty()  && $wallet[0]->amount>=$totalwalletchekpayable)
@@ -273,7 +272,7 @@ class PujaController extends Controller
 
             $HttpSession = new HttpSession();
 
-            $HttpSession->set('pujaOrderRequest',['payment_type' => 'online',...$req->all()]);
+            $HttpSessionsession()->put('pujaOrderRequest',['payment_type' => 'online',...$req->all()]);
 
             return response()->json([
                     'message' => 'Pay Online.',
@@ -301,7 +300,7 @@ class PujaController extends Controller
 
              $astrologerId=astroauthcheck()['astrologerId'];
 
-             $astrologerPujaList = PujaOrder::with(['user', 'package'])->where('astrologer_id', $astrologerId)->orderBy('id','DESC')->get();
+             $astrologerPujaList = PujaOrder::with(['user', 'package'])->where('astrologer_id', $astrologerId)->orderBy('id','DESC')session()->get();
 
              $currency = SystemFlag::where('name', 'currencySymbol')->first();
              $totalPrice=0;
@@ -309,7 +308,7 @@ class PujaController extends Controller
              $commission = DB::table(table: 'commissions')
                      ->where('commissionTypeId', '=', '6')
                      ->where('astrologerId', '=', $astrologerId)
-                     ->get();
+                     session()->get();
 
 
              foreach ($astrologerPujaList as $key => $value)
@@ -321,7 +320,7 @@ class PujaController extends Controller
                      $adminCommission = ($commission[0]->commission * $deduction) / 100;
 
                  } else {
-                     $syscommission = DB::table('systemflag')->where('name', 'PujaCommission')->select('value')->get();
+                     $syscommission = DB::table('systemflag')->where('name', 'PujaCommission')->select('value')session()->get();
 
                      $adminCommission = ($syscommission[0]->value * $deduction) / 100;
 
@@ -343,7 +342,7 @@ class PujaController extends Controller
 
             $Id=authcheck()['id'];
 
-            $astrologerPujaList = PujaOrder::with(['astrologer', 'package'])->where('user_id', $Id)->orderBy('id','DESC')->get();
+            $astrologerPujaList = PujaOrder::with(['astrologer', 'package'])->where('user_id', $Id)->orderBy('id','DESC')session()->get();
 
             $currency = SystemFlag::where('name', 'currencySymbol')->first();
 
@@ -358,7 +357,7 @@ class PujaController extends Controller
 
             $Id=authcheck()['id'];
             $astrologerPujaList = Puja::join('user_pujarequest_by_astrologers','user_pujarequest_by_astrologers.puja_id','pujas.id')->where('user_pujarequest_by_astrologers.userId',$Id)->join('astrologers','astrologers.id','user_pujarequest_by_astrologers.AstrologerId')->select('pujas.*','astrologers.name as astrologername','astrologers.slug as astrologerslug')
-            ->where('pujas.puja_start_datetime', '>=', Carbon::now())->orderBy('user_pujarequest_by_astrologers.id','DESC')->get();
+            ->where('pujas.puja_start_datetime', '>=', Carbon::now())->orderBy('user_pujarequest_by_astrologers.id','DESC')session()->get();
             $currency = SystemFlag::where('name', 'currencySymbol')->first();
             return view('frontend.pages.my-astrologer-puja',compact('astrologerPujaList','currency'));
     }
@@ -386,7 +385,7 @@ class PujaController extends Controller
 		}
 
         $session = new HttpSession();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
         $sortBy = $request->sortBy;

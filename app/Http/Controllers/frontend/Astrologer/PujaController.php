@@ -40,7 +40,7 @@ class PujaController extends Controller
         ->first();
 
         $pujas = Puja::where('astrologerId', astroauthcheck()['astrologerId'])
-        ->where('created_by','astrologer')->where('puja_start_datetime', '>', Carbon::now())->orderBy('id','DESC')->get();
+        ->where('created_by','astrologer')->where('puja_start_datetime', '>', Carbon::now())->orderBy('id','DESC')session()->get();
 
         return view('frontend.astrologers.pages.my-puja-list',compact('currency','pujas'));
     }

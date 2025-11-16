@@ -24,7 +24,7 @@ class PujaController extends Controller
             ->where('puja_start_datetime', '>', Carbon::now())
             ->select('id', 'puja_title', 'puja_place', 'puja_price', 'long_description', 'puja_start_datetime', 'puja_end_datetime', 'isAdminApproved', 'puja_images', 'puja_duration')
             ->orderBy('id', 'DESC')
-            ->get();
+            session()->get();
             return response()->json([
                 'recordList' => $pujas,
                 'status' => 200,
@@ -253,7 +253,7 @@ class PujaController extends Controller
                 ->JOIN('users', 'users.id', '=', 'device.userId')
                 ->WHERE('users.id', '=', $request->userId)
                 ->SELECT('device.*', 'users.id as userId', 'users.name')
-                ->get();
+                session()->get();
 
                 $astrologer = DB::table('astrologers')->where('id',$request->astrologerId)->first();
 
@@ -317,7 +317,7 @@ class PujaController extends Controller
             ->join('astrologers','astrologers.id','user_pujarequest_by_astrologers.AstrologerId')
             ->select('pujas.*','astrologers.name as astrologername','astrologers.slug as astrologerslug','user_pujarequest_by_astrologers.id as puja_suggested_id')
             ->where('pujas.puja_start_datetime', '>=', Carbon::now())
-            ->get();
+            session()->get();
             
             return response()->json([
                 "status" => 200,

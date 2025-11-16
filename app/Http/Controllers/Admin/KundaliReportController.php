@@ -63,7 +63,7 @@ class KundaliReportController extends Controller
 
                 $kundali = $kundali->skip($paginationStart);
                 $kundali = $kundali->take($this->limit);
-                $kundaliEarnings = $kundali->get();
+                $kundaliEarnings = $kundalisession()->get();
                 $kundaliCount = DB::table('kundalis')
                     ->join('users', 'users.id', '=', 'kundalis.createdBy')
                     ->select('users.name as userName','users.contactNo as userContactNo', 'kundalis.pdf_type as kundaliType');
@@ -105,7 +105,7 @@ class KundaliReportController extends Controller
                 $kundaliAmount->skip($paginationStart);
                 $kundaliAmount->take($this->limit);
                 $kundaliAmountCount = $kundaliAmount->count();
-                $kundaliAmount = $kundaliAmount->get();
+                $kundaliAmount = $kundaliAmountsession()->get();
 
 
                 $totalPages = ceil($kundaliAmountCount / $this->limit);

@@ -24,7 +24,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Country;
 use App\Models\EmailTemplate;
 use Exception;
@@ -71,8 +70,7 @@ class AuthController extends Controller
     
                 if($login['status']!=400){
                     
-                    $session = new Session();
-                    $session->set('astrotoken',$login['token']);
+                    session()->put('astrotoken',$login['token']);
         
                     return response()->json([
                         'status' => 200,
@@ -92,7 +90,7 @@ class AuthController extends Controller
                 $fullMobile = (string)$formsgcountryCode.$request->contactNo;
                 $response = Http::withHeaders([
                   'authkey' => $msg91AuthKey,
-                ])->get('https://control.msg91.com/api/v5/otp/verify', [
+                ])session()->get('https://control.msg91.com/api/v5/otp/verify', [
                     'otp' => $request->otp,
                     'mobile' => $fullMobile
                 ]);
@@ -103,8 +101,7 @@ class AuthController extends Controller
             
                     if($login['status']!=400){
                         
-                        $session = new Session();
-                        $session->set('astrotoken',$login['token']);
+                        session()->put('astrotoken',$login['token']);
             
                         return response()->json([
                             'status' => 200,
@@ -138,16 +135,16 @@ class AuthController extends Controller
         $categories = AstrologerCategory::all();
         $skills = Skill::all();
         $country = Country::all();
-        $languages = DB::table('languages')->get();
-        $mainSourceBusiness = MainSourceOfBusiness::query()->get();
-        $highestQualification = HighestQualification::query()->get();
-        $qualifications = DegreeOrDiploma::query()->get();
-        $jobs = FulltimeJob::query()->get();
-        $countryTravel = TravelCountry::query()->get();
+        $languages = DB::table('languages')session()->get();
+        $mainSourceBusiness = MainSourceOfBusiness::query()session()->get();
+        $highestQualification = HighestQualification::query()session()->get();
+        $qualifications = DegreeOrDiploma::query()session()->get();
+        $jobs = FulltimeJob::query()session()->get();
+        $countryTravel = TravelCountry::query()session()->get();
         $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
         $getsystemflag = collect($getsystemflag['recordList']);
         $appname = $getsystemflag->where('name', 'AppName')->first();
-        $documents = AstrologerDocument::query()->get();
+        $documents = AstrologerDocument::query()session()->get();
 
 
         return view('frontend.astrologers.pages.astrologers-registration',compact('categories','skills','languages','mainSourceBusiness','qualifications','jobs','countryTravel','highestQualification','appname','country','documents'));
@@ -315,7 +312,7 @@ class AuthController extends Controller
             $astrologer->upi = $request->upi;
 
 
-            $documents = AstrologerDocument::query()->get();
+            $documents = AstrologerDocument::query()session()->get();
             foreach ($documents as $document) {
                 $columnName = Str::snake($document->name);
 
@@ -427,8 +424,7 @@ class AuthController extends Controller
     {
         if(!astroauthcheck())
         return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $logout = Http::withoutVerifying()->post(url('/') . '/api/logout', [
             'token' => $token,
         ])->json();
@@ -439,8 +435,7 @@ class AuthController extends Controller
             $userDeviceDetail->updated_at = Carbon::now()->timestamp;
             $userDeviceDetail->update();
         }
-        $session = new Session();
-        $session->remove('astrotoken');
+        session()->remove('astrotoken');
         return response()->json([
             "message" => "Logout User Successfully",
         ], 200);

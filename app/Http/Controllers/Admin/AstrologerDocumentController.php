@@ -54,7 +54,7 @@ class AstrologerDocumentController extends Controller
                 $document->orderBy('id', 'DESC');
                 $document->skip($paginationStart);
                 $document->take($this->limit);
-                $document = $document->get();
+                $document = $documentsession()->get();
                 $documentCount = AstrologerDocument::query();
                 $documentCount = $documentCount->count();
                 $totalPages = ceil($documentCount / $this->limit);

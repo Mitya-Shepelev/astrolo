@@ -44,7 +44,7 @@ class ProfileBoostController extends Controller
 
                   $profilelist = $query->skip($paginationStart)
                                      ->take($this->limit)
-                                     ->get();
+                                     session()->get();
                   return view('pages.profile-boost-list', compact('profilelist',  'totalPages', 'totalRecords', 'start', 'end', 'page'));
               } else {
                   return redirect(LOGINPATH);
@@ -214,7 +214,7 @@ class ProfileBoostController extends Controller
                  }
 
                  // Pagination
-                 $boosted = $boosted->skip($paginationStart)->take($this->limit)->groupBy('astrologer_boosted_profiles.id')->get();
+                 $boosted = $boosted->skip($paginationStart)->take($this->limit)->groupBy('astrologer_boosted_profiles.id')session()->get();
                  $totalRecords = $boosted->count();
                  $totalPages = ceil($totalRecords / $this->limit);
                  $page = min($page, $totalPages);

@@ -160,7 +160,7 @@ class LiveAstroController extends Controller
             ->whereNotNull('schedule_live_date')
             ->whereNotNull('schedule_live_time')
             ->orderByRaw("CONCAT(schedule_live_date, ' ', schedule_live_time) ASC")
-            ->get();
+            session()->get();
 
         $now = Carbon::now();
 
@@ -201,14 +201,14 @@ class LiveAstroController extends Controller
             ->where('astrologer_followers.astrologerId', $astrologerId)
             ->where('user_roles.roleId', 3)
             ->select('user_device_details.*', 'astrologer_followers.userId')
-            ->get();
+            session()->get();
 
         // Reminder users
         $reminderUsers = DB::table('user_reminders')
             ->join('user_device_details', 'user_device_details.userId', '=', 'user_reminders.userId')
             ->where('user_reminders.astrologerId', $astrologerId)
             ->select('user_device_details.*', 'user_reminders.userId')
-            ->get();
+            session()->get();
 
         // Merge both
         $allUsers = $followers->merge($reminderUsers);
@@ -265,7 +265,7 @@ class LiveAstroController extends Controller
         $liveAstrologer = Astrologer::join('liveastro', 'liveastro.astrologerId', '=', 'astrologers.id')
             ->where('liveastro.isActive', true)
             ->orderBy('liveastro.id', 'DESC')
-            ->get();
+            session()->get();
 
         // Check if authorization header exists
         if ($req->header('Authorization')) {
@@ -386,7 +386,7 @@ class LiveAstroController extends Controller
 
             $chat = LiveAstro::query()
                 ->where('astrologerId', '=', $req->astrologerId)
-                ->get();
+                session()->get();
 
             if ($chat) {
                 $chat[0]->liveChatToken = $req->liveChatToken;
@@ -410,7 +410,7 @@ class LiveAstroController extends Controller
         try {
             $token = DB::table('liveastro')
                 ->where('channelName', '=', $req->channelName)
-                ->get();
+                session()->get();
             return response()->json([
                 'message' => 'Get Token Successfully',
                 'status' => 200,
@@ -437,13 +437,13 @@ class LiveAstroController extends Controller
                         ->whereRaw('astrologers.id = liveastro.astrologerId');
                 })
                 ->where('astrologers.isVerified', 1)
-                ->get();
+                session()->get();
 
             if ($upcomingAstrologer && count($upcomingAstrologer) > 0) {
                 foreach ($upcomingAstrologer as $upcoming) {
                     $astrologerAvailability = DB::table('astrologer_availabilities')
                         ->where('astrologerId', '=', $upcoming->id)
-                        ->get();
+                        session()->get();
 
                     $working = [];
                     if ($astrologerAvailability && count($astrologerAvailability) > 0) {
@@ -502,13 +502,13 @@ class LiveAstroController extends Controller
                         ->whereRaw('astrologers.id = liveastro.astrologerId');
                 })
                 ->where('astrologers.name', 'LIKE', '%' . $req->searchString . '%')
-                ->get();
+                session()->get();
 
             if ($upcomingAstrologer && count($upcomingAstrologer) > 0) {
                 foreach ($upcomingAstrologer as $upcoming) {
                     $astrologerAvailability = DB::table('astrologer_availabilities')
                         ->where('astrologerId', '=', $upcoming->id)
-                        ->get();
+                        session()->get();
 
                     $working = [];
                     if ($astrologerAvailability && count($astrologerAvailability) > 0) {
@@ -676,13 +676,13 @@ class LiveAstroController extends Controller
             ->join('user_device_details', 'user_device_details.userId', '=', 'astrologer_followers.userId')
             ->where('astrologer_followers.astrologerId', $astrologer->id)
             ->select('user_device_details.*', 'astrologer_followers.userId')
-            ->get();
+            session()->get();
 
         $reminderUsers = DB::table('user_reminders')
             ->join('user_device_details', 'user_device_details.userId', '=', 'user_reminders.userId')
             ->where('user_reminders.astrologerId', $astrologer->id)
             ->select('user_device_details.*', 'user_reminders.userId')
-            ->get();
+            session()->get();
 
         $allUsers = $followers->merge($reminderUsers);
 
@@ -799,7 +799,7 @@ class LiveAstroController extends Controller
                         ->join('astrologers', 'astrologers.id', '=', 'liveastro.astrologerId')
                         ->where('liveastro.astrologerId', $astrologer->id) // only login astrologers
                         ->orderBy('liveastro.schedule_live_date', 'desc')
-                        ->get();
+                        session()->get();
 
                     return response()->json([
                         'status' => 200,
@@ -828,7 +828,7 @@ class LiveAstroController extends Controller
                 ->join('astrologers', 'astrologers.id', '=', 'liveastro.astrologerId')
                 ->where('liveastro.schedule_live_date', '>=', $today)
                 ->orderBy('liveastro.schedule_live_date', 'asc')
-                ->get();
+                session()->get();
 
             return response()->json([
                 'status' => 200,
@@ -985,7 +985,7 @@ class LiveAstroController extends Controller
 
         $schedules = LiveAstro::where('astrologerId', $astrologerId)
             ->orderBy('schedule_live_date', 'desc')
-            ->get();
+            session()->get();
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -1071,7 +1071,7 @@ class LiveAstroController extends Controller
             ->where('astrologer_followers.astrologerId', $req->astrologerId)
             ->where('user_roles.roleId', 3) // Assuming roleId = 3 is for users
             ->select('user_device_details.*')
-            ->get();
+            session()->get();
 
         if ($followers->isEmpty()) {
             return response()->json(['message' => 'No followers found for this astrologer'], 200);

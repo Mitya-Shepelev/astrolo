@@ -38,8 +38,7 @@ class PayUmoneyService
     public function processPayUmoneyRequest($request)
     {
 
-         $session = new \Symfony\Component\HttpFoundation\Session\Session;
-        $pay_id=$session->get('pay_id');
+        $pay_id=session()->get('pay_id');
 
         // Check if payment gateway is enable
         if ($this->configItem['enable'] == true) {

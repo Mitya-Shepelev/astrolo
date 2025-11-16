@@ -72,7 +72,7 @@ class AppReviewController extends Controller
                 //->where('app_reviews.appId', '=', $req->appId)
 				   ->where('app_reviews.userId', '=', $id)
                 ->select('app_reviews.review', 'users.profile', 'users.name', 'users.location')
-                ->get();
+                session()->get();
             return response()->json([
                 'recordList' => $appReview,
                 'status' => 200,

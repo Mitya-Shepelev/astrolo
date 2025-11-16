@@ -3,7 +3,6 @@
 
 @php
 
-    use Symfony\Component\HttpFoundation\Session\Session;
     use Illuminate\Support\Facades\Artisan;
     use App\Models\AstrologerModel\AstrologerStory;
     use Illuminate\Support\Facades\DB;
@@ -11,8 +10,7 @@
     use Carbon\Carbon;
     
     if (astroauthcheck()) {
-    $session = new Session();
-    $token = $session->get('astrotoken');
+    $token = session()->get('astrotoken');
     Artisan::call('cache:clear');
     $getProfile = Http::withoutVerifying()
     ->post(url('/') . '/api/getProfile', [
@@ -33,7 +31,7 @@
     
     $chatrequest = DB::table('chatrequest')
     ->where('userId', astroauthcheck()['id'])
-    ->get();
+    session()->get();
     
     $twentyFourHoursAgo = Carbon::now()->subHours(24);
     $stories = AstrologerStory::select(
@@ -46,7 +44,7 @@
     ->where('created_at', '<=', Carbon::now())
     ->where('astrologerId', astroauthcheck()['astrologerId'])
     ->orderBy('created_at', 'DESC')
-    ->get();
+    session()->get();
     }
     $logo = DB::table('systemflag')->where('name', 'PartnerLogo')->select('value')->first();
     $appName = DB::table('systemflag')->where('name', 'AppName')->select('value')->first();
@@ -82,7 +80,7 @@
     $otplessAppId = $getsystemflag->where('name', 'otplessAppId')->first();
 
     $getsystemflags = DB::table('systemflag')
-    ->get();
+    session()->get();
     $freekundali = $getsystemflags->where('name', 'FreeKundali')->first();
     $kundali_matching = $getsystemflags->where('name', 'KundaliMatching')->first();
     $panchang = $getsystemflags->where('name', 'TodayPanchang')->first();

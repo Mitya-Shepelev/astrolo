@@ -107,7 +107,7 @@ class NewsController extends Controller
                 $news->orderBy('id', 'DESC');
                 $news->skip($paginationStart);
                 $news->take($this->limit);
-                $news = $news->get();
+                $news = $newssession()->get();
                 $totalPages = ceil($newsCount / $this->limit);
                 $totalRecords = $newsCount;
                 $start = ($this->limit * ($page - 1)) + 1;

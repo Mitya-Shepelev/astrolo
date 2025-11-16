@@ -5,7 +5,7 @@
 @php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-->get();
+session()->get();
 @endphp
 <style>
     select[name="country"].select2+.select2-container {

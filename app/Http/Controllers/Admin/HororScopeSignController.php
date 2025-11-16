@@ -84,7 +84,7 @@ class HororScopeSignController extends Controller
                 $signs->orderBy('id', 'DESC');
                 $signs->skip($paginationStart);
                 $signs->take($this->limit);
-                $signs = $signs->get();
+                $signs = $signssession()->get();
                 $totalPages = ceil($hororscopeSignCount / $this->limit);
                 $totalRecords = $hororscopeSignCount;
                 $start = ($this->limit * ($page - 1)) + 1;

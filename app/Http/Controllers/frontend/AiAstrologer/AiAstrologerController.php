@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Auth;
 use DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 use App\Models\User;
 use App\Models\UserModel\UserRole;
@@ -60,8 +59,7 @@ class AiAstrologerController extends Controller
                 $paginationStart = ($page - 1) * $this->limit;
 
                 // $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-                $session = new Session();
-                $token = $session->get('token');
+                $token = session()->get('token');
                 $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();
@@ -78,7 +76,7 @@ class AiAstrologerController extends Controller
                     })
                     ->whereNull('type')
                     ->orderBy('id','DESC')
-                    ->get()
+                    session()->get()
                     ->map(function ($astro) {
                         $astro->primary_skills_names = $astro->primarySkills()->pluck('name');
                         $astro->all_skills_names = $astro->allSkills()->pluck('name');
@@ -91,7 +89,7 @@ class AiAstrologerController extends Controller
                     $totalPages = ceil($totalRecords / $this->limit);
                     // Adjust page number if it exceeds total pages
                     $page = min($page, $totalPages);
-                    //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)->get();
+                    //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)session()->get();
                     $aiAstrologers = $aiAstrologers->forPage($page, $this->limit);
                     // Calculate start and end records for the current page
                     $start = ($this->limit * ($page - 1)) + 1;
@@ -263,8 +261,7 @@ class AiAstrologerController extends Controller
                     $userId=authcheck()['id'];
                 }
                 // $getsystemflag  = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-                $session = new Session();
-                $token = $session->get('token');
+                $token = session()->get('token');
                 $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();
@@ -275,7 +272,7 @@ class AiAstrologerController extends Controller
                     // if (authcheck()) {
                     $aiAstrologers = AiAstrologer::orderBy('id', 'desc')
                     ->whereNull('type')
-                    ->get()
+                    session()->get()
                     ->map(function($astro) {
                         $astro->primary_skills_names    = $astro->primarySkills()->pluck('name');
                         $astro->all_skills_names        = $astro->allSkills()->pluck('name');

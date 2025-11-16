@@ -47,7 +47,7 @@ class DailyHoroScopeController extends Controller
             $totalPages = ceil($dailyHoroscopecount / $this->limit);
             $searchString = $request->searchString ? $request->searchString : null;
             
-            $dailyHoroscope = $Horoscope->skip($paginationStart)->take($this->limit)->get();
+            $dailyHoroscope = $Horoscope->skip($paginationStart)->take($this->limit)session()->get();
             
 
             
@@ -58,10 +58,10 @@ class DailyHoroScopeController extends Controller
                 //     $dailyHoroscope = $dailyHoroscope->where("horoscopeSignId", '=', 1);
                 //     $dailyHoroscopeStatics = $dailyHoroscopeStatics->where("horoscopeSignId", '=', 1);
                 // }
-                // $dailyHoroscope = $dailyHoroscope->get();
-                // $dailyHoroscopeStatics = $dailyHoroscopeStatics->get();
+                // $dailyHoroscope = $dailyHoroscopesession()->get();
+                // $dailyHoroscopeStatics = $dailyHoroscopeStaticssession()->get();
                 // $hororscopeSign = HororscopeSign::query();
-                // $signs = $hororscopeSign->orderBy('id', 'DESC')->get();
+                // $signs = $hororscopeSign->orderBy('id', 'DESC')session()->get();
 
                 $start = ($this->limit * ($page - 1)) + 1;
                 $end = ($this->limit * ($page - 1)) + $this->limit < $totalRecords
@@ -86,7 +86,7 @@ class DailyHoroScopeController extends Controller
             //     'error' => ["This Option is disabled for Demo!"],
             // ]);
             if (Auth::guard('web')->check()) {
-                $state = DB::table('dailyhoroscopestatics')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)->get();
+                $state = DB::table('dailyhoroscopestatics')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)session()->get();
                 $statics = array(
                     'luckyTime' => $req->luckyTime,
                     'luckyColor' => $req->luckyColour,
@@ -120,7 +120,7 @@ class DailyHoroScopeController extends Controller
 
     public function addDaily($category, $horoscopeSignId, $horoscopeDate, $percent, $description, $oldSignId, $oldHoroDate)
     {
-        $data = DB::table('dailyhoroscope')->where('category', $category)->where('horoscopeSignId', $horoscopeSignId)->where('horoscopeDate', $horoscopeDate)->get();
+        $data = DB::table('dailyhoroscope')->where('category', $category)->where('horoscopeSignId', $horoscopeSignId)->where('horoscopeDate', $horoscopeDate)session()->get();
         $daily = array(
             'category' => $category,
             'description' => $description,
@@ -147,7 +147,7 @@ class DailyHoroScopeController extends Controller
             //     'error' => ["This Option is disabled for Demo!"],
             // ]);
             if (Auth::guard('web')->check()) {
-                $state = DB::table('dailyhoroscopestatics')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)->get();
+                $state = DB::table('dailyhoroscopestatics')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)session()->get();
                 $statics = array(
                     'luckyTime' => $req->luckyTime,
                     'luckyColor' => $req->luckyColour,
@@ -199,7 +199,7 @@ class DailyHoroScopeController extends Controller
     {
         
         $hororscopeSign = HororscopeSign::query();
-        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')->get();
+        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')session()->get();
         return view('pages.add-daily-horoscope', compact('signs'));
     }
 
@@ -208,7 +208,7 @@ class DailyHoroScopeController extends Controller
       
         $horoscopeSignId = $req->horoscopeSignId;
         $horoscopeDate = $req->horoscopeDate;
-        $dailyHoroscope = DB::table('dailyhoroscope')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)->get();
+        $dailyHoroscope = DB::table('dailyhoroscope')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)session()->get();
         $loveDesc = '';
         $lovePercent = '';
         $healthDesc = '';
@@ -256,9 +256,9 @@ class DailyHoroScopeController extends Controller
             'travelDesc' => $travelDesc ? $travelDesc : '',
             'travelPercent' => $travelPercent ? $travelPercent : '',
         );
-        $dailyHoroscopeStatics = DB::table('dailyhoroscopestatics')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)->get();
+        $dailyHoroscopeStatics = DB::table('dailyhoroscopestatics')->where('horoscopeSignId', $req->horoscopeSignId)->where('horoscopeDate', $req->horoscopeDate)session()->get();
         $hororscopeSign = HororscopeSign::query();
-        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')->get();
+        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')session()->get();
         return view('pages.edit-daily-horoscope', compact('signs', 'dailyHoroscopeStatics', 'data', 'horoscopeSignId', 'horoscopeDate'));
     }
 
@@ -273,7 +273,7 @@ class DailyHoroScopeController extends Controller
                 $feedback->orderBy('id', 'DESC');
                 $feedback->skip($paginationStart);
                 $feedback->take($this->limit);
-                $feedback = $feedback->get();
+                $feedback = $feedbacksession()->get();
                 $totalPages = ceil($feedbackCount / $this->limit);
                 $totalRecords = $feedbackCount;
                 $start = ($this->limit * ($page - 1)) + 1;

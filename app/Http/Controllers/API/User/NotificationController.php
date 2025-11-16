@@ -30,7 +30,7 @@ class NotificationController extends Controller
                 $notification->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $notification->get(),
+                'recordList' => $notificationsession()->get(),
                 'status' => 200,
                 'totalRecords' => $notificationCount,
             ], 200);
@@ -52,7 +52,7 @@ class NotificationController extends Controller
             if ($req->userIds && count(json_decode($req->userIds)) > 0) {
 
                 foreach (json_decode($req->userIds) as $user) {
-                    $userDeviceDetail = DB::table('user_device_details')->where('userId', '=', $user)->get();
+                    $userDeviceDetail = DB::table('user_device_details')->where('userId', '=', $user)session()->get();
                     if ($userDeviceDetail && count($userDeviceDetail) > 0) {
                         $response = FCMService::send(
 
@@ -83,7 +83,7 @@ class NotificationController extends Controller
                     ->join('user_roles', 'user_roles.userId', '=' . 'user_device_details.userId')
                     ->where('user_roles.roleId', '=', 3)
                     ->select('user_device_details.*')
-                    ->get();
+                    session()->get();
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
                     foreach ($userDeviceDetail as $detail) {
                         $details = array($detail);
@@ -115,7 +115,7 @@ class NotificationController extends Controller
                     ->join('user_roles', 'user_roles.userId', '=' . 'user_device_details.userId')
                     ->where('user_roles.roleId', '=', 2)
                     ->select('user_device_details.*')
-                    ->get();
+                    session()->get();
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
                     foreach ($userDeviceDetail as $detail) {
                         $details = array($detail);
@@ -144,7 +144,7 @@ class NotificationController extends Controller
                 }
             } else {
                 $userDeviceDetails = DB::table('user_device_details')
-                    ->get();
+                    session()->get();
                 if ($userDeviceDetails && count($userDeviceDetails) > 0) {
                     foreach ($userDeviceDetails as $detail) {
                         $details = array($detail);
@@ -256,7 +256,7 @@ class NotificationController extends Controller
                 ->where('isActive', '=', true)
                 ->where('user_roles.roleId', '=', 3)
                 ->select('users.*')
-                ->get();
+                session()->get();
             return response()->json([
                 'message' => 'Get User Suucessfully',
                 'status' => 200,

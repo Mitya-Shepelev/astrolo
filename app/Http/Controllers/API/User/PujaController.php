@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use App\Models\Pujapackage;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Illuminate\Support\Facades\Cache;
 use App\Models\ProfileBoost;
 use App\Models\ProfileBoosted;
@@ -26,7 +25,7 @@ class PujaController extends Controller
     public function getPujaCategory(Request $request)
     {
         try {
-            $pujaCategory = PujaCategory::where('isActive', 1)->get();
+            $pujaCategory = PujaCategory::where('isActive', 1)session()->get();
 
             // Convert image paths to full URL
             foreach ($pujaCategory as $category) {
@@ -62,7 +61,7 @@ class PujaController extends Controller
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages(), 'status' => 400], 400);
             }
-            $pujaSubCategory = PujaSubCategory::where('category_id', $request->category_id)->where('isActive', 1)->get();
+            $pujaSubCategory = PujaSubCategory::where('category_id', $request->category_id)->where('isActive', 1)session()->get();
 
             return response()->json([
                 'recordList' => $pujaSubCategory,
@@ -91,7 +90,7 @@ class PujaController extends Controller
                         ->orWhereNull('puja_end_datetime');
                 })
                 ->whereRaw('(puja_start_datetime IS NULL OR puja_end_datetime IS NULL OR puja_start_datetime != puja_end_datetime)')
-                ->get()
+                session()->get()
                 ->filter(function ($puja) {
                     // Skip if start and end datetime are equal
                     if ($puja->puja_start_datetime && $puja->puja_end_datetime && $puja->puja_start_datetime == $puja->puja_end_datetime) {
@@ -117,7 +116,7 @@ class PujaController extends Controller
                 $Pujalist = Puja::where('puja_status', 1)
                     ->where('created_by', 'admin')
                     ->whereRaw('(puja_start_datetime IS NULL OR puja_end_datetime IS NULL OR puja_start_datetime != puja_end_datetime)')
-                    ->get()
+                    session()->get()
                     ->filter(function ($puja) {
                         if ($puja->puja_start_datetime && $puja->puja_end_datetime && $puja->puja_start_datetime == $puja->puja_end_datetime) {
                             return false;
@@ -285,7 +284,7 @@ class PujaController extends Controller
 
             $wallet = DB::table('user_wallets')
                 ->where('userId', '=', $id)
-                ->get();
+                session()->get();
 
             // dd($wallet[0]->amount);
 
@@ -367,7 +366,7 @@ class PujaController extends Controller
 
             $HttpSession = new HttpSession();
 
-            $HttpSession->set('pujaOrderRequest', ['payment_type' => 'online', ...$req->all()]);
+            $HttpSessionsession()->put('pujaOrderRequest', ['payment_type' => 'online', ...$req->all()]);
 
 
             return response()->json([
@@ -517,7 +516,7 @@ class PujaController extends Controller
             }
 
             $profileboostListing = ProfileBoosted::where('astrologer_id', $request->astrologer_id)->latest()
-                ->get();
+                session()->get();
 
             return response()->json([
                 'recordList' => $profileboostListing,

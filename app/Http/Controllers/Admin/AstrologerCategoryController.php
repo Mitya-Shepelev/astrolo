@@ -91,7 +91,7 @@ public function addAstrolgerCategoryApi(Request $req)
                 $categories->orderBy('id', 'DESC');
                 $categories->skip($paginationStart);
                 $categories->take($this->limit);
-                $categories = $categories->get();
+                $categories = $categoriessession()->get();
                 $totalPages = ceil($categoryCount / $this->limit);
                 $totalRecords = $categoryCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -199,7 +199,7 @@ public function editAstrolgerCategoryApi(Request $request)
                 $categories->orderBy('id', 'DESC');
                 $categories->skip($paginationStart);
                 $categories->take($this->limit);
-                $categories = $categories->get();
+                $categories = $categoriessession()->get();
                 $totalPages = ceil($categoryCount / $this->limit);
                 $totalRecords = $categoryCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -348,7 +348,7 @@ public function editAstrolgerCategoryApi(Request $request)
                 ->orderBy('puja_categories.id', 'DESC')
                 ->skip($paginationStart)
                 ->take($this->limit)
-                ->get();
+                session()->get();
 
                 $categoryCount = PujaSubCategory::count();
                 $totalPages = ceil($categoryCount / $this->limit);
@@ -494,7 +494,7 @@ public function editAstrolgerCategoryApi(Request $request)
                  $categories->orderBy('id', 'DESC');
                  $categories->skip($paginationStart);
                  $categories->take($this->limit);
-                 $categories = $categories->get();
+                 $categories = $categoriessession()->get();
                  $totalPages = ceil($categoryCount / $this->limit);
                  $totalRecords = $categoryCount;
                  $start = ($this->limit * ($page - 1)) + 1;

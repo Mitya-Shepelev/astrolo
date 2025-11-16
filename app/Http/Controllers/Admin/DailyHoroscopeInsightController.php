@@ -37,9 +37,9 @@ class DailyHoroScopeInsightController extends Controller
                 } else {
                     $dailyHoroscopeInsight = $dailyHoroscopeInsight->where("horoscopeSignId", '=', 1);
                 }
-                $dailyHoroscopeInsight = $dailyHoroscopeInsight->select('dailyhoroscopeinsight.*', 'hororscope_signs.name as signName')->orderBy('dailyhoroscopeinsight.horoscopeDate', 'DESC')->get();
+                $dailyHoroscopeInsight = $dailyHoroscopeInsight->select('dailyhoroscopeinsight.*', 'hororscope_signs.name as signName')->orderBy('dailyhoroscopeinsight.horoscopeDate', 'DESC')session()->get();
                 $hororscopeSign = HororscopeSign::query();
-                $signs = $hororscopeSign->get();
+                $signs = $hororscopeSignsession()->get();
                 if ($request->filterSign) {
                     $selectedId = $request->filterSign;
                 } else {

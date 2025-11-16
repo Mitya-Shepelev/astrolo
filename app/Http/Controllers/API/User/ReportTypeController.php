@@ -30,7 +30,7 @@ class ReportTypeController extends Controller
             $reportType->skip($req->startIndex)->take($req->fetchRecord);
         }
 
-        $recordList = $reportType->get();
+        $recordList = $reportTypesession()->get();
 
         $recordList->transform(function ($item) {
             if (!empty($item->reportImage)) {

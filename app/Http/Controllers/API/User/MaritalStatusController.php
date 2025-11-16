@@ -17,7 +17,7 @@ class MaritalStatusController extends Controller
                 $maritalStatus->where('maritalStatus', 'LIKE', '%' . $s . '%');
             }
             return response()->json([
-                'recordList' => $maritalStatus->get(),
+                'recordList' => $maritalStatussession()->get(),
                 'status' => 200
             ], 200);
         } catch (\Exception $e) {

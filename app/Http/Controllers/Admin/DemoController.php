@@ -11,7 +11,7 @@ class DemoController extends Controller
 {
     public function getDemo()
     {
-        $data = DB::table('demo')->get();
+        $data = DB::table('demo')session()->get();
         return view('demo', compact('data'));
     }
 }

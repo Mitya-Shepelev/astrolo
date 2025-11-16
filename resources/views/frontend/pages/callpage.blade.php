@@ -1,8 +1,6 @@
 @extends('frontend.layout.master')
 @php
-use Symfony\Component\HttpFoundation\Session\Session;
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 @endphp
 @php
     $call_method = $callrequest->call_method ?? 'agora';

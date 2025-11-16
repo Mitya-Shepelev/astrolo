@@ -14,7 +14,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 
 class CourseController extends Controller
 {
@@ -23,7 +22,7 @@ class CourseController extends Controller
     {
         try {
 
-            $getCoursecategory=CourseCategory::where('isActive',1)->orderBy('id', 'DESC')->get();
+            $getCoursecategory=CourseCategory::where('isActive',1)->orderBy('id', 'DESC')session()->get();
             $coursecategoryCount = Course::count();
             return response()->json([
                 'recordList' => $getCoursecategory,
@@ -52,7 +51,7 @@ class CourseController extends Controller
             $getCourse = $getCourse->where('course_category_id', $request->course_category_id);
             }
 
-            $getCourse = $getCourse->orderBy('id', 'DESC')->get();
+            $getCourse = $getCourse->orderBy('id', 'DESC')session()->get();
             foreach ($getCourse as $course) {
             $course->category_name = $course->category ? $course->category->name : null;
             }
@@ -125,7 +124,7 @@ class CourseController extends Controller
                 ], 400);
             }
 
-            $getChapters=CourseChapter::where('course_id',$request->course_id)->where('isActive',1)->orderBy('id', 'DESC')->get();
+            $getChapters=CourseChapter::where('course_id',$request->course_id)->where('isActive',1)->orderBy('id', 'DESC')session()->get();
             foreach ($getChapters as $chapters) {
                 $chapters->course ? $chapters->course->name : null;
             }
@@ -203,18 +202,18 @@ class CourseController extends Controller
 
            $wallet = DB::table('user_wallets')
            ->where('userId', '=', $id)
-           ->get();
+           session()->get();
 
 
 
            $commission = DB::table('commissions')
            ->where('commissionTypeId', '=', '8')
            ->where('astrologerId', '=', $request->astrologerId)
-           ->get();
+           session()->get();
             if ($commission && count($commission) > 0) {
                 $adminCommission = ($commission[0]->commission * $totalPayable) / 100;
             } else {
-                $syscommission = DB::table('systemflag')->where('name', 'GiftCommission')->select('value')->get();
+                $syscommission = DB::table('systemflag')->where('name', 'GiftCommission')->select('value')session()->get();
 
                 $adminCommission = $totalPayable;
             }
@@ -348,7 +347,7 @@ class CourseController extends Controller
             $lastPayment = Payment::where('userId', $id)->latest()->first();
 
             $HttpSession = new HttpSession();
-            $HttpSession->set('courseOrderRequest',['payment_type' => 'online',...$request->all()]);
+            $HttpSessionsession()->put('courseOrderRequest',['payment_type' => 'online',...$request->all()]);
 
 
             return response()->json([
@@ -380,7 +379,7 @@ class CourseController extends Controller
                 ], 400);
             }
 
-            $courseOrder = CourseOrder::with('course','courseChapters')->where('astrologerId',$request->astrologerId)->get();
+            $courseOrder = CourseOrder::with('course','courseChapters')->where('astrologerId',$request->astrologerId)session()->get();
 
             $courseOrdercount = CourseOrder::where('astrologerId',$request->astrologerId)->count();
 

@@ -17,7 +17,7 @@ class AdvertisementController extends Controller
                 $advertisement->where('channel', 'LIKE', '%' . $s . '%');
             }
             return response()->json([
-                'recordList' => $advertisement->get(),
+                'recordList' => $advertisementsession()->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception$e) {

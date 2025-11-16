@@ -32,7 +32,7 @@ class BannerController extends Controller
                 ->count();
 
             return response()->json([
-                'recordList' => $banner->get(),
+                'recordList' => $bannersession()->get(),
                 'status' => 200,
                 'totalRecords' => $bannerCount,
             ], 200);
@@ -48,7 +48,7 @@ class BannerController extends Controller
     public function getBannerType()
     {
         try {
-            $bannerType = DB::table('banner_types')->where('isActive', '=', 1)->get();
+            $bannerType = DB::table('banner_types')->where('isActive', '=', 1)session()->get();
             return response()->json([
                 'message' => 'Banner Type Get sucessfully',
                 'recordList' => $bannerType,

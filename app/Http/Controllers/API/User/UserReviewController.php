@@ -81,7 +81,7 @@ class UserReviewController extends Controller
                 ->join('users', 'user_reviews.userId', '=', 'users.id')
                 ->join('astromall_products', 'user_reviews.astromallProductId', '=', 'astromall_products.id')
                 ->select('users.name', 'users.profile')
-                ->get();
+                session()->get();
             return response()->json([
                 'recordList' => $userReview,
                 'status' => 200,
@@ -107,12 +107,12 @@ class UserReviewController extends Controller
                 ->join('users as u', 'u.id', '=', 'urv.userId')
                 ->where('urv.astrologerId', '=', $req->astrologerId)
                 ->select('urv.*', 'u.name as userName', 'u.profile')
-                ->get();
+                session()->get();
 
             $blockReview = DB::table('blockuserreview')
                 ->where('userId', '=', $id)
                 ->where('isBlocked', '=', true)
-                ->get();
+                session()->get();
             $review = [];
             if ($blockReview && count($blockReview) > 0) {
                 for ($i = 0; $i < count($reviews); $i++) {
@@ -153,7 +153,7 @@ class UserReviewController extends Controller
                     $astrologerUserReview = $astrologerUserReview->where('ur.userId', '=', $req->userId);
                 }
                 $astrologerUserReview = $astrologerUserReview->select('users.name', 'users.profile', 'ur.*');
-                $astrologerUserReview = $astrologerUserReview->get();
+                $astrologerUserReview = $astrologerUserReviewsession()->get();
                 return response()->json([
                     'recordList' => $astrologerUserReview,
                     'status' => 200,
@@ -292,7 +292,7 @@ class UserReviewController extends Controller
                 'reviewId' => $req->id,
             );
             DB::table('blockuserreview')->insert($data);
-            $userReview = DB::table('user_reviews')->where('id', '=', $req->id)->get();
+            $userReview = DB::table('user_reviews')->where('id', '=', $req->id)session()->get();
             return response()->json([
                 'message' => 'User review Block Successfully',
                 'status' => 200,
@@ -319,10 +319,10 @@ class UserReviewController extends Controller
                 ->join('users as u', 'u.id', '=', 'ur.userId')
                 ->where('astromallProductId', '=', $req->astromallProductId)
                 ->select('ur.*', 'u.name as userName', 'u.profile')
-                ->get();
+                session()->get();
             $blockReview = DB::table('blockuserreview')
                 ->where('userId', '=', $id)
-                ->get();
+                session()->get();
             $review = [];
             if ($blockReview && count($blockReview) > 0) {
                 for ($i = 0; $i < count($reviews); $i++) {
@@ -363,10 +363,10 @@ class UserReviewController extends Controller
                 ->join('users', 'users.id', '=', 'user_reviews.userId')
                 ->where('astrologerId', '=', $req->astrologerId)
                 ->select('user_reviews.*', 'users.name as userName', 'users.profile')
-                ->get();
+                session()->get();
             $blockReview = DB::table('blockuserreview')
                 ->where('userId', '=', $id)
-                ->get();
+                session()->get();
             $review = [];
             if ($blockReview && count($blockReview) > 0) {
                 for ($i = 0; $i < count($reviews); $i++) {
@@ -409,7 +409,7 @@ class UserReviewController extends Controller
                 $reviews->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $reviews->get(),
+                'recordList' => $reviewssession()->get(),
                 'status' => 200,
                 'totalRecords' => $reviewsCount,
             ], 200);

@@ -32,14 +32,14 @@ class WaitListController extends Controller
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'user_device_details.userId')
                 ->WHERE('astrologers.id', '=', $req->astrologerId)
                 ->SELECT('user_device_details.*','astrologers.userId as astrologerUserId', 'astrologers.name')
-                ->get();
+                session()->get();
 
 
                 // by me
                 $user = DB::table('users')->where('users.id', '=', $req->userId)
                 ->join('user_device_details', 'user_device_details.userId', 'users.id')
                 ->select('users.name','profile','user_device_details.fcmToken')
-                ->get();
+                session()->get();
 
             if ($req->requestType == 'Chat') {
 
@@ -126,7 +126,7 @@ class WaitListController extends Controller
                 ->where('channelName', '=', $req->channelName)
                 ->join('user_device_details','user_device_details.userId','waitlist.userId')
                 ->select('waitlist.*','user_device_details.subscription_id')
-                ->get();
+                session()->get();
             return response()->json([
                 'message' => 'Get waitlist successfully',
                 'recordList' => $waitList,

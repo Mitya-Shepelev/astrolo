@@ -14,7 +14,7 @@ class SkillController extends Controller
         try {
             $skill = Skill::query()->where('isActive', '=', '1');
             return response()->json([
-                'recordList' => $skill->get(),
+                'recordList' => $skillsession()->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception $e) {
@@ -41,7 +41,7 @@ class SkillController extends Controller
             }
             $skillCount = Skill::query();
             return response()->json([
-                'recordList' => $skill->get(),
+                'recordList' => $skillsession()->get(),
                 'status' => 200,
                 'totalRecord' => $skillCount,
             ], 200);

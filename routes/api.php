@@ -53,7 +53,6 @@ use App\Http\Controllers\API\User\UserOrderController;
 use App\Http\Controllers\API\User\UserReportController;
 use App\Http\Controllers\API\User\UserReviewController;
 use App\Http\Controllers\API\User\WaitListController;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\User\PujaController;
 use App\Http\Controllers\API\User\ExotelController;
@@ -68,8 +67,7 @@ use App\Http\Controllers\API\User\TrainingVideoController;
 use App\Http\Controllers\Admin\SendScheduledNotificationsController;
 
 
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 header('Authorization:Bearer '.$token);
 // header('Content-Type:application/json');
 header('Accept:application/json');

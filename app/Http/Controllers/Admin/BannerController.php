@@ -96,7 +96,7 @@ class BannerController extends Controller
                             ->orderBy('banners.id', 'DESC')
                             ->skip($paginationStart)
                             ->take($this->limit)
-                            ->get();
+                            session()->get();
                 
                 // Counting total banners
                 $bannerCount = Banner::leftJoin('banner_types', 'banners.bannerTypeId', '=', 'banner_types.id')->count();
@@ -108,7 +108,7 @@ class BannerController extends Controller
                 $end = min($paginationStart + $this->limit, $totalRecords);
                 
                 // Fetching banner types
-                $bannerType = DB::table('banner_types')->where('isActive', '=', 1)->get();
+                $bannerType = DB::table('banner_types')->where('isActive', '=', 1)session()->get();
                 
                 // Returning view with data
                 return view('pages.banner-list', compact('banners', 'bannerType', 'totalPages', 'totalRecords', 'start', 'end', 'page'));

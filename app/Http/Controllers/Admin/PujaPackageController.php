@@ -92,7 +92,7 @@ class PujaPackageController extends Controller
 
                 $packeges = $query->skip($paginationStart)
                                    ->take($this->limit)
-                                   ->get();
+                                   session()->get();
                 return view('pages.package-list', compact('packeges',  'totalPages', 'totalRecords', 'start', 'end', 'page'));
             } else {
                 return redirect(LOGINPATH);
@@ -196,7 +196,7 @@ public function PackageStatus(Request $request)
                   $Pujafaq->orderBy('id', 'DESC');
                   $Pujafaq->skip($paginationStart);
                   $Pujafaq->take($this->limit);
-                  $Pujafaq = $Pujafaq->get();
+                  $Pujafaq = $Pujafaqsession()->get();
                   $totalPages = ceil($categoryCount / $this->limit);
                   $totalRecords = $categoryCount;
                   $start = ($this->limit * ($page - 1)) + 1;

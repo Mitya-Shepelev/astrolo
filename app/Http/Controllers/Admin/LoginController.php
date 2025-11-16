@@ -24,7 +24,7 @@ class LoginController extends Controller
                 'email' => 'required|email',
                 'password' => 'required',
             ]);
-            $user = DB::table('users')->where('email', '=', $request->email)->where('isDelete', false)->get();
+            $user = DB::table('users')->where('email', '=', $request->email)->where('isDelete', false)session()->get();
             if ($validator->fails()) {
                 return response()->json([
                     'error' => $validator->getMessageBag()->toArray(),
@@ -48,14 +48,14 @@ class LoginController extends Controller
                         ->join('adminpages', 'adminpages.id', 'rolepages.adminPageId')
                         ->where('teamRoleId', $teamMember->teamRoleId)
                         ->select('adminpages.*')
-                        ->get();
+                        session()->get();
                     $pageGroup = DB::table('adminpages')
                         ->whereNull('pageGroup')
-                        ->get();
+                        session()->get();
                     for ($i = 0; $i < count($pageGroup); $i++) {
                         $pages = DB::table('adminpages')
                             ->where('pageGroup', $pageGroup[$i]->id)
-                            ->get();
+                            session()->get();
                         $pageGroup[$i]->sub_menu = [];
                         if ($pages && count($pages) > 0) {
                             for ($j = 0; $j < count($rolePages); $j++) {
@@ -79,7 +79,7 @@ class LoginController extends Controller
                         ->where('teamRoleId', $teamMember->teamRoleId)
                         ->whereNull('adminpages.pageGroup')
                         ->select('adminpages.*')
-                        ->get();
+                        session()->get();
                     for ($i=0; $i < count($parentPages); $i++) {
                         $parentPages[$i]->sub_menu  =[];
                     }

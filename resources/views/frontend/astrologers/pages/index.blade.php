@@ -133,7 +133,6 @@ select option {
 </style>
 @section('content')
 @php
-     use Symfony\Component\HttpFoundation\Session\Session;
      use Illuminate\Support\Facades\DB;
      $getAstrologer=DB::table('astrologers')->where('id',astroauthcheck()['astrologerId'])->first();
 
@@ -379,8 +378,7 @@ select option {
             e.preventDefault();
 
             @php
-                $session = new Session();
-                $token = $session->get('astrotoken');
+                $token = session()->get('astrotoken');
                 $astrologerId=astroauthcheck()['astrologerId'];
             @endphp
 
@@ -428,7 +426,7 @@ select option {
             e.preventDefault();
 
             @php
-                $token = $session->get('astrotoken');
+                $token = session()->get('astrotoken');
             @endphp
 
             var form = $(this).closest('form');
@@ -460,8 +458,7 @@ select option {
             e.preventDefault();
 
             @php
-                $session = new Session();
-                $token = $session->get('astrotoken');
+                $token = session()->get('astrotoken');
                 $astrologerId=astroauthcheck()['astrologerId'];
             @endphp
 
@@ -576,7 +573,7 @@ select option {
             // e.preventDefault();
 
             @php
-                $token = $session->get('astrotoken');
+                $token = session()->get('astrotoken');
             @endphp
 
             var form = $(this).closest('form');
@@ -856,8 +853,7 @@ select option {
         $(document).ready(function() {
 
             @php
-                $session = new Session();
-                $token = $session->get('astrotoken');
+                $token = session()->get('astrotoken');
                 $astrologerId=astroauthcheck()['astrologerId'];
             @endphp
 

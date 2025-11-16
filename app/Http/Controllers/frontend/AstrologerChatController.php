@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Http;
 use App\Models\AdminModel\SystemFlag;
 use App\Models\AstrologerModel\Astrologer;
 use App\Models\AstrologerModel\AstrologerCategory;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Carbon\Carbon;
 use App\Models\UserModel\UserWallet;
 
@@ -23,8 +22,7 @@ class AstrologerChatController extends Controller
             $userId = authcheck()['id'];
         }
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
 
@@ -35,7 +33,7 @@ class AstrologerChatController extends Controller
 
         // $getAstrologerCategory = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerCategory')->json();
 
-        $getAstrologerCategory = AstrologerCategory::where('isActive', 1)->get();
+        $getAstrologerCategory = AstrologerCategory::where('isActive', 1)session()->get();
 
         $getIntakeForm = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/getIntakeForm', [
             'token' => $token,
@@ -212,8 +210,7 @@ class AstrologerChatController extends Controller
         if ($chatrequest->chatStatus != 'Confirmed')
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
 
@@ -239,8 +236,7 @@ class AstrologerChatController extends Controller
         if (!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById', [
             'userId' => authcheck()['id'],
@@ -279,8 +275,7 @@ class AstrologerChatController extends Controller
             return redirect()->route('front.home');
 
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
 
@@ -321,8 +316,7 @@ class AstrologerChatController extends Controller
         if (!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById', [
             'userId' => authcheck()['id'],

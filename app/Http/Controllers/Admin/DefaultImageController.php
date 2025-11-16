@@ -37,7 +37,7 @@ class DefaultImageController extends Controller
                     ->count();
                 $customerProfile = $customerProfile->skip($paginationStart);
                 $customerProfile = $customerProfile->take($this->limit);
-                $customerProfile = $customerProfile->get();
+                $customerProfile = $customerProfilesession()->get();
                 $totalPages = ceil($defaultImageCount / $this->limit);
                 $totalRecords = $defaultImageCount;
                 $start = ($this->limit * ($page - 1)) + 1;

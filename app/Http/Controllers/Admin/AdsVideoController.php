@@ -87,7 +87,7 @@ class AdsVideoController extends Controller
                 $adsVideo = AstrologyVideo::orderBy('id', 'DESC')
                     ->skip($paginationStart)
                     ->take($this->limit)
-                    ->get();
+                    session()->get();
 
                 $adsVideoCount = AstrologyVideo::count();
 

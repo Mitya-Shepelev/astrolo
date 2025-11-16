@@ -28,7 +28,7 @@ class ChatController extends Controller
             ->join('users', 'users.id', '=', 'tickets.userId')
             ->select('users.name as userName', 'users.profile', 'tickets.userId', 'tickets.ticketStatus')
             ->where('tickets.id', '=', $req->id)
-            ->get();
+            session()->get();
 
         $chatId = $req->id . '_' . $user[0]->userId;
         $data = array(
@@ -43,7 +43,7 @@ class ChatController extends Controller
         $firebaseProjectId = DB::table('systemflag')->where('name','firebaseprojectId')->select('value')->first();
         // Use Guzzle or any HTTP client to make requests to Firestore REST API
         $httpClient = new \GuzzleHttp\Client();
-        $response = $httpClient->get("https://firestore.googleapis.com/v1/projects/" . $firebaseProjectId->value . "/databases/(default)/documents/supportChat/{$chatId}/userschat/{$req->id}/messages");
+        $response = $httpClientsession()->get("https://firestore.googleapis.com/v1/projects/" . $firebaseProjectId->value . "/databases/(default)/documents/supportChat/{$chatId}/userschat/{$req->id}/messages");
 
 
         // Check if 'documents' key exists in the API response
@@ -98,7 +98,7 @@ class ChatController extends Controller
                     ->join('tickets', 'tickets.userId', '=', 'user_device_details.userId')
                     ->where('tickets.id', '=', $req->ticketId)
                     ->select('user_device_details.*')
-                    ->get();
+                    session()->get();
 
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
@@ -135,7 +135,7 @@ class ChatController extends Controller
                     ->join('tickets', 'tickets.userId', '=', 'user_device_details.userId')
                     ->where('tickets.id', '=', $req->ticketId)
                     ->select('user_device_details.*')
-                    ->get();
+                    session()->get();
 
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
@@ -196,7 +196,7 @@ class ChatController extends Controller
                   $paginationStart = ($page - 1) * $this->limit;
 
                    $completedChats = DB::table('chatrequest')->select('users.name as Username','astrologers.name as astrologerName','chatrequest.chatId')->join('astrologers', 'chatrequest.astrologerId', '=', 'astrologers.id') ->join('users', 'users.id', '=', 'chatrequest.userId')
-                             ->where('chatrequest.chatStatus', 'Completed') ->groupBy('chatrequest.userId') ->orderBy('chatrequest.id', 'DESC')->skip($paginationStart)->take($this->limit)->get();
+                             ->where('chatrequest.chatStatus', 'Completed') ->groupBy('chatrequest.userId') ->orderBy('chatrequest.id', 'DESC')->skip($paginationStart)->take($this->limit)session()->get();
                   // dd($completedChats);
                   $totalRecords = $completedChats->count();
 
@@ -232,7 +232,7 @@ class ChatController extends Controller
             $firebaseProjectId = DB::table('systemflag')->where('name','firebaseprojectId')->select('value')->first();
 
                   $httpClient = new \GuzzleHttp\Client();
-                  $response = $httpClient->get("https://firestore.googleapis.com/v1/projects/". $firebaseProjectId->value . "/databases/(default)/documents/chats/{$chatId}/userschat/{$user->astrologerId}/messages");
+                  $response = $httpClientsession()->get("https://firestore.googleapis.com/v1/projects/". $firebaseProjectId->value . "/databases/(default)/documents/chats/{$chatId}/userschat/{$user->astrologerId}/messages");
 
               // Check if 'documents' key exists in the API response
               $apiResponse = json_decode($response->getBody()->getContents(), true);

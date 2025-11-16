@@ -86,10 +86,10 @@ class CommissionController extends Controller
                 $commissionCount = $commissionCount->count();
                 $commission->skip($paginationStart);
                 $commission->take($this->limit);
-                $commission = $commission->get();
+                $commission = $commissionsession()->get();
                 $totalPages = ceil($commissionCount / $this->limit);
-                $commissionType = CommissionType::query()->where('isActive', '=', 1)->get();
-                $astrologer = DB::table('astrologers')->where('isActive', '=', 1)->where('isDelete', '=', 0)->where('isVerified', '=', 1)->get();
+                $commissionType = CommissionType::query()->where('isActive', '=', 1)session()->get();
+                $astrologer = DB::table('astrologers')->where('isActive', '=', 1)->where('isDelete', '=', 0)->where('isVerified', '=', 1)session()->get();
                 $totalRecords = $commissionCount;
                 $start = ($this->limit * ($page - 1)) + 1;
                 $end = ($this->limit * ($page - 1)) + $this->limit < $totalRecords ? ($this->limit * ($page - 1)) + $this->limit : $totalRecords;

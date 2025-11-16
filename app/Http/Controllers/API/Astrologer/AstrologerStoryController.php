@@ -137,7 +137,7 @@ public function getStory(Request $req)
             ->where('created_at', '<=', Carbon::now())
             ->where('astrologerId', $req->astrologerId)
             ->orderBy('created_at', 'DESC')
-            ->get();
+            session()->get();
 
         //  Get astrologer info once
         $astrologer = DB::table('astrologers')
@@ -234,7 +234,7 @@ public function getStory(Request $req)
                 )
                 ->groupBy('astrologer_stories.astrologerId', 'astrologers.name', 'astrologers.profileImage')
                 ->orderBy('latest_story_date', 'DESC')
-                ->get();
+                session()->get();
 
                  // 🔹 Fix profileImage path dynamically
                 $stories->transform(function ($story) {

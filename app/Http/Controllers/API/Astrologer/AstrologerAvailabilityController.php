@@ -175,7 +175,7 @@ class AstrologerAvailabilityController extends Controller
             }
             $astrologerAvailability = DB::table('astrologer_availabilities')
                 ->where('astrologerId', '=', $req->astrologerId)
-                ->get();
+                session()->get();
             $working = [];
             if ($astrologerAvailability && count($astrologerAvailability) > 0) {
                 $day = [];

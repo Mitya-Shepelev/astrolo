@@ -68,7 +68,7 @@ class UserReportController extends Controller
             // $astrologercountry=Astrologer::where('id', $req->astrologerId)->where('country','India')->first();   // commented
             $astrologercountry=Astrologer::where('id', $req->astrologerId)->where('countryCode','+91')->first();  // added
 
-            $reportCharge = Astrologer::where('id', '=', $req->astrologerId)->get();
+            $reportCharge = Astrologer::where('id', '=', $req->astrologerId)session()->get();
 
             // if($user_country){
             //     $reportCharge[0]->reportRate=convertinrtousd($reportCharge[0]->reportRate);
@@ -108,16 +108,16 @@ class UserReportController extends Controller
                 $commission = DB::table('commissions')
                     ->where('commissionTypeId', '=', '3')
                     ->where('astrologerId', '=', $req->astrologerId)
-                    ->get();
+                    session()->get();
                 if ($commission && count($commission) > 0) {
                     $adminCommission = ($commission[0]->commission * $reportCharge[0]->reportRate) / 100;
                 } else {
-                    $syscommission = DB::table('systemflag')->where('name', 'ReportCommission')->select('value')->get();
+                    $syscommission = DB::table('systemflag')->where('name', 'ReportCommission')->select('value')session()->get();
                     $adminCommission = ($syscommission[0]->value * $reportCharge[0]->reportRate) / 100;
                 }
                 $astrologerCommission = $reportCharge[0]->reportRate - $adminCommission;
 
-                $userwallet = Db::Table('user_wallets')->where('userId', '=', $req->userId)->select('amount')->get();
+                $userwallet = Db::Table('user_wallets')->where('userId', '=', $req->userId)->select('amount')session()->get();
                 $data = array(
                     // 'amount' => $userwallet[0]->amount - ($user_country ? ($reportCharge[0]->reportRate * $inr_usd_conv_rate->value) : $reportCharge[0]->reportRate),
                     'amount' => $userwallet[0]->amount - $reportCharge[0]->reportRate,
@@ -136,8 +136,8 @@ class UserReportController extends Controller
                     'inr_usd_conversion_rate'=>$inr_usd_conv_rate->value,
                 );
                 DB::table('wallettransaction')->insert($transaction);
-                $astrologerUser = DB::Table('astrologers')->where('id', $req->astrologerId)->select('userId')->get();
-                $astrologerWallet = DB::Table('user_wallets')->where('userId', '=', $astrologerUser[0]->userId)->select('amount')->get();
+                $astrologerUser = DB::Table('astrologers')->where('id', $req->astrologerId)->select('userId')session()->get();
+                $astrologerWallet = DB::Table('user_wallets')->where('userId', '=', $astrologerUser[0]->userId)->select('amount')session()->get();
                 $astrologerWall = array(
                     'userId' => $astrologerUser[0]->userId,
                     // 'amount' => $astrologerWallet && count($astrologerWallet) > 0 ? $astrologerWallet[0]->amount + ($astrologercountry ? ($astrologerCommission * $inr_usd_conv_rate->value) : $astrologerCommission) : ($astrologercountry ? ($astrologerCommission * $inr_usd_conv_rate->value) : $astrologerCommission),
@@ -200,12 +200,12 @@ class UserReportController extends Controller
                     ->JOIN('astrologers', 'astrologers.userId', '=', 'user_device_details.userId')
                     ->WHERE('astrologers.id', '=', $req->astrologerId)
                     ->SELECT('user_device_details.*','astrologers.userId as astrologerUserId', 'astrologers.name')
-                    ->get();
+                    session()->get();
 
                     $user = DB::table('users')->where('users.id', '=', $req->userId)
                     ->join('user_device_details', 'user_device_details.userId', 'users.id')
                     ->select('users.id','users.name','users.profile','user_device_details.fcmToken')
-                    ->get();
+                    session()->get();
 
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
@@ -277,7 +277,7 @@ class UserReportController extends Controller
                 ->whereNull('reportFile')
                 ->select('user_reports.*', 'users.name as userName', 'users.profile', 'users.contactNo', 'report_types.reportImage', 'report_types.title as reportType')
                 ->orderBy('user_reports.id', 'DESC')
-                ->get();
+                session()->get();
 
             return response()->json([
                 'recordList' => $userReport,
@@ -408,7 +408,7 @@ class UserReportController extends Controller
                 ->JOIN('users', 'users.id', '=', 'user_device_details.userId')
                 ->WHERE('users.id', '=', $reportRequest->userId)
                 ->SELECT('user_device_details.*')
-                ->get();
+                session()->get();
 
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
@@ -478,7 +478,7 @@ class UserReportController extends Controller
                 ->whereNull('reportFile')
                 ->select('user_reports.*', 'users.name as userName', 'users.profile', 'users.contactNo', 'report_types.reportImage', 'report_types.title as reportType')
                 ->orderBy('user_reports.id', 'DESC')
-                ->get();
+                session()->get();
             return response()->json([
                 'recordList' => $userReport,
                 'status' => 200,

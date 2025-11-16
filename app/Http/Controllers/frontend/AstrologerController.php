@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\UserModel\UserWallet;
 
 class AstrologerController extends Controller
@@ -18,8 +17,7 @@ class AstrologerController extends Controller
         Artisan::call('cache:clear');
         // $astrologerId = $request->input('id');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
     	$userId='';
 		if(authcheck()){
@@ -50,7 +48,7 @@ class AstrologerController extends Controller
         ->where('userId', '=', $userId)
         ->where('astrologerId', '=', $astrologerId)
         ->where('callStatus', '=', 'Pending')
-        ->get();
+        session()->get();
         $isCallSessionavailable = true;
         if ($session && count($session) > 0) {
             $isCallSessionavailable = false;
@@ -60,7 +58,7 @@ class AstrologerController extends Controller
         ->where('userId', '=', $userId)
         ->where('astrologerId', '=', $astrologerId)
         ->where('chatStatus', '=', 'Pending')
-        ->get();
+        session()->get();
             $isChatSessionavailable = true;
             if ($session && count($session) > 0) {
                 $isChatSessionavailable = false;

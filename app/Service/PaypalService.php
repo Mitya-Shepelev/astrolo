@@ -63,9 +63,8 @@ class PaypalService
         //set order id in $orderId variable
         $orderId = $request['order_id'];
 
-         $session = new \Symfony\Component\HttpFoundation\Session\Session;
-        $pay_id=$session->get('pay_id');
-        $logtoken=$session->get('token');
+        $pay_id=session()->get('pay_id');
+        $logtoken=session()->get('token');
 
         // Set the PayPal return addresses.
         $cancelReturn       = getAppUrl($configItem['cancelReturn']) . '?paymentOption=' . $request['paymentOption']; //add cancel return Url

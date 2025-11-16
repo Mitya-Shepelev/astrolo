@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
 use App\Models\AstrologerModel\Astrologer;
 use App\Models\AstrologerModel\AstrologerCategory;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\UserModel\UserWallet;
 
 class AstrologerCallController extends Controller
@@ -24,8 +23,7 @@ class AstrologerCallController extends Controller
 		$userId=authcheck()['id'];
 		}
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
         $sortBy = $request->sortBy;
@@ -55,7 +53,7 @@ class AstrologerCallController extends Controller
         }
 
 
-        $getAstrologerCategory = AstrologerCategory::where('isActive',1)->get();
+        $getAstrologerCategory = AstrologerCategory::where('isActive',1)session()->get();
 
 
         $boostCutoff = Carbon::now()->subHours(24);
@@ -209,8 +207,7 @@ class AstrologerCallController extends Controller
         if($callrequest->callStatus!='Confirmed')
             return redirect()->route('front.home');
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
 
         Artisan::call('cache:clear');
 
@@ -253,8 +250,7 @@ class AstrologerCallController extends Controller
         if(!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById',[
             'userId' => authcheck()['id'],

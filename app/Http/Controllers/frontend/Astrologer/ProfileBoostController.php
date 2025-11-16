@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class ProfileBoostController extends Controller
 {
@@ -16,8 +15,7 @@ class ProfileBoostController extends Controller
             if(!astroauthcheck()){
                 return back()->with('error','Unauthenticated');
             }
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
             $profileBoostHistory = Http::withoutVerifying()->post(url('/') . '/api/Profileboosthistory', [
                 'token' => $token,
                 'astrologer_id' => astroauthcheck()['astrologerId']
@@ -34,8 +32,7 @@ class ProfileBoostController extends Controller
             if(!astroauthcheck()){
                 return back()->with('error','Unauthenticated');
             }
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
             $response = Http::withoutVerifying()->post(url('/') . '/api/boostProfile', [
                 'token' => $token,
                 'astrologer_id' => astroauthcheck()['astrologerId']

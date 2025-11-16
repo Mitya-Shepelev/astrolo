@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use App\Models\UserModel\AstromallProduct;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class ChatController extends Controller
 {
@@ -22,8 +21,7 @@ class ChatController extends Controller
         $chatrequest=DB::table('chatrequest')->where('userId',$request->partnerId)->where('id',$request->chatId)->first();
 
 
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
 
         Artisan::call('cache:clear');
 
@@ -37,15 +35,15 @@ class ChatController extends Controller
         if ($s = $request->input(key:'s')) {
             $astromallProduct->where('name', 'LIKE', '%' . $s . '%');
         }
-        $astromallProduct= $astromallProduct->get();
+        $astromallProduct= $astromallProductsession()->get();
 
 
         $getsystemflag = DB::table('systemflag')
-        ->get();
+        session()->get();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
 
         $currentDatetime = \Carbon\Carbon::now();
-        $pujalists = Puja::where('puja_status', 1)->where('puja_start_datetime','>',$currentDatetime)->where('created_by','admin')->get();
+        $pujalists = Puja::where('puja_status', 1)->where('puja_start_datetime','>',$currentDatetime)->where('created_by','admin')session()->get();
 
 
 

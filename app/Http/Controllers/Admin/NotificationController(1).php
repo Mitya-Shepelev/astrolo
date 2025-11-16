@@ -56,7 +56,7 @@ class NotificationController extends Controller
                 $notificationCount = $notifications->count();
                 $notifications->skip($paginationStart);
                 $notifications->take($this->limit);
-                $notifications = $notifications->get();
+                $notifications = $notificationssession()->get();
                 $totalPages = ceil($notificationCount / $this->limit);
                 $totalRecords = $notificationCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -67,7 +67,7 @@ class NotificationController extends Controller
                     ->where('isActive', '=', true)
                 // ->where('user_roles.roleId', '=', 3)
                     ->select('users.*','user_roles.roleId')
-                    ->get();
+                    session()->get();
 
                 //  filters by wallet never recharged
                 $wallet_empty = DB::table('users')
@@ -78,7 +78,7 @@ class NotificationController extends Controller
                 ->where('users.isActive', '=', true)
                 ->where('user_roles.roleId', '=', 3)
                 ->select('users.*')
-                ->get();
+                session()->get();
 
                 $usersNotUsedFree = DB::table('users')
                 ->join('user_roles', 'user_roles.userId', '=', 'users.id')
@@ -98,7 +98,7 @@ class NotificationController extends Controller
                 ->where('users.isActive', '=', true)
                 ->where('user_roles.roleId', '=', 3)
                 ->select('users.*')
-                ->get();
+                session()->get();
 
                 return view('pages.notification-list', compact('notifications', 'users', 'totalPages', 'totalRecords', 'start', 'end', 'page','wallet_empty','usersNotUsedFree'));
             } else {
@@ -236,14 +236,14 @@ class NotificationController extends Controller
 
     private function sendNotificationToAllUsers($notification)
     {
-        //$userDeviceDetails = DB::table('user_device_details')->get();
+        //$userDeviceDetails = DB::table('user_device_details')session()->get();
     $userDeviceDetails = DB::table('user_device_details')
             ->join('user_roles', 'user_roles.userId', '=', 'user_device_details.userId')
             ->where('user_roles.roleId', '=', 3)
             ->where('isActive', 1)
             ->where('isDelete', 0)
             ->select('user_device_details.*')
-            ->get();
+            session()->get();
 
         if ($userDeviceDetails->isNotEmpty()) {
             foreach ($userDeviceDetails as $detail) {
@@ -254,7 +254,7 @@ class NotificationController extends Controller
 
     private function sendNotificationToAll($notification)
     {
-        $userDeviceDetails = DB::table('user_device_details')->get();
+        $userDeviceDetails = DB::table('user_device_details')session()->get();
 
         if ($userDeviceDetails->isNotEmpty()) {
             foreach ($userDeviceDetails as $detail) {
@@ -271,7 +271,7 @@ class NotificationController extends Controller
             ->where('isActive', 1)
             ->where('isDelete', 0)
             ->select('user_device_details.*')
-            ->get();
+            session()->get();
 
         if ($userDeviceDetail->isNotEmpty()) {
             foreach ($userDeviceDetail as $detail) {
@@ -290,7 +290,7 @@ class NotificationController extends Controller
                     ->from('user_wallets')
                     ->whereRaw('user_device_details.userId = user_wallets.userId');
             })
-            ->get();
+            session()->get();
 
         if ($userDeviceDetails->isNotEmpty()) {
             foreach ($userDeviceDetails as $detail) {
@@ -314,7 +314,7 @@ class NotificationController extends Controller
                             ->whereRaw('user_device_details.userId = callrequest.userId');
                     });
             })
-            ->get();
+            session()->get();
 
         if ($userDeviceDetails->isNotEmpty()) {
             foreach ($userDeviceDetails as $detail) {

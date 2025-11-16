@@ -34,7 +34,6 @@ use App\Service\RavepayService;
 use App\Service\PagseguroService;
 use App\Service\CoinGateService;
 use App\Service\TwoCheckoutService;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\UserModel\Payment;
 $config = configItem();
 
@@ -342,10 +341,9 @@ if (isset($_POST) && count($_POST) > 0) {
     $clientId = $phonepeClientId->value;
     $clientSecret = $phonepeClientSecret->value;
 
-    $session = new Session();
-    $redirectUrl = route('payment-response').'?paymentOption=phonepe&logtoken='.($session->get('token')?:null).'&pay_id='.($session->get('pay_id')?:null);
+    $redirectUrl = route('payment-response').'?paymentOption=phonepe&logtoken='.(session()->get('token')?:null).'&pay_id='.(session()->get('pay_id')?:null);
 
-    $payment = Payment::where('payment.id', $session->get('pay_id'))
+    $payment = Payment::where('payment.id', session()->get('pay_id'))
         ->join('users', 'users.id', 'payment.userId')
         ->select('payment.*', 'users.id as userId', 'users.name', 'users.email', 'users.contactNo')
         ->where('payment.paymentStatus', 'pending')
@@ -355,7 +353,7 @@ if (isset($_POST) && count($_POST) > 0) {
     $order_id = uniqid();
     $mobile = $payment->contactNo ?? '9999999999';
     $amount = $payment->amount;
-    $session->set('phonepe_merchant_order_id', $order_id); // Store it in session
+    session()->put('phonepe_merchant_order_id', $order_id); // Store it in session
 
     // Step 1: Get Access Token
     $authUrl = "https://api.phonepe.com/apis/identity-manager/v1/oauth/token"; // Sandbox: https://api-preprod.phonepe.com/apis/pg-sandbox/v1/oauth/token

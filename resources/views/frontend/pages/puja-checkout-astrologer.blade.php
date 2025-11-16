@@ -16,12 +16,10 @@
 
 </style>
 @php
-    use Symfony\Component\HttpFoundation\Session\Session;
-    $session = new Session();
-    $token = $session->get('token');
+    $token = session()->get('token');
     $countries = DB::table('countries')
     ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-    ->get();
+    session()->get();
 @endphp
 
 @section('content')

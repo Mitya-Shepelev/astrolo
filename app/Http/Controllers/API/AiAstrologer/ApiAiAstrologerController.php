@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Auth;
 use DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class ApiAiAstrologerController extends Controller
 {
@@ -25,8 +24,7 @@ class ApiAiAstrologerController extends Controller
                 $userId=authcheck()['id'];
             }
             
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                 'token' => $token,
                 ])->json();
@@ -35,7 +33,7 @@ class ApiAiAstrologerController extends Controller
                 
                 $aiAstrologers                      = AiAstrologer::whereNull('type')
                 ->orderBy('id','DESC')
-                ->get()
+                session()->get()
                 ->map(function($astro) {
                     $astro->primary_skills_names    = $astro->primarySkills()->pluck('name'); 
                     $astro->all_skills_names        = $astro->allSkills()->pluck('name'); 

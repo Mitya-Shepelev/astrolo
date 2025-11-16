@@ -23,7 +23,7 @@ class CouponController extends Controller
             }
             $couponCount = Coupon::query();
             return response()->json([
-                'recordList' => $coupon->get(),
+                'recordList' => $couponsession()->get(),
                 'totalRecords' => $couponCount->count(),
                 'status' => 200,
             ], 200);

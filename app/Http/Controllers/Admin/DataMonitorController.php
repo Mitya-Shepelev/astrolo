@@ -25,7 +25,7 @@ class DataMonitorController extends Controller
                     ->join('users', 'users.id', '=', 'tickets.userId')
                     ->select('users.name as userName', 'users.profile', 'tickets.userId', 'tickets.ticketStatus')
                     ->where('tickets.id', '=', $req->id)
-                    ->get();
+                    session()->get();
 
             $chatId = $req->id . '_' . $user[0]->userId;
             $data   = array(
@@ -39,7 +39,7 @@ class DataMonitorController extends Controller
 
             // Use Guzzle or any HTTP client to make requests to Firestore REST API
             $httpClient = new \GuzzleHttp\Client();
-            $response   = $httpClient->get("https://firestore.googleapis.com/v1/projects/astroway-diploy/databases/(default)/documents/supportChat/{$chatId}/userschat/{$req->id}/messages");
+            $response   = $httpClientsession()->get("https://firestore.googleapis.com/v1/projects/astroway-diploy/databases/(default)/documents/supportChat/{$chatId}/userschat/{$req->id}/messages");
 
             // Check if 'documents' key exists in the API response
             $apiResponse = json_decode($response->getBody()->getContents(), true);
@@ -75,7 +75,7 @@ class DataMonitorController extends Controller
                     ->where('astrologers.isDelete', false)
                     ->where('astrologers.isVerified', true)
                     ->select('id','userId','name')
-                    ->get();
+                    session()->get();
 
                 $users = DB::table('users')
                     ->join('user_roles', 'user_roles.userId', '=', 'users.id')
@@ -84,7 +84,7 @@ class DataMonitorController extends Controller
                     ->whereNot('users.contactNo', null)
                     ->select('users.id', 'users.name','users.contactNo')
                     ->orderByDesc('users.id')
-                    ->get();
+                    session()->get();
 
                 // return $users;
 
@@ -98,7 +98,7 @@ class DataMonitorController extends Controller
                 //     ->orderBy('chatrequest.id', 'DESC')
                 //     ->skip($paginationStart)
                 //     ->take($this->limit)
-                //     ->get();
+                //     session()->get();
 
                 // $totalRecords = $completedChats->count();
 
@@ -137,7 +137,7 @@ class DataMonitorController extends Controller
                 ->orderBy('chatrequest.id', 'DESC')
                 ->skip($paginationStart)
                 ->take($this->limit)
-                ->get();
+                session()->get();
 
             $totalRecords = $query->count();
                 // Count defaulter messages for each user
@@ -185,7 +185,7 @@ class DataMonitorController extends Controller
                 )
                 ->where('defaulter_messages.type', 'user') // Filter by type
                 ->groupBy('users.id', 'users.name', 'users.email') // Group by user fields
-                ->get();
+                session()->get();
 
             $totalRecords = $userDefaulter->count();
 
@@ -225,7 +225,7 @@ class DataMonitorController extends Controller
                 )
                 ->where('defaulter_messages.user_id', $id) // Filter by type
                 ->orderBy('defaulter_messages.id','desc') // Group by user fields
-                ->get();
+                session()->get();
             $totalRecords = $userDefaulter->count();
 
             $totalPages = ceil($totalRecords / $this->limit);
@@ -250,7 +250,7 @@ class DataMonitorController extends Controller
                 )
                 ->where('defaulter_messages.type', 'astrologer') // Filter by type
                 ->groupBy('users.id', 'users.name', 'users.email') // Group by user fields
-                ->get();
+                session()->get();
 
             $totalRecords = $userDefaulter->count();
 
@@ -281,7 +281,7 @@ class DataMonitorController extends Controller
                     ->where('astrologers.isDelete', false)
                     ->where('astrologers.isVerified', true)
                     ->select('id','userId','name')
-                    ->get();
+                    session()->get();
 
                 $users = DB::table('users')
                     ->join('user_roles', 'user_roles.userId', '=', 'users.id')
@@ -290,7 +290,7 @@ class DataMonitorController extends Controller
                     ->whereNot('users.contactNo', null)
                     ->select('users.id', 'users.name','users.contactNo')
                     ->orderByDesc('users.id')
-                    ->get();
+                    session()->get();
 
                 $completedCalls = DB::table('callrequest')
                     ->select('users.id as userId','users.name as Username','users.contactNo as contactNo','astrologers.userId as astroUserId','astrologers.name as astrologerName','callrequest.channelName','callrequest.created_at as created_at', 'callrequest.id as callId','callrequest.sId')
@@ -301,7 +301,7 @@ class DataMonitorController extends Controller
                     ->orderBy('callrequest.id', 'DESC')
                     ->skip($paginationStart)
                     ->take($this->limit)
-                    ->get();
+                    session()->get();
 
                 // return $completedCalls;
                 $totalRecords   = $completedCalls->count();
@@ -327,7 +327,7 @@ class DataMonitorController extends Controller
 
             $patterns = DB::table('block-keywords')
                 ->orderBy('id', 'desc')
-                ->get();
+                session()->get();
                 // dd($patterns);
             $totalRecords = $patterns->count();
 
@@ -342,7 +342,7 @@ class DataMonitorController extends Controller
     public function createKeywords(Request $request){
         $keywords = DB::table('block-keywords')
                 ->orderBy('id', 'desc') // Group by user fields
-                ->get();
+                session()->get();
         return view('pages.data-monitor.create-keyword',compact('keywords'));
     }
 

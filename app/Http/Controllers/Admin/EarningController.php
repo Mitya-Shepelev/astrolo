@@ -45,7 +45,7 @@ class EarningController extends Controller
                 $astrologerName = DB::Table('astrologers')
                     ->where('id', '=', $request->id)
                     ->select('name')
-                    ->get();
+                    session()->get();
 
 
                      // Clone query for counting records
@@ -96,7 +96,7 @@ class EarningController extends Controller
 
 
 
-                $astrologerEarning = $astrologerEarning->get();
+                $astrologerEarning = $astrologerEarningsession()->get();
 
                 if ($astrologerEarning && count($astrologerEarning) > 0) {
                     foreach ($astrologerEarning as $earning) {
@@ -138,12 +138,12 @@ class EarningController extends Controller
                     ->where('astrologerId', '=', $req->id)
                     ->where('orderType', '!=', 'astromall')
                     ->select('users.name as userName', 'order_request.*')
-                    ->orderby('id', 'DESC')->get();
+                    ->orderby('id', 'DESC')session()->get();
                 if ($astrologerEarning && count($astrologerEarning) > 0) {
                     $astrologerName = DB::Table('astrologers')
                         ->where('id', '=', $req->id)
                         ->select('name')
-                        ->get();
+                        session()->get();
                     foreach ($astrologerEarning as $earning) {
                         $earning->charge = $earning->totalMin > 0 ? $earning->totalPayable / $earning->totalMin : 0;
                         $earning->astrologerName = $astrologerName[0]->name;
@@ -174,12 +174,12 @@ class EarningController extends Controller
                     ->where('astrologerId', '=', $request->id)
                     ->where('orderType', '!=', 'astromall')
                     ->select('users.name as userName', 'order_request.*')
-                    ->orderby('id', 'DESC')->get();
+                    ->orderby('id', 'DESC')session()->get();
                 if ($astrologerEarning && count($astrologerEarning) > 0) {
                     $astrologerName = DB::Table('astrologers')
                         ->where('id', '=', $request->id)
                         ->select('name')
-                        ->get();
+                        session()->get();
                     foreach ($astrologerEarning as $earning) {
                         $earning->charge = $earning->totalMin > 0 ? $earning->totalPayable / $earning->totalMin : 0;
                         $earning->astrologerName = $astrologerName[0]->name;
@@ -292,7 +292,7 @@ class EarningController extends Controller
                 }
 
                 // Get paginated records
-                $earnings = $adminearnings->skip($paginationStart)->take($this->limit)->get();
+                $earnings = $adminearnings->skip($paginationStart)->take($this->limit)session()->get();
 
                 // Get correct total count
                 $counts = $countQuery->first()->totalRecords ?? 0;
@@ -379,7 +379,7 @@ class EarningController extends Controller
             }
 
             // Get paginated records
-            $earnings = $adminearnings->get();
+            $earnings = $adminearningssession()->get();
 
             // Get correct total count
             $counts = $countQuery->first()->totalRecords ?? 0;
@@ -465,7 +465,7 @@ class EarningController extends Controller
             }
 
             // Get paginated records
-            $earnings = $adminearnings->get();
+            $earnings = $adminearningssession()->get();
 
             // Get correct total count
             $counts = $countQuery->first()->totalRecords ?? 0;
@@ -525,8 +525,8 @@ class EarningController extends Controller
                     $adminCommissionQuery->where('order_request.astrologerId', $request->astrologerId);
                 }
 
-                $adminCommission = $adminCommissionQuery->get();
-                $astrologers = DB::table('astrologers')->get();
+                $adminCommission = $adminCommissionQuerysession()->get();
+                $astrologers = DB::table('astrologers')session()->get();
 
                 // Count the number of astrologers who have commissions
                 $adminCommissionCount = DB::table('admin_get_commissions')
@@ -535,7 +535,7 @@ class EarningController extends Controller
                     ->select('order_request.astrologerId')
                     ->groupBy('order_request.astrologerId')
                     ->distinct()
-                    ->get();
+                    session()->get();
 
                 if ($adminCommission->isNotEmpty()) {
                     foreach ($adminCommission as $commission) {

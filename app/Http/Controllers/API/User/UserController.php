@@ -187,7 +187,7 @@ class UserController extends Controller
             $userCount->where('users.name', 'LIKE', '%' . $req->searchString . '%');
         }
 
-        $recordList = $user->get();
+        $recordList = $usersession()->get();
 
         // Convert profile field to full accessible URL
         foreach ($recordList as $u) {
@@ -424,7 +424,7 @@ dd('hello');
         }
 
         // Get system flags
-        $systemFlag = DB::table('systemflag')->get();
+        $systemFlag = DB::table('systemflag')session()->get();
 
         $modifiedSystemFlag = $systemFlag->map(function ($flag) use ($user) {
             // Currency symbol adjustment
@@ -544,7 +544,7 @@ dd('hello');
                 ->where('contactNo', '=', $req->contactNo)
                 ->where('user_roles.roleId', '=', $req->roleId = 3)
                 ->select('users.id')
-                ->get();
+                session()->get();
             $usrCheckPass = DB::table('users')->where('contactNo',$req->contactNo)->first();
         }elseif($req->email){
             $credentials = [
@@ -556,7 +556,7 @@ dd('hello');
                 ->where('email', '=', $req->email)
                 ->where('user_roles.roleId', '=', $req->roleId = 3)
                 ->select('users.id')
-                ->get();
+                session()->get();
             $usrCheckPass = DB::table('users')->where('email',$req->email)->first();
         }
 
@@ -588,7 +588,7 @@ dd('hello');
                             ->join('users', 'users.id', '=', 'user_device_details.userId')
                             ->where('users.contactNo', '=', $req->contactNo)
                             ->select('user_device_details.*')
-                            ->get();
+                            session()->get();
                     }
 
                     if($req->email){
@@ -596,7 +596,7 @@ dd('hello');
                             ->join('users', 'users.id', '=', 'user_device_details.userId')
                             ->where('users.email', '=', $req->email)
                             ->select('user_device_details.*')
-                            ->get();
+                            session()->get();
                     }
 
                     if ($userDeviceDetail->isEmpty()) {
@@ -708,24 +708,24 @@ dd('hello');
 
             $user = DB::table('users')
                 ->where('id', '=', $req->userId)
-                ->get();
+                session()->get();
             if ($user) {
                 $follower = DB::table('astrologer_followers')
                     ->join('astrologers', 'astrologer_followers.astrologerId', '=', 'astrologers.id')
                     ->where('astrologer_followers.userId', '=', $req->userId)
                     ->select('astrologers.*', 'astrologer_followers.created_at as followingDate')
                     ->orderBy('astrologer_followers.id', 'DESC')
-                    ->get();
+                    session()->get();
                 if ($follower && count($follower) > 0) {
                     foreach ($follower as $follow) {
                         $languages = DB::table('languages')
                             ->whereIn('id', explode(',', $follow->languageKnown))
                             ->select('languageName')
-                            ->get();
+                            session()->get();
 
                         $allSkill = DB::table('skills')
                             ->whereIn('id', explode(',', $follow->languageKnown))
-                            ->get('name');
+                            session()->get('name');
                         $follow->languageKnown = $languages;
                         $follow->allSkill = $allSkill;
                     }
@@ -749,7 +749,7 @@ dd('hello');
                     $orderRequest->skip($req->startIndex);
                     $orderRequest->take($req->fetchRecord);
                 }
-                $orderRequest->get();
+                $orderRequestsession()->get();
 
                 $giftList = AstrologerGift::join('gifts', 'gifts.id', 'astrologer_gifts.giftId')
                     ->join('astrologers as astro', 'astro.id', '=', 'astrologer_gifts.astrologerId')
@@ -763,7 +763,7 @@ dd('hello');
                     $giftList->skip($req->startIndex);
                     $giftList->take($req->fetchRecord);
                 }
-                $giftList->get();
+                $giftListsession()->get();
 
                 $chatHistory = ChatRequest::join('astrologers as astro', 'astro.id', '=', 'chatrequest.astrologerId')
                     ->where('chatrequest.userId', '=', $req->userId)
@@ -776,7 +776,7 @@ dd('hello');
                     $chatHistory->skip($req->startIndex);
                     $chatHistory->take($req->fetchRecord);
                 }
-                $chatHistory->get();
+                $chatHistorysession()->get();
 
                 $callHistory = CallRequest::join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                     ->where('callrequest.userId', '=', $req->userId)
@@ -789,7 +789,7 @@ dd('hello');
                     $callHistory->skip($req->startIndex);
                     $callHistory->take($req->fetchRecord);
                 }
-                $callHistory->get();
+                $callHistorysession()->get();
 
                 $Pendingcall = CallRequest::join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                     ->where('callrequest.userId', '=', $req->userId)
@@ -802,7 +802,7 @@ dd('hello');
                     $Pendingcall->skip($req->startIndex);
                     $Pendingcall->take($req->fetchRecord);
                 }
-                $Pendingcall->get();
+                $Pendingcallsession()->get();
 
                 $reportHistory = UserReport::join('astrologers', 'astrologers.id', '=', 'user_reports.astrologerId')
                     ->join('report_types', 'report_types.id', '=', 'user_reports.reportType')
@@ -817,7 +817,7 @@ dd('hello');
                     $reportHistory->skip($req->startIndex);
                     $reportHistory->take($req->fetchRecord);
                 }
-                $reportHistory->get();
+                $reportHistorysession()->get();
 
                 $wallet = WalletTransaction::leftjoin('order_request', 'order_request.id', '=', 'wallettransaction.orderId')
                     ->leftjoin('astrologers', 'astrologers.id', '=', 'wallettransaction.astrologerId')
@@ -829,7 +829,7 @@ dd('hello');
                     $wallet->skip($req->startIndex);
                     $wallet->take($req->fetchRecord);
                 }
-                $wallet->get();
+                $walletsession()->get();
 
 
 
@@ -841,7 +841,7 @@ dd('hello');
                     $payment->skip($req->startIndex);
                     $payment->take($req->fetchRecord);
                 }
-                $payment->get();
+                $paymentsession()->get();
 
                 $orderRequests = array(
                     'totalCount' => $orderRequestCount,
@@ -1018,7 +1018,7 @@ dd('hello');
                 $user_country = User::where('id', $referrer->id)->where('countryCode', '+91')->first();
                 $referral_setting->amount = $user_country ? $referral_setting->amount : convertusdtoinr($referral_setting->amount);
     
-                $wallet = DB::table('user_wallets')->where('userId', $referrer->id)->get();
+                $wallet = DB::table('user_wallets')->where('userId', $referrer->id)session()->get();
                 $wallets = [
                     'userId' => $referrer->id,
                     'amount' => $wallet && count($wallet) > 0 ? $wallet[0]->amount + $referral_setting->amount : $referral_setting->amount,

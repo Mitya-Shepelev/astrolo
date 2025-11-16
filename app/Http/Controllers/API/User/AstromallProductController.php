@@ -33,7 +33,7 @@ class AstromallProductController extends Controller
 
 
             return response()->json([
-                'recordList' => $astromallProduct->get(),
+                'recordList' => $astromallProductsession()->get(),
                 'status' => 200,
                 'totalRecords' => $astromallProductCount,
             ], 200);
@@ -74,7 +74,7 @@ class AstromallProductController extends Controller
             $astromallProductCount->where('isActive', '=', true);
             $astromallProductCount->where('isDelete', '=', false);
 
-            $recordList = $astromallProduct->get();
+            $recordList = $astromallProductsession()->get();
 
             // Convert productImage path to full asset URL or external link
             foreach ($recordList as $product) {
@@ -120,7 +120,7 @@ class AstromallProductController extends Controller
             $productDetail = AstromallProduct::join('product_categories', 'product_categories.id', '=', 'astromall_products.productCategoryId')
                 ->where('astromall_products.id', '=', $req->id)
                 ->select('astromall_products.*', 'product_categories.name as productCategory')
-                ->get();
+                session()->get();
             // :star: Image Path Conversion Function
             $convertToAsset = function ($value) {
                 if (empty($value)) return null;
@@ -137,14 +137,14 @@ class AstromallProductController extends Controller
                 ->where('astromallProductId', '=', $req->id)
                 ->where('isActive', '=', 1)
                 ->select('question', 'answer', 'id')
-                ->get();
+                session()->get();
             $productDetail[0]->questionAnswer = $questionAnswer;
 
             $productReview = DB::table('user_reviews')
                 ->join('users', 'users.id', '=', 'user_reviews.userId')
                 ->where('astromallProductId', '=', $req->id)
                 ->select('user_reviews.*', 'users.name as userName', 'users.profile')
-                ->get();
+                session()->get();
             $productDetail[0]->productReview = $productReview;
             return response()->json([
                 'recordList' => $productDetail,
@@ -170,7 +170,7 @@ class AstromallProductController extends Controller
                     $product = $product->where('name', 'LIKE', '%' . $req->searchString . '%');
                 }
             }
-            $product = $product->get();
+            $product = $productsession()->get();
             return response()->json([
                 'recordList' => $product,
                 'status' => 200,

@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 class HoroscopeController extends Controller
 {
     public function getkundali(Request $request)
@@ -19,8 +18,7 @@ class HoroscopeController extends Controller
         return redirect()->route('front.astrologerlogin');
 
         Artisan::call('cache:clear');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getkundaliprice = Http::withoutVerifying()->post(url('/') . '/api/pdf/price', [
             'token' => $token,
         ])->json();
@@ -70,14 +68,13 @@ class HoroscopeController extends Controller
     public function kundaliReport(Request $request)
     {
         // Initialize session
-        $session = new Session();
  
         // Create unique session key based on request parameters
         $sessionKey = 'kundali_report_' . $request->kundali_id . '_' . ($request->lang ?? 'en');
        
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            $KundaliReport = $session->get($sessionKey);
+        if (session()->has($sessionKey)) {
+            $KundaliReport = session()->get($sessionKey);
         } else {
             // Make API call if not in session
             $KundaliReport = Http::withoutVerifying()->post(url('/') . '/api/kundali/getKundaliReport', [
@@ -86,7 +83,7 @@ class HoroscopeController extends Controller
             ])->json();
     
             // Store in session for subsequent requests
-            $session->set($sessionKey, $KundaliReport);
+            session()->put($sessionKey, $KundaliReport);
         }
         
         // dd($KundaliReport);
@@ -123,7 +120,7 @@ class HoroscopeController extends Controller
 
 
 
-        $Todayspanchang = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
+        $Todayspanchang = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
             'date' => $date,
             'time' => urlencode($time),
             'tz' => $this->getTimezoneOffset($timezone),
@@ -174,7 +171,7 @@ class HoroscopeController extends Controller
         ])->json();
 
 
-        $signRcd = DB::table('hororscope_signs')->where('id', $horoscopeSignId->id)->get();
+        $signRcd = DB::table('hororscope_signs')->where('id', $horoscopeSignId->id)session()->get();
         return view('frontend.astrologers.pages.dailyhoroscope', [
             'horoscope' => $horoscope,
             'gethoroscopesign' => $gethoroscopesign,
@@ -266,7 +263,7 @@ class HoroscopeController extends Controller
         $blog->viewer = $blog->viewer + 1;
         $blog->update();
 
-         $latestBlogs = Blog::where('slug','!=', $slug)->where('isActive', 1)->latest()->take(5)->get();
+         $latestBlogs = Blog::where('slug','!=', $slug)->where('isActive', 1)->latest()->take(5)session()->get();
          return view('frontend.astrologers.pages.blog-details', [
              'blog' => $blog,
              'latestBlogs'=>$latestBlogs
@@ -324,8 +321,7 @@ class HoroscopeController extends Controller
             return redirect()->route('front.astrologerlogin');
 
             $astrologerId=astroauthcheck()['astrologerId'];
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
             $getastrologerfollower = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerFollower', [
                 'token'=>$token,
                 'astrologerId' => $astrologerId,

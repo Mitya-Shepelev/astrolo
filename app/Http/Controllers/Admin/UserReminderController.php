@@ -28,7 +28,7 @@ class UserReminderController extends Controller
                     'liveastro.*',
                     'astrologers.name as astrologerName'
                 )
-                ->get();
+                session()->get();
 
             $totalNotified = 0;
 
@@ -38,7 +38,7 @@ class UserReminderController extends Controller
                     ->join('user_device_details', 'user_device_details.userId', '=', 'user_reminders.userId')
                     ->where('user_reminders.astrologerId', $schedule->astrologerId)
                     ->select('user_reminders.userId', 'user_device_details.subscription_id', 'user_device_details.subscription_id_web')
-                    ->get();
+                    session()->get();
 
                 if ($reminderUsers->isEmpty()) {
                     continue;

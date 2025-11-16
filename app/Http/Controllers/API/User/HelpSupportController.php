@@ -23,10 +23,10 @@ class HelpSupportController extends Controller
                 $helpSupport->take($req->fetchRecord);
             }
             $helpSupportCount = HelpSupport::query();
-            $helpSupport = $helpSupport->get();
+            $helpSupport = $helpSupportsession()->get();
             if ($helpSupport && count($helpSupport) > 0) {
                 foreach ($helpSupport as $support) {
-                    $subCategory = DB::table('help_support_quations')->where('helpSupportId', '=', $support->id)->get();
+                    $subCategory = DB::table('help_support_quations')->where('helpSupportId', '=', $support->id)session()->get();
                     if ($subCategory && count($subCategory) > 0) {
                         $support->isSubCategory = true;
                     } else {

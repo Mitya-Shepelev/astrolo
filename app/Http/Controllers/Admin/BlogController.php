@@ -111,7 +111,7 @@ class BlogController extends Controller
                 $blogCount = $blog->count();
                 $blog->skip($paginationStart);
                 $blog->take($this->limit);
-                $blogs = $blog->get();
+                $blogs = $blogsession()->get();
                 $totalPages = ceil($blogCount / $this->limit);
                 $totalRecords = $blogCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -275,7 +275,7 @@ class BlogController extends Controller
                  $webfaq->orderBy('id', 'DESC');
                  $webfaq->skip($paginationStart);
                  $webfaq->take($this->limit);
-                 $webfaq = $webfaq->get();
+                 $webfaq = $webfaqsession()->get();
                  $totalPages = ceil($categoryCount / $this->limit);
                  $totalRecords = $categoryCount;
                  $start = ($this->limit * ($page - 1)) + 1;

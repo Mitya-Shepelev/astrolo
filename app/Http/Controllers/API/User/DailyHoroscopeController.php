@@ -21,7 +21,7 @@ class DailyHoroscopeController extends Controller
             $dt = Carbon::now()->format('Y-m-d');
             $yesterday = Carbon::yesterday()->format('Y-m-d');
             $tomorrow = Carbon::tomorrow()->format('Y-m-d');
-            $mstData = MstControl::query()->get();
+            $mstData = MstControl::query()session()->get();
             $astroApiCallType = $mstData[0]->astro_api_call_type;
 
                 $currentDate = new DateTime();
@@ -29,7 +29,7 @@ class DailyHoroscopeController extends Controller
                 $currentDate->setISODate((int)$currentDate->format('o'), (int)$currentDate->format('W'), 1); // Set to the first day of the current week
                 $startOfWeekFormatted = $currentDate->format('Y-m-d');
 
-                $signRcd = DB::table('hororscope_signs')->where('id', $req->horoscopeSignId)->get();
+                $signRcd = DB::table('hororscope_signs')->where('id', $req->horoscopeSignId)session()->get();
                 $signName = $signRcd[0]->name;
                 $currentDate->modify('+6 days'); // Move to the last day of the current week
                 $endOfWeekFormatted = $currentDate->format('Y-m-d');
@@ -46,7 +46,7 @@ class DailyHoroscopeController extends Controller
                 ->where('date', $dt)
                 ->where('type', config('constants.DAILY_HORSCOPE'))
                 ->where('langcode', $langcode)
-                ->get();
+                session()->get();
 
                 if ($todayHoroscope->isEmpty() && $langcode !== 'en') {
                     $todayHoroscope = Horoscope::selectRaw('horoscopes.*, REPLACE(lucky_color_code, "#", "0xff") AS color_code')
@@ -54,7 +54,7 @@ class DailyHoroscopeController extends Controller
                         ->where('date', $dt)
                         ->where('type', config('constants.DAILY_HORSCOPE'))
                         ->where('langcode', 'en')
-                        ->get();
+                        session()->get();
                 }
 
               // Fetching weekly horoscope
@@ -64,7 +64,7 @@ class DailyHoroscopeController extends Controller
                 ->where('end_date', '<=', $endOfWeekFormatted)
                 ->where('type', config('constants.WEEKLY_HORSCOPE'))
                 ->where('langcode', $langcode)
-                ->get();
+                session()->get();
 
 
                 if ($weeklyHoroScope->isEmpty() && $langcode !== 'en') {
@@ -74,7 +74,7 @@ class DailyHoroscopeController extends Controller
                     ->where('end_date', '<=', $endOfWeekFormatted)
                     ->where('type', config('constants.WEEKLY_HORSCOPE'))
                     ->where('langcode', 'en')
-                    ->get();
+                    session()->get();
                 }
 
                 // Fetching yearly horoscope
@@ -84,7 +84,7 @@ class DailyHoroscopeController extends Controller
                 ->whereNotNull('month_range')
                 ->where('type', config('constants.YEARLY_HORSCOPE'))
                 ->where('langcode', $langcode)
-                ->get();
+                session()->get();
 
 
                 if ($yearlyHoroScope->isEmpty() && $langcode !== 'en') {
@@ -94,7 +94,7 @@ class DailyHoroscopeController extends Controller
                     ->where('end_date', '<=', $endOfYearFormatted)
                     ->where('type', config('constants.YEARLY_HORSCOPE'))
                     ->where('langcode', 'en')
-                    ->get();
+                    session()->get();
                 }
 
                 $horo2 = array(
@@ -141,7 +141,7 @@ class DailyHoroscopeController extends Controller
             return response()->json([
                 "message" => "Get Daily Horoscope Insight Successfully",
                 'status' => 200,
-                "recordList" => $horoscope->select('horoscope.*')->get(),
+                "recordList" => $horoscope->select('horoscope.*')session()->get(),
             ], 200);
         } catch (\Exception $e) {
             return response()->json([

@@ -65,7 +65,7 @@ class ChatHistoryReportController extends Controller
                     $page = min($page, $totalPages);
 
                     // Retrieve chat history for the current page
-                    $chatHistory = $chat->skip($paginationStart)->take($this->limit)->get();
+                    $chatHistory = $chat->skip($paginationStart)->take($this->limit)session()->get();
 
                     // Calculate start and end records for the current page
                     $start = ($this->limit * ($page - 1)) + 1;
@@ -94,7 +94,7 @@ class ChatHistoryReportController extends Controller
                 $chat->skip($paginationStart);
                 $chat->take($this->limit);
                 $chat = $chat->orderBy('chat.id', 'DESC');
-                $chatHistory = $chat->get();
+                $chatHistory = $chatsession()->get();
                 $chatCount = DB::table('chatrequest')
                     ->join('astrologers', 'astrologers.id', '=', 'chatrequest.astrologerId')
                     ->join('users', 'users.id', '=', 'chatrequest.userId')
@@ -127,7 +127,7 @@ class ChatHistoryReportController extends Controller
                         ->orWhere('astrologers.contactNo', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $chatHistory = $chatHistory->orderBy('id', 'DESC')->get();
+            $chatHistory = $chatHistory->orderBy('id', 'DESC')session()->get();
             $data = [
                 'title' => 'Chat History Report',
                 'date' => Carbon::now()->format('d-m-Y h:i'),
@@ -154,7 +154,7 @@ class ChatHistoryReportController extends Controller
                     ->orWhere('astrologers.contactNo', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $chatHistory = $chatHistory->orderBy('id', 'DESC')->get();
+        $chatHistory = $chatHistory->orderBy('id', 'DESC')session()->get();
         $headers = array(
             "Content-type" => "text/csv",
         );

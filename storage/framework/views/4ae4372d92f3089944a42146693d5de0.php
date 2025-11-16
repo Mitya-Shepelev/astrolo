@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('head'); ?>
     <title>Error Page - Midone - Tailwind HTML Admin Template</title>
 <?php $__env->stopSection(); ?>

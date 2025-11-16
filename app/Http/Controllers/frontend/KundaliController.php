@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 
 class KundaliController extends Controller
@@ -41,7 +40,7 @@ class KundaliController extends Controller
     // FIX: Ensure HH:MM format
     $time = Carbon::now($timezone)->format('H:i');
 
-    $Todayspanchang = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
+    $Todayspanchang = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
         'date'    => $date,
         'time'    => $time,  // no urlencode
         'tz'      => $this->getTimezoneOffset($timezone),
@@ -68,8 +67,7 @@ class KundaliController extends Controller
     {
         Artisan::call('cache:clear');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
 
         $getkundaliprice = Http::withoutVerifying()->post(url('/') . '/api/pdf/price', [
@@ -129,12 +127,11 @@ class KundaliController extends Controller
     public function kundaliReport(Request $request)
     {
         // Initialize session
-        $session = new Session();
  
         // Create unique session key based on request parameters
         $sessionKey = 'kundali_report_' . $request->kundali_id . '_' . ($request->lang ?? 'en');
-        if ($session->has($sessionKey)) {
-            $KundaliReport = $session->get($sessionKey);
+        if (session()->has($sessionKey)) {
+            $KundaliReport = session()->get($sessionKey);
         } else {
             // Make API call if not in session
             $KundaliReport = Http::withoutVerifying()->post(url('/') . '/api/kundali/getKundaliReport', [
@@ -143,7 +140,7 @@ class KundaliController extends Controller
             ])->json();
     
             // Store in session for subsequent requests
-            $session->set($sessionKey, $KundaliReport);
+            session()->put($sessionKey, $KundaliReport);
         }
     
         return view('frontend.pages.kundali-report', compact('KundaliReport'));

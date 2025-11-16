@@ -35,7 +35,7 @@ class CommissionController extends Controller
                 $commission->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $commission->get(),
+                'recordList' => $commissionsession()->get(),
                 'status' => 200,
                 'totalRecords'=>$commissionCount->count()
             ], 200);

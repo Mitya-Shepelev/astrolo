@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PDF;
 use Response;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Carbon\Carbon;
 
 class CallHistoryReportController extends Controller
@@ -64,7 +63,7 @@ class CallHistoryReportController extends Controller
                 $start = ($this->limit * ($page - 1)) + 1;
                 $end = min($this->limit * $page, $totalRecords);
 
-                $callHistory = $call->skip($paginationStart)->take($this->limit)->get();
+                $callHistory = $call->skip($paginationStart)->take($this->limit)session()->get();
 
                 return view('pages.call-history-report', compact('callHistory', 'searchString', 'totalPages', 'totalRecords', 'start', 'end', 'page','from_date', 'to_date'));
             } else {
@@ -89,7 +88,7 @@ class CallHistoryReportController extends Controller
                     ->orderBy('cal.id', 'DESC');
                 $call = $call->skip($paginationStart);
                 $call = $call->take($this->limit);
-                $callHistory = $call->get();
+                $callHistory = $callsession()->get();
                 $callCount = DB::table('callrequest')
                     ->join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                     ->join('users', 'users.id', '=', 'callrequest.userId')
@@ -124,7 +123,7 @@ class CallHistoryReportController extends Controller
                         ->orWhere('astrologers.contactNo', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $callHistory = $callHistory->get();
+            $callHistory = $callHistorysession()->get();
             $data = [
                 'title' => 'Call History Report',
                 'date' => Carbon::now()->format('d-m-Y h:i'),
@@ -154,7 +153,7 @@ class CallHistoryReportController extends Controller
                     ->orWhere('astrologers.contactNo', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $callHistory = $callHistory->get();
+        $callHistory = $callHistorysession()->get();
         // $callHistory =
 
         $headers = array(
