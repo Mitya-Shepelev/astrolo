@@ -13,7 +13,9 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-define('MONTHGROUP', 'month(created_at)');
+          if (!defined('MONTHGROUP')) {
+    define('MONTHGROUP', 'month(created_at)');
+          }
 
 class DashboardController extends Controller
 {

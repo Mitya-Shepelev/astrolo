@@ -3,7 +3,6 @@
 use App\Models\AdminModel\SystemFlag;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Puja;
 use App\Models\PujaOrder;
 use App\Models\Pujapackage;
@@ -13,7 +12,7 @@ use App\Models\UserModel\UserWallet;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use App\Models\AstrologerModel\Astrologer;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Str;
 use App\Models\UserModel\CallRequest;
 
@@ -25,8 +24,7 @@ use App\Models\UserModel\CallRequest;
 if (!function_exists('authcheck')) {
 function authcheck()
 {
-    $session = new Session();
-    $token = $session->get('token');
+    $token = session()->get('token');
 
     if ($token) {
         try {
@@ -46,8 +44,7 @@ function authcheck()
 
 function astroauthcheck()
 {
-    $session = new Session();
-    $token = $session->get('astrotoken');
+    $token = session()->get('astrotoken');
 
     if ($token) {
         try {

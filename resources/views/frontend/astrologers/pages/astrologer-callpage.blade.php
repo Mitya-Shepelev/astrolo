@@ -160,12 +160,10 @@
 
 @section('content')
 @php
-use Symfony\Component\HttpFoundation\Session\Session;
 @endphp
 @if (astroauthcheck())
 @php
-$session = new Session();
-$token = $session->get('astrotoken');
+$token = session()->get('astrotoken');
 $userId = $callrequest->userId;
 $astrologerId = astroauthcheck()['astrologerId'];
 $callId = request()->query('callId');

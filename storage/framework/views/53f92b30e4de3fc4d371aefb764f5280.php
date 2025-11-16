@@ -232,7 +232,8 @@
                         </a>
                     </div>
                     <?php endif; ?>
-                    <?php if(in_array(77, $accessRoutes)): ?>
+                    
+                    <?php if(false && in_array(77, $accessRoutes)): ?>
                     <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
                         <a href="<?php echo e(route('courseOrderList')); ?>">
                             <div class="report-box zoom-in">
@@ -548,4 +549,4 @@
             </script>
 <?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('../layout/' . $layout, \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\wamp64\www\astrolo\resources\views/pages/dashboard-overview-1.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('../layout/' . $layout, array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\wamp64\www\astrolo\resources\views/pages/dashboard-overview-1.blade.php ENDPATH**/ ?>

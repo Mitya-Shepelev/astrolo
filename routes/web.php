@@ -32,7 +32,7 @@ use App\Http\Controllers\Admin\DailyHoroscopeInsightController;
 use App\Http\Controllers\Admin\DarkModeController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DefaultImageController;
-use App\Http\Controllers\Admin\CourseController;
+// use App\Http\Controllers\Admin\CourseController; // Controller does not exist in Admin namespace
 use App\Http\Controllers\Admin\EarningController;
 use App\Http\Controllers\Admin\FCMController;
 use App\Http\Controllers\Admin\GiftController;
@@ -269,7 +269,7 @@ Route::group(['middleware' => ['web']], function () use($professionTitle) {
         Route::get('faq-layout-2-page', 'faqLayout2')->name('faq-layout-2');
         Route::get('faq-layout-3-page', 'faqLayout3')->name('faq-layout-3');
         Route::get('login-page', 'loginAdmin')->name('loginAdmin');
-        Route::get('/', 'loginAdmin')->name('loginAdmin');
+        // Route::get('/', 'loginAdmin')->name('loginAdmin'); // COMMENTED: Conflicted with frontend homepage
         Route::get('register-page', 'register')->name('register');
         Route::get('error-page-page', 'errorPage')->name('error-page');
         Route::get('update-profile-page', 'updateProfile')->name('update-profile');
@@ -633,28 +633,28 @@ Route::group(['middleware' => ['web']], function () use($professionTitle) {
     Route::post('exotelReport', [ReportController::class, 'exotelReport'])->name('exotel-report-list');
 
 
-       // Course Related Routes
-    Route::get('course-categories', [CourseController::class, 'courseCategoryList'])->name('course-categories-list');
-    Route::post('add-course-category', [CourseController::class, 'addCourseCategory'])->name('addCourseCategory')->middleware('permission:add');
-    Route::post('edit-course-category', [CourseController::class, 'editCourseCategory'])->name('editCourseCategory')->middleware('permission:edit');
-    Route::post('course-category-status', [CourseController::class, 'CourseCategoryStatus'])->name('CourseCategoryStatus')->middleware('permission:status');
+       // Course Related Routes - COMMENTED OUT: Admin\CourseController does not exist
+    // Route::get('course-categories', [CourseController::class, 'courseCategoryList'])->name('course-categories-list');
+    // Route::post('add-course-category', [CourseController::class, 'addCourseCategory'])->name('addCourseCategory')->middleware('permission:add');
+    // Route::post('edit-course-category', [CourseController::class, 'editCourseCategory'])->name('editCourseCategory')->middleware('permission:edit');
+    // Route::post('course-category-status', [CourseController::class, 'CourseCategoryStatus'])->name('CourseCategoryStatus')->middleware('permission:status');
 
 
-     Route::get('course', [CourseController::class, 'CourseList'])->name('CourseList-list');
-     Route::post('add-course', [CourseController::class, 'addCourse'])->name('addCourse')->middleware('permission:add');
-     Route::post('edit-course', [CourseController::class, 'editCourse'])->name('editCourse')->middleware('permission:edit');
-     Route::post('course-status', [CourseController::class, 'CourseStatus'])->name('CourseStatus')->middleware('permission:status');
-     Route::delete('delete-course', [CourseController::class, 'deleteCourse'])->name('deleteCourse')->middleware('permission:delete');
+     // Route::get('course', [CourseController::class, 'CourseList'])->name('CourseList-list');
+     // Route::post('add-course', [CourseController::class, 'addCourse'])->name('addCourse')->middleware('permission:add');
+     // Route::post('edit-course', [CourseController::class, 'editCourse'])->name('editCourse')->middleware('permission:edit');
+     // Route::post('course-status', [CourseController::class, 'CourseStatus'])->name('CourseStatus')->middleware('permission:status');
+     // Route::delete('delete-course', [CourseController::class, 'deleteCourse'])->name('deleteCourse')->middleware('permission:delete');
 
-     Route::get('course-chapter', [CourseController::class, 'CourseChapterList'])->name('course-chapter-list');
-     Route::get('course-chapter/edit/{id}', [CourseController::class, 'editCourseChapter'])->name('edit-CourseChapter');
-     Route::get('add-course-chapter', [CourseController::class, 'viewCourseChapter'])->name('viewCourseChapter');
-     Route::post('add-course-chapter', [CourseController::class, 'addCourseChapter'])->name('addCourseChapter')->middleware('permission:add');
-     Route::post('course-chapter/update/{id}', [CourseController::class, 'updateCourseChapter'])->name('updateCourseChapter')->middleware('permission:edit');
-     Route::post('edit-course-chapter', [CourseController::class, 'editCourseChapter'])->name('editCourseChapter');
-     Route::post('course-chapter-status', [CourseController::class, 'CourseChapterStatus'])->name('CourseChapterStatus')->middleware('permission:status');
-     Route::delete('delete-course-chapter', [CourseController::class, 'deleteCourseChapter'])->name('deleteCourseChapter')->middleware('permission:delete');
-     Route::get('course-orders', [CourseController::class, 'courseOrderList'])->name('courseOrderList');
+     // Route::get('course-chapter', [CourseController::class, 'CourseChapterList'])->name('course-chapter-list');
+     // Route::get('course-chapter/edit/{id}', [CourseController::class, 'editCourseChapter'])->name('edit-CourseChapter');
+     // Route::get('add-course-chapter', [CourseController::class, 'viewCourseChapter'])->name('viewCourseChapter');
+     // Route::post('add-course-chapter', [CourseController::class, 'addCourseChapter'])->name('addCourseChapter')->middleware('permission:add');
+     // Route::post('course-chapter/update/{id}', [CourseController::class, 'updateCourseChapter'])->name('updateCourseChapter')->middleware('permission:edit');
+     // Route::post('edit-course-chapter', [CourseController::class, 'editCourseChapter'])->name('editCourseChapter');
+     // Route::post('course-chapter-status', [CourseController::class, 'CourseChapterStatus'])->name('CourseChapterStatus')->middleware('permission:status');
+     // Route::delete('delete-course-chapter', [CourseController::class, 'deleteCourseChapter'])->name('deleteCourseChapter')->middleware('permission:delete');
+     // Route::get('course-orders', [CourseController::class, 'courseOrderList'])->name('courseOrderList');
         Route::post('editTotalOrder', [AstrologerController::class, 'editTotalOrder'])->name('editTotalOrder');
 
 

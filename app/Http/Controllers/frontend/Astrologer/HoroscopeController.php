@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 class HoroscopeController extends Controller
 {
     public function getkundali(Request $request)
@@ -19,8 +18,7 @@ class HoroscopeController extends Controller
         return redirect()->route('front.astrologerlogin');
 
         Artisan::call('cache:clear');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getkundaliprice = Http::withoutVerifying()->post(url('/') . '/api/pdf/price', [
             'token' => $token,
         ])->json();
@@ -70,14 +68,13 @@ class HoroscopeController extends Controller
     public function kundaliReport(Request $request)
     {
         // Initialize session
-        $session = new Session();
  
         // Create unique session key based on request parameters
         $sessionKey = 'kundali_report_' . $request->kundali_id . '_' . ($request->lang ?? 'en');
        
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            $KundaliReport = $session->get($sessionKey);
+        if (session()->has($sessionKey)) {
+            $KundaliReport = session()->get($sessionKey);
         } else {
             // Make API call if not in session
             $KundaliReport = Http::withoutVerifying()->post(url('/') . '/api/kundali/getKundaliReport', [
@@ -86,7 +83,7 @@ class HoroscopeController extends Controller
             ])->json();
     
             // Store in session for subsequent requests
-            $session->set($sessionKey, $KundaliReport);
+            session()->put($sessionKey, $KundaliReport);
         }
         
         // dd($KundaliReport);
@@ -105,17 +102,34 @@ class HoroscopeController extends Controller
                 $ip = '103.238.108.209';
             }
 
-        $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
-        $geoData = $geoResponse->json();
+        try {
 
 
+            $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");            $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
 
 
-        $latitude = $geoData['lat'];
-        $longitude = $geoData['lon'];
-        $timezone = $geoData['timezone'];
+            $longitude = $geoData['lon'] ?? 77.1025;
 
-        $date = date('d/m/Y');
+
+            $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+
+
+        } catch (\Exception $e) {
+
+
+            // Fallback to default location if API fails
+
+
+            $latitude = 28.7041; // Delhi
+
+
+            $longitude = 77.1025;
+
+
+            $timezone = 'Asia/Kolkata';
+
+
+        }        $date = date('d/m/Y');
             if($request->panchangDate){
                 $date = date('d/m/Y',strtotime($request->panchangDate));
             }
@@ -324,8 +338,7 @@ class HoroscopeController extends Controller
             return redirect()->route('front.astrologerlogin');
 
             $astrologerId=astroauthcheck()['astrologerId'];
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
             $getastrologerfollower = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerFollower', [
                 'token'=>$token,
                 'astrologerId' => $astrologerId,

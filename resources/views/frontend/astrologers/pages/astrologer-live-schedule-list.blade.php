@@ -3,7 +3,6 @@
 
 @php
 
-    use Symfony\Component\HttpFoundation\Session\Session;
     use Illuminate\Support\Facades\Artisan;
     use App\Models\AstrologerModel\AstrologerStory;
     use Illuminate\Support\Facades\DB;
@@ -11,8 +10,7 @@
     use Carbon\Carbon;
     
     if (astroauthcheck()) {
-    $session = new Session();
-    $token = $session->get('astrotoken');
+    $token = session()->get('astrotoken');
     Artisan::call('cache:clear');
     $getProfile = Http::withoutVerifying()
     ->post(url('/') . '/api/getProfile', [

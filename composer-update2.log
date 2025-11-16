@@ -1,0 +1,12 @@
+[32mLoading composer repositories with package information[39m
+[30;43mhttps://repo.packagist.org could not be fully loaded (curl error 28 while downloading https://repo.packagist.org/packages.json: Failed to connect to repo.packagist.org port 443 after 10003 ms: Timeout was reached), package information was loaded from the local cache and may be out of date[39;49m
+[32mUpdating dependencies[39m
+[37;41mYour requirements could not be resolved to an installable set of packages.[39;49m
+
+  Problem 1
+    - Root composer.json requires kreait/firebase-php 7.0.3 -> satisfiable by kreait/firebase-php[7.0.3].
+    - kreait/firebase-php 7.0.3 requires php ~8.1.0|~8.2.0 -> your php version (8.3.14) does not satisfy that requirement.
+  Problem 2
+    - Root composer.json requires kreait/laravel-firebase 5.1.0 -> satisfiable by kreait/laravel-firebase[5.1.0].
+    - kreait/laravel-firebase 5.1.0 requires php ~8.1.0 || ~8.2.0 -> your php version (8.3.14) does not satisfy that requirement.
+

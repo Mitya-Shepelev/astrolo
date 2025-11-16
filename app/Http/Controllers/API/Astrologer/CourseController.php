@@ -14,7 +14,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 
 class CourseController extends Controller
 {
@@ -348,7 +347,7 @@ class CourseController extends Controller
             $lastPayment = Payment::where('userId', $id)->latest()->first();
 
             $HttpSession = new HttpSession();
-            $HttpSession->set('courseOrderRequest',['payment_type' => 'online',...$request->all()]);
+            $HttpSessionsession()->put('courseOrderRequest',['payment_type' => 'online',...$request->all()]);
 
 
             return response()->json([

@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 
 class KundaliController extends Controller
@@ -27,9 +26,34 @@ class KundaliController extends Controller
         $ip = '103.238.108.209';
     }
     
-    $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
-    $geoData = $geoResponse->json();
-    $latitude = $geoData['lat'] ?? 28.6139;
+    try {
+
+    
+        $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");        $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
+
+    
+        $longitude = $geoData['lon'] ?? 77.1025;
+
+    
+        $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+
+    
+    } catch (\Exception $e) {
+
+    
+        // Fallback to default location if API fails
+
+    
+        $latitude = 28.7041; // Delhi
+
+    
+        $longitude = 77.1025;
+
+    
+        $timezone = 'Asia/Kolkata';
+
+    
+    }    $latitude = $geoData['lat'] ?? 28.6139;
     $longitude = $geoData['lon'] ?? 77.2090;
     $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
 
@@ -68,8 +92,7 @@ class KundaliController extends Controller
     {
         Artisan::call('cache:clear');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
 
         $getkundaliprice = Http::withoutVerifying()->post(url('/') . '/api/pdf/price', [
@@ -129,12 +152,11 @@ class KundaliController extends Controller
     public function kundaliReport(Request $request)
     {
         // Initialize session
-        $session = new Session();
  
         // Create unique session key based on request parameters
         $sessionKey = 'kundali_report_' . $request->kundali_id . '_' . ($request->lang ?? 'en');
-        if ($session->has($sessionKey)) {
-            $KundaliReport = $session->get($sessionKey);
+        if (session()->has($sessionKey)) {
+            $KundaliReport = session()->get($sessionKey);
         } else {
             // Make API call if not in session
             $KundaliReport = Http::withoutVerifying()->post(url('/') . '/api/kundali/getKundaliReport', [
@@ -143,7 +165,7 @@ class KundaliController extends Controller
             ])->json();
     
             // Store in session for subsequent requests
-            $session->set($sessionKey, $KundaliReport);
+            session()->put($sessionKey, $KundaliReport);
         }
     
         return view('frontend.pages.kundali-report', compact('KundaliReport'));

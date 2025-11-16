@@ -24,7 +24,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Country;
 use App\Models\EmailTemplate;
 use Exception;
@@ -71,8 +70,7 @@ class AuthController extends Controller
     
                 if($login['status']!=400){
                     
-                    $session = new Session();
-                    $session->set('astrotoken',$login['token']);
+                    session()->put('astrotoken',$login['token']);
         
                     return response()->json([
                         'status' => 200,
@@ -103,8 +101,7 @@ class AuthController extends Controller
             
                     if($login['status']!=400){
                         
-                        $session = new Session();
-                        $session->set('astrotoken',$login['token']);
+                        session()->put('astrotoken',$login['token']);
             
                         return response()->json([
                             'status' => 200,
@@ -427,8 +424,7 @@ class AuthController extends Controller
     {
         if(!astroauthcheck())
         return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $logout = Http::withoutVerifying()->post(url('/') . '/api/logout', [
             'token' => $token,
         ])->json();
@@ -439,8 +435,7 @@ class AuthController extends Controller
             $userDeviceDetail->updated_at = Carbon::now()->timestamp;
             $userDeviceDetail->update();
         }
-        $session = new Session();
-        $session->remove('astrotoken');
+        session()->remove('astrotoken');
         return response()->json([
             "message" => "Logout User Successfully",
         ], 200);

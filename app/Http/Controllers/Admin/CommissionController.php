@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class CommissionController extends Controller
 {

@@ -45,4 +45,4 @@
         </ul>
     </nav>
 <?php endif; ?>
-<?php /**PATH C:\xampp\htdocs\astropackage\resources\views/vendor/pagination/simple-tailwind.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\wamp64\www\astrolo\resources\views/vendor/pagination/simple-tailwind.blade.php ENDPATH**/ ?>

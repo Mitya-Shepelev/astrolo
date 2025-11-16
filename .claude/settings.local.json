@@ -5,7 +5,18 @@
       "Bash(php fix_sql_injection.php:*)",
       "Bash(del:*)",
       "Bash(mysql:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(composer update:*)",
+      "Bash(composer remove:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(tee:*)",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(composer dump-autoload:*)",
+      "Bash(composer show:*)",
+      "WebFetch(domain:packagist.org)",
+      "WebSearch"
     ],
     "deny": [],
     "ask": []

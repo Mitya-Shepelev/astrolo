@@ -6,7 +6,6 @@ use Stripe\Stripe;
 use Stripe\Customer as StripeCustomer;
 use Stripe\Charge as StripeCharge;
 use Exception;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 /**
  * This MailService class for manage globally -
@@ -57,8 +56,7 @@ class StripeService
      *---------------------------------------------------------------- */
     public function processStripeRequest($request)
     {
-        $session = new Session();
-      $pay_id=$session->get('pay_id');
+      $pay_id=session()->get('pay_id');
 
         $configItem = [];
         //check stripe configuration array exist

@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class ProfileBoostController extends Controller
 {

@@ -12,8 +12,12 @@ use App\Models\Horoscope;
 use Carbon\Carbon;
 use DateTime;
 
-define('LOGINPATH', '/admin/login');
-define('DATEFORMAT', "(DATE_FORMAT(date,'%Y-%m-%d'))");
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
+if (!defined('DATEFORMAT')) {
+    define('DATEFORMAT', "(DATE_FORMAT(date,'%Y-%m-%d'))");
+}
 
 class HoroscopeController extends Controller
 {

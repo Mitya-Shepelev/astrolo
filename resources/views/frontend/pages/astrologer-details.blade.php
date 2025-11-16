@@ -1307,9 +1307,7 @@ initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
                 var giftamount=$("#giftamount").val();
                 // console.log(giftamount);return false;
                 @php
-                    use Symfony\Component\HttpFoundation\Session\Session;
-                    $session = new Session();
-                    $token = $session->get('token');
+                    $token = session()->get('token');
 
                 $wallet_amount = '';
                 if (authcheck()) {
@@ -1361,7 +1359,7 @@ initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
                 e.preventDefault();
 
                 @php
-                    $token = $session->get('token');
+                    $token = session()->get('token');
                 @endphp
 
                 var formData = $('#followastro').serialize();
@@ -1385,7 +1383,7 @@ initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
             $('#btnUnFollow').click(function(e) {
                 e.preventDefault();
                 @php
-                    $token = $session->get('token');
+                    $token = session()->get('token');
                 @endphp
 
                 var formData = $('#unfollowfollowastro').serialize();
@@ -1781,7 +1779,7 @@ initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
                 }
 
                 @php
-                    $token = $session->get('token');
+                    $token = session()->get('token');
 
                 @endphp
 
@@ -1811,7 +1809,7 @@ initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
                 e.preventDefault();
 
                 @php
-                    $token = $session->get('token');
+                    $token = session()->get('token');
                 @endphp
 
                     var formData = $('#unblockastrologer').serialize();

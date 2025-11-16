@@ -96,7 +96,7 @@ $walletIcon = SystemFlag::where('name', 'wallet')->value('value');
 
 
 </head>
-<?php echo $__env->make('frontend.layout.header', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+<?php echo $__env->make('frontend.layout.header', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
 <body class="english country-in Is-Offer ">
     <div class="wrapper">
@@ -106,7 +106,7 @@ $walletIcon = SystemFlag::where('name', 'wallet')->value('value');
     </div>
 </body>
 
-<?php echo $__env->make('frontend.layout.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+<?php echo $__env->make('frontend.layout.footer', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
 <?php echo $__env->yieldContent('scripts'); ?>
 

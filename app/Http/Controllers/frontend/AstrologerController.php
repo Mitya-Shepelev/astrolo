@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\UserModel\UserWallet;
 
 class AstrologerController extends Controller
@@ -18,8 +17,7 @@ class AstrologerController extends Controller
         Artisan::call('cache:clear');
         // $astrologerId = $request->input('id');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
     	$userId='';
 		if(authcheck()){

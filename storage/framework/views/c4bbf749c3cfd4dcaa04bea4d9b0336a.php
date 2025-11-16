@@ -1,13 +1,11 @@
 <?php
 
-    use Symfony\Component\HttpFoundation\Session\Session;
     use Illuminate\Support\Facades\Artisan;
     use App\Models\AdminModel\SystemFlag;
 
     Artisan::call('cache:clear');
     if (authcheck()) {
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserNotification = DB::table('user_notifications')
             ->leftJoin('chatrequest', 'chatrequest.id', '=', 'user_notifications.chatRequestId')

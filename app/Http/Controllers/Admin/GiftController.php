@@ -13,7 +13,9 @@ use Illuminate\Support\Str;
 use App\Helpers\StorageHelper;
 use Exception;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 class GiftController extends Controller
 {
     //Add Gift API

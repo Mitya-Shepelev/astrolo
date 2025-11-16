@@ -1,0 +1,8 @@
+[32mLoading composer repositories with package information[39m
+[32mUpdating dependencies[39m
+[37;41mYour requirements could not be resolved to an installable set of packages.[39;49m
+
+  Problem 1
+    - Root composer.json requires laravel/framework ^11.0 -> satisfiable by laravel/framework[v11.44.1, ..., v11.46.1].
+    - laravel/framework[v11.44.1, ..., v11.46.1] require symfony/http-kernel ^7.0.3 -> found symfony/http-kernel[v7.0.3, ..., v7.3.7] but these were not loaded, likely because it conflicts with another require.
+

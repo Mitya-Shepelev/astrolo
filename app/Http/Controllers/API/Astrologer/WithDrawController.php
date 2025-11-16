@@ -222,14 +222,14 @@ public function sendWithdrawRequest(Request $req)
 //             $walletTransaction = WalletTransaction::join('astrologers', 'astrologers.userId', '=', 'wallettransaction.userId')
 //                 ->select('wallettransaction.*')
 //                 ->where('astrologers.id', $req->astrologerId)
-//                 ->get();
+//                 session()->get();
 
 //             $payment = DB::table('payment')
 //                 ->join('astrologers', 'astrologers.userId', '=', 'payment.userId')
 //                 ->select('payment.*', DB::raw("'recharge' as transactionType"))
 //                 ->where('astrologers.id', $req->astrologerId)
 //                 ->orderBy('payment.id', 'DESC')
-//                 ->get();
+//                 session()->get();
 
 //             $mergedData = $walletTransaction->merge($payment)->sortByDesc('created_at')->values();
 //         } else {
@@ -453,7 +453,7 @@ public function getWithdrawRequest(Request $req)
     //         $astrologerId = $req->astrologerId;
 
     //         $withdrawMethods = DB::table('withdrawmethods')
-    //             ->get();
+    //             session()->get();
 
     //         if ($withdrawMethods->isEmpty()) {
     //             return response()->json([

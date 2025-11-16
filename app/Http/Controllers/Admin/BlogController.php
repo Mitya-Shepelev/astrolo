@@ -16,8 +16,12 @@ use Illuminate\Support\Facades\Storage;
 use Exception;
 use App\Helpers\StorageHelper;
 
-define('DESTINATIONPATH', 'public/storage/images/');
-define('LOGINPATH', '/admin/login');
+               if (!defined('DESTINATIONPATH')) {
+    define('DESTINATIONPATH', 'public/storage/images/');
+               }
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class BlogController extends Controller
 {

@@ -21,7 +21,6 @@ use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Session;
-use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 
 class PujaController extends Controller
 {
@@ -273,7 +272,7 @@ class PujaController extends Controller
 
             $HttpSession = new HttpSession();
 
-            $HttpSession->set('pujaOrderRequest',['payment_type' => 'online',...$req->all()]);
+            $HttpSessionsession()->put('pujaOrderRequest',['payment_type' => 'online',...$req->all()]);
 
             return response()->json([
                     'message' => 'Pay Online.',
@@ -386,7 +385,7 @@ class PujaController extends Controller
 		}
 
         $session = new HttpSession();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
         $sortBy = $request->sortBy;

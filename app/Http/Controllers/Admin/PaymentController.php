@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use App\Models\UserModel\UserWallet;
 use Illuminate\Support\Facades\Cache;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 // for payment Response
 use App\Components\Payment\CoingateResponse;
@@ -47,8 +46,7 @@ class PaymentController extends Controller
       // dd($user->countryCode == "+91" ? $user->rechargeAmount : $user->rechargeAmount/$user->inr_usd_conversion_rate);
       // Session::put('payid',$req->payid);
       // Using the Session facade to set a session variable
-      $session = new Session();
-      $session->set('pay_id',$req->payid);
+      session()->put('pay_id',$req->payid);
 
 
       if($user){
@@ -84,8 +82,7 @@ class PaymentController extends Controller
 
          [$requestData['udf5'],$pay_id] = explode('`',$requestData['udf5']);
          // dd($payUmoneyResponseData);
-        $session = new Session();
-        $session->set('pay_id',$pay_id);
+        session()->put('pay_id',$pay_id);
 
          if ($payUmoneyResponseData['status'] == 'success') {
             $paymentResponseData = [
@@ -111,9 +108,8 @@ class PaymentController extends Controller
       // $payload = @file_get_contents('php://input');
       if (isset($requestData['paymentOption']) && $requestData['paymentOption'] == 'phonepe') {
          // dd($requestData,$_POST);
-         $session = new Session();
-         $session->set('pay_id', $requestData['pay_id']);
-         $session->set('token', $requestData['logtoken']);
+         session()->put('pay_id', $requestData['pay_id']);
+         session()->put('token', $requestData['logtoken']);
 
          // Get PhonePe credentials from database
          $phonepeMerchantId = DB::table('systemflag')
@@ -163,7 +159,7 @@ class PaymentController extends Controller
          }
 
          // Step 2: Check Payment Status using V2 Checkout API
-         $orderId = $session->get('phonepe_merchant_order_id');
+         $orderId = session()->get('phonepe_merchant_order_id');
 
 
          if (!$orderId) {
@@ -565,8 +561,7 @@ class PaymentController extends Controller
 
          [$requestData['udf5'],$pay_id] = explode('`',$requestData['udf5']);
 
-        $session = new Session();
-        $session->set('pay_id',$pay_id);
+        session()->put('pay_id',$pay_id);
 
          if ($payUmoneyResponseData['status'] == 'success') {
             $paymentResponseData = [
@@ -729,8 +724,7 @@ class PaymentController extends Controller
  public function payment_Response($paymentResponseData)
  {
 
-    // $session = new Session();
-    // $pay_id = $session->get('pay_id');
+    // $pay_id = session()->get('pay_id');
     $pay_id = $paymentResponseData['data']['pay_id'];
 
      // payment status success
@@ -758,9 +752,8 @@ class PaymentController extends Controller
 
          // Log the user in using JWT
          $logtoken=\Illuminate\Support\Facades\Auth::guard('api')->login($user);
-         $session = new Session();
-           $token = $session->set('token',$logtoken);
-           $session->remove('phonepe_merchant_order_id');
+           $token = session()->put('token',$logtoken);
+           session()->remove('phonepe_merchant_order_id');
 
        if ($payment) {
           $payment->update([
@@ -808,9 +801,8 @@ class PaymentController extends Controller
              if($payment->cashback_amount!=null)
                 DB::table('wallettransaction')->insert($transaction);
 
-          $session = new Session();
-          $session->remove('pay_id');
-          $session->remove('phonepe_merchant_order_id');
+          session()->remove('pay_id');
+          session()->remove('phonepe_merchant_order_id');
        }
          return getAppUrl('payment-success');
 
@@ -829,8 +821,7 @@ class PaymentController extends Controller
 
          // Log the user in using JWT
          $logtoken=\Illuminate\Support\Facades\Auth::guard('api')->login($user);
-         $session = new Session();
-           $token = $session->set('token',$logtoken);
+           $token = session()->put('token',$logtoken);
 
          if ($payment) {
             $payment->update([
@@ -841,9 +832,8 @@ class PaymentController extends Controller
             ]);
 
             }
-            $session = new Session();
-          $session->remove('pay_id');
-          $session->remove('phonepe_merchant_order_id');
+          session()->remove('pay_id');
+          session()->remove('phonepe_merchant_order_id');
          return getAppUrl('payment-failed');
      }
  }
@@ -859,8 +849,7 @@ public function preparePaymentData($orderId, $amount, $txnId, $paymentGateway,$p
 
     if($pay_id==0)
     {
-         $session = new Session();
-         $pay_id = $session->get('pay_id');
+         $pay_id = session()->get('pay_id');
     }
 
    return [

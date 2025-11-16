@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use App\Models\UserModel\AstromallProduct;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class ChatController extends Controller
 {
@@ -22,8 +21,7 @@ class ChatController extends Controller
         $chatrequest=DB::table('chatrequest')->where('userId',$request->partnerId)->where('id',$request->chatId)->first();
 
 
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
 
         Artisan::call('cache:clear');
 

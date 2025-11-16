@@ -191,37 +191,42 @@ class SideMenu
                     ],
                 ],
             ],
-            'course' => [
-                'icon' => 'book',
-                'title' => 'Course',
-                'sub_menu' => [
-                    'categories' => [
-                        'icon' => 'asterisk',
-                        'route_name' => 'course-categories-list',
-                        'params' => "",
-                        'title' => 'Categories',
-                    ],
-                    'course' => [
-                        'icon' => 'package',
-                        'route_name' => 'CourseList-list',
-                        'params' => "",
-                        'title' => 'Course',
-                    ],
-                    'chapters' => [
-                        'icon' => 'package',
-                        'route_name' => 'course-chapter-list',
-                        'params' => "",
-                        'title' => 'Chapters',
-                    ],
-                    'courseorders' => [
-                        'icon' => 'shopping-cart',
-                        'route_name' => 'courseOrderList',
-                        'params' => "",
-                        'title' => 'Course Orders',
-                    ],
-
-                ],
-            ],
+            // COMMENTED: All Course routes do not exist
+            // 'course' => [
+            //     'icon' => 'book',
+            //     'title' => 'Course',
+            //     'sub_menu' => [
+            //         // COMMENTED: course-categories-list route does not exist
+            //         // 'categories' => [
+            //         //     'icon' => 'asterisk',
+            //         //     'route_name' => 'course-categories-list',
+            //         //     'params' => "",
+            //         //     'title' => 'Categories',
+            //         // ],
+            //         // COMMENTED: CourseList-list route does not exist
+            //         // 'course' => [
+            //         //     'icon' => 'package',
+            //         //     'route_name' => 'CourseList-list',
+            //         //     'params' => "",
+            //         //     'title' => 'Course',
+            //         // ],
+            //         // COMMENTED: course-chapter-list route does not exist
+            //         // 'chapters' => [
+            //         //     'icon' => 'package',
+            //         //     'route_name' => 'course-chapter-list',
+            //         //     'params' => "",
+            //         //     'title' => 'Chapters',
+            //         // ],
+            //         // COMMENTED: Course Orders route does not exist
+            //         // 'courseorders' => [
+            //         //     'icon' => 'shopping-cart',
+            //         //     'route_name' => 'courseOrderList',
+            //         //     'params' => "",
+            //         //     'title' => 'Course Orders',
+            //         // ],
+            //
+            //     ],
+            // ],
 
 
 

@@ -9,8 +9,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\Horoscope;
 
-define('LOGINPATH', '/admin/login');
-define('DATEFORMAT', "(DATE_FORMAT(date,'%Y-%m-%d'))");
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
+if (!defined('DATEFORMAT')) {
+    define('DATEFORMAT', "(DATE_FORMAT(date,'%Y-%m-%d'))");
+}
 
 class DailyHoroScopeController extends Controller
 {

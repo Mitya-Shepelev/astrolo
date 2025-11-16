@@ -453,9 +453,7 @@
                 }
 
                 @php
-                    use Symfony\Component\HttpFoundation\Session\Session;
-                    $session = new Session();
-                    $token = $session->get('token');
+                    $token = session()->get('token');
 
                 @endphp
 
@@ -487,7 +485,7 @@
                 e.preventDefault();
 
                 @php
-                    $token = $session->get('token');
+                    $token = session()->get('token');
 
                     $wallet = DB::table('user_wallets')
                     ->where('userId', '=', authcheck()['id'])

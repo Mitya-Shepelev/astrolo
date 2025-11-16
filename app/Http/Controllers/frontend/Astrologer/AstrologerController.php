@@ -24,7 +24,6 @@ use Illuminate\Support\Str;
 use App\Models\AdminModel\User;
 use App\Models\AstrologerModel\Astrologer;
 use Illuminate\Support\Facades\Artisan;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Country;
 use App\Models\Puja;
 use Illuminate\Support\Facades\Schema;
@@ -39,8 +38,7 @@ class AstrologerController extends Controller
         return redirect()->route('front.astrologerlogin');
 
 
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
 
         $getAstrologer = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerById', [
             'astrologerId' => astroauthcheck()['astrologerId'],'token' => $token
@@ -331,8 +329,7 @@ class AstrologerController extends Controller
         Artisan::call('cache:clear');
         if (!astroauthcheck())
             return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getAstrologer = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerById', [
             'astrologerId' => astroauthcheck()['astrologerId'],
             'token' => $token,
@@ -367,8 +364,7 @@ class AstrologerController extends Controller
         Artisan::call('cache:clear');
         if (!astroauthcheck())
             return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getRechargeAmount = Http::withoutVerifying()->post(url('/') . '/api/getRechargeAmount',[
             'token' => $token,
         ])->json();
@@ -394,8 +390,7 @@ class AstrologerController extends Controller
         Artisan::call('cache:clear');
         if (!astroauthcheck())
             return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getAstrologerChat = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerById', [
             'astrologerId' => astroauthcheck()['astrologerId'],
             'token' => $token,
@@ -452,8 +447,7 @@ $pujas = Puja::where(function ($query) use ($astrologerId, $currentDatetime) {
         Artisan::call('cache:clear');
         if (!astroauthcheck())
             return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getAstrologerCall = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerById', [
             'astrologerId' => astroauthcheck()['astrologerId'],
             'token' => $token,
@@ -481,8 +475,7 @@ $pujas = Puja::where(function ($query) use ($astrologerId, $currentDatetime) {
         Artisan::call('cache:clear');
         if (!astroauthcheck())
             return redirect()->route('front.astrologerindex');
-        $session = new Session();
-        $token = $session->get('astrotoken');
+        $token = session()->get('astrotoken');
         $getAstrologerReport = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerById', [
             'astrologerId' => astroauthcheck()['astrologerId'],
             'token' => $token,

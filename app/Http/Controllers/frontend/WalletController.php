@@ -7,7 +7,6 @@ use App\Models\AdminModel\SystemFlag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class WalletController extends Controller
 {
@@ -18,8 +17,7 @@ class WalletController extends Controller
         if(!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById',[
             'userId' => authcheck()['id'],
@@ -52,8 +50,7 @@ class WalletController extends Controller
         if(!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
 
         $getRechargeAmount = Http::withoutVerifying()->post(url('/') . '/api/getRechargeAmount',['token' => $token])->json();

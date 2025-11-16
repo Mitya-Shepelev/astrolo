@@ -3,12 +3,10 @@
 <?php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-->get();
+session()->get();
 
 
-use Symfony\Component\HttpFoundation\Session\Session;
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 
 ?>
 <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
@@ -647,7 +645,7 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
                                                 <div class="status-badge-txt text-center specific-Clr-Offline">
                                                     <span class="status-badge-txt specific-Clr-Offline tooltipex">${astrologer.callStatus || 'Offline'}</span>
                                                 </div>
-                                            
+
                                             ` : `
                                                 <div class="status-badge specific-Clr-Online" title="Online"></div>
                                                 <div class="status-badge-txt text-center specific-Clr-Online">
@@ -706,16 +704,14 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
                                                     <div>
                                                         <span class="colorblack font-12 m-0 p-0 d-block">
                                                             <span style="color: #495057;font-size: 14px;font-weight: bold;">${astrologer.rating}</span>
-                                                            <span>
-                                                                ${Array.from({ length: 5 }, (_, i) => `
-                            $ {
-                                i < astrologer.rating ? `
+                                                             <span>
+                                                                  ${Array.from({ length: 5 }, (_, i) => `
+                                                                    ${i < astrologer.rating ? `
                                                                         <i class="fas fa-star filled-star" style="font-size:10px"></i>
                                                                     ` : `
                                                                         <i class="far fa-star empty-star" style="font-size:10px"></i>
-                                                                    `
-                            }
-                            `).join('')}
+                                                                    `}
+                                                                `).join('')}
                                                             </span>
                                                         </span>
                                                     </div>
@@ -936,8 +932,7 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
 
             <?php
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             ?>
 
 
@@ -1070,4 +1065,5 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
     }
 </script>
 <?php $__env->stopSection(); ?>
-<?php echo $__env->make('frontend.layout.master', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\xampp\htdocs\astropackage\resources\views/frontend/pages/astrologer-call-list.blade.php ENDPATH**/ ?>
+
+<?php echo $__env->make('frontend.layout.master', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\wamp64\www\astrolo\resources\views/frontend/pages/astrologer-call-list.blade.php ENDPATH**/ ?>

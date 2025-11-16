@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 
 class KundaliController extends Controller
@@ -375,14 +374,25 @@ public function getPanchang(Request $req)
 
     // If the session does not exist or has expired, fetch new data from the API
     try {
-        $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
-        $geoData = $geoResponse->json();
+        try {
 
-        $latitude = $geoData['lat'];
-        $longitude = $geoData['lon'];
-        $timezone = $geoData['timezone'];
+            $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");            $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
 
-        $time = now($timezone)->format('H:i');
+            $longitude = $geoData['lon'] ?? 77.1025;
+
+            $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+
+        } catch (\Exception $e) {
+
+            // Fallback to default location if API fails
+
+            $latitude = 28.7041; // Delhi
+
+            $longitude = 77.1025;
+
+            $timezone = 'Asia/Kolkata';
+
+        }        $time = now($timezone)->format('H:i');
         $lang = $req->lang;
 
         $curl = curl_init();
@@ -786,15 +796,14 @@ public function getKundaliPrice(Request $req)
       public function getBasicKundali(Request $request)
       {
           // Initialize session
-          $session = new Session();
       
           // Create unique session key
           $sessionKey = 'basic_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
       
           // Check if data exists in session
-          if ($session->has($sessionKey)) {
+          if (session()->has($sessionKey)) {
             // dd($sessionKey);
-              return response()->json($session->get($sessionKey), 200);
+              return response()->json(session()->get($sessionKey), 200);
           }
       
           // Fetch kundali data
@@ -841,7 +850,7 @@ public function getKundaliPrice(Request $req)
           ];
       
           // Store in session before returning
-          $session->set($sessionKey, $responseData);
+          session()->put($sessionKey, $responseData);
       
           return response()->json($responseData, 200);
       }
@@ -850,15 +859,14 @@ public function getKundaliPrice(Request $req)
     public function getChartKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
     
         // Create unique session key
         $sessionKey = 'chart_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en') . '_' . ($request->div ?? 'D1') . '_' . ($request->style ?? 'north');
     
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
+        if (session()->has($sessionKey)) {
             
-            return response()->json($session->get($sessionKey), 200);
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         // Fetch kundali data
@@ -909,7 +917,7 @@ public function getKundaliPrice(Request $req)
         ];
     
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }
@@ -919,14 +927,13 @@ public function getKundaliPrice(Request $req)
     public function getAstakvargaKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
     
         // Create unique session key
         $sessionKey = 'astakvarga_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
     
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         // Fetch kundali data
@@ -982,7 +989,7 @@ public function getKundaliPrice(Request $req)
         ];
     
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }
@@ -992,14 +999,13 @@ public function getKundaliPrice(Request $req)
     public function getAscendantKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
     
         // Create unique session key
         $sessionKey = 'ascendant_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
     
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         // Fetch kundali data
@@ -1042,7 +1048,7 @@ public function getKundaliPrice(Request $req)
         ];
     
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }
@@ -1052,14 +1058,13 @@ public function getKundaliPrice(Request $req)
     public function getPlanetKundali(Request $request)
     {
         // Initialize session
-        $session = new Session();
 
         // Create unique session key (include planet for uniqueness)
         $sessionKey = 'planet_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en') . '_' . strtolower($request->planet ?? 'all');
 
         // Check if data exists in session
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
 
         // Fetch kundali data
@@ -1103,7 +1108,7 @@ public function getKundaliPrice(Request $req)
         ];
 
         // Store in session
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
 
         return response()->json($responseData, 200);
     }
@@ -1113,14 +1118,13 @@ public function getKundaliPrice(Request $req)
     // Dasha
     public function getDashaKundali(Request $request)
         {
-            $session = new Session();
 
             $sessionKey = 'dasha_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
 
             // Check if cached in session
-            if ($session->has($sessionKey)) {
+            if (session()->has($sessionKey)) {
                 
-                return response()->json($session->get($sessionKey), 200);
+                return response()->json(session()->get($sessionKey), 200);
             }
             
             // Fetch kundali data
@@ -1173,7 +1177,7 @@ public function getKundaliPrice(Request $req)
                 'status' => 200,
             ];
 
-            $session->set($sessionKey, $responseData);
+            session()->put($sessionKey, $responseData);
 
             return response()->json($responseData, 200);
         }
@@ -1182,13 +1186,12 @@ public function getKundaliPrice(Request $req)
     // Dosha
     public function getDoshaKundali(Request $request)
     {
-        $session = new Session();
     
         $sessionKey = 'dosha_kundali_' . $request->id . '_' . ($request->userId ?? '0') . '_' . ($request->language ?? 'en');
     
         // Return cached data if available
-        if ($session->has($sessionKey)) {
-            return response()->json($session->get($sessionKey), 200);
+        if (session()->has($sessionKey)) {
+            return response()->json(session()->get($sessionKey), 200);
         }
     
         $kundali = Kundali::where('id', $request->id)->first();
@@ -1236,7 +1239,7 @@ public function getKundaliPrice(Request $req)
             'status' => 200,
         ];
     
-        $session->set($sessionKey, $responseData);
+        session()->put($sessionKey, $responseData);
     
         return response()->json($responseData, 200);
     }

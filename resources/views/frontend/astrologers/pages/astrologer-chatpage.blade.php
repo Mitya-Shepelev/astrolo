@@ -334,7 +334,6 @@
 
 @section('content')
     @php
-        use Symfony\Component\HttpFoundation\Session\Session;
     @endphp
     @if (astroauthcheck())
         @php
@@ -344,8 +343,7 @@
             $chatId = request()->query('chatId');
             $astroId = astroauthcheck()['id'];
 
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
 
             $keywords = DB::table('block-keywords')->get(['type', 'pattern']);
 

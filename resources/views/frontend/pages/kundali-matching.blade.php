@@ -491,9 +491,7 @@ So, if you too are the lucky one who is planning to get married, and hence looki
         $('#kundalimatchloaderbtn').show();
 
         @php
-            use Symfony\Component\HttpFoundation\Session\Session;
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
         @endphp
         var formData = $('#kundalimatchForm').serialize();
         // console.log(formData);

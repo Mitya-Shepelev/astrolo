@@ -248,7 +248,7 @@ class FollowerController extends Controller
                 ->join('users', 'users.id', '=', 'astrologer_followers.userId')
                 ->where('astrologerId', '=', $req->astrologerId)
                 ->select('users.*');
-            // ->get();
+            // session()->get();
             return response()->json([
                 'recordList' => $follower->get(),
                 'status' => 200,

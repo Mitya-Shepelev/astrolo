@@ -223,7 +223,8 @@
                         </a>
                     </div>
                     @endif
-                    @if(in_array(77, $accessRoutes))
+                    {{-- COMMENTED: Course Orders route does not exist --}}
+                    @if(false && in_array(77, $accessRoutes))
                     <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
                         <a href="{{ route('courseOrderList') }}">
                             <div class="report-box zoom-in">

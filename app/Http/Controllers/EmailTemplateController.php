@@ -7,8 +7,12 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-define('DESTINATIONPATH', 'public/storage/images/');
-define('LOGINPATH', '/admin/login');
+               if (!defined('DESTINATIONPATH')) {
+    define('DESTINATIONPATH', 'public/storage/images/');
+               }
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 
 class EmailTemplateController extends Controller

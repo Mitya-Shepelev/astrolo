@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use App\Models\Pujapackage;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Illuminate\Support\Facades\Cache;
 use App\Models\ProfileBoost;
 use App\Models\ProfileBoosted;
@@ -367,7 +366,7 @@ class PujaController extends Controller
 
             $HttpSession = new HttpSession();
 
-            $HttpSession->set('pujaOrderRequest', ['payment_type' => 'online', ...$req->all()]);
+            $HttpSessionsession()->put('pujaOrderRequest', ['payment_type' => 'online', ...$req->all()]);
 
 
             return response()->json([

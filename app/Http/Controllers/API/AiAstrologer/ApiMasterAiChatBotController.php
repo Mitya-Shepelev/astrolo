@@ -14,7 +14,6 @@ use Validator;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 use App\Models\User;
 use Carbon\Carbon;
@@ -65,8 +64,7 @@ class ApiMasterAiChatBotController extends Controller
         
         if (Auth::guard('api')->user()) {
             $userId=Auth::guard('api')->user()->id;
-            $session        = new Session();
-            $token          = $session->get('token');
+            $token          = session()->get('token');
             $getsystemflag  = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                 'token' => $token,
                 ])->json();
@@ -124,8 +122,7 @@ class ApiMasterAiChatBotController extends Controller
         {
            if (Auth::guard('api')->user()) {
                 $userId         = Auth::guard('api')->user()->id;
-                $session        = new Session();
-                $token          = $session->get('token');
+                $token          = session()->get('token');
                 $getsystemflag  = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();

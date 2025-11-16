@@ -7,9 +7,7 @@ $countries = DB::table('countries')
 ->get();
 
 
-use Symfony\Component\HttpFoundation\Session\Session;
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 
 @endphp
 
@@ -577,8 +575,7 @@ $(document).ready(function() {
 
             @php
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             @endphp
 
 

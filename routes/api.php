@@ -9,7 +9,7 @@ use App\Http\Controllers\API\Astrologer\AstrologerAssistantController;
 use App\Http\Controllers\API\Astrologer\AstrologerAvailabilityController;
 use App\Http\Controllers\API\Astrologer\AstrologerCategoryController;
 use App\Http\Controllers\API\Astrologer\AstrologerController;
-use App\Http\Controllers\API\Astrologer\AstrologerProductController;
+// use App\Http\Controllers\API\Astrologer\AstrologerProductController; // Controller does not exist
 use App\Http\Controllers\API\Astrologer\AstrologerStoryController;
 use App\Http\Controllers\API\Astrologer\BlogController;
 use App\Http\Controllers\API\Astrologer\LiveAstroController;
@@ -42,7 +42,7 @@ use App\Http\Controllers\API\User\OrderAddressController;
 use App\Http\Controllers\API\User\PaymentController;
 use App\Http\Controllers\API\User\ProductCategoryController;
 use App\Http\Controllers\API\User\ProductDetailController;
-use App\Http\Controllers\API\User\ReportController;
+// use App\Http\Controllers\API\User\ReportController; // Controller does not exist
 use App\Http\Controllers\API\User\ReportTypeController;
 use App\Http\Controllers\API\User\SystemFlagController;
 use App\Http\Controllers\API\User\TicketController;
@@ -53,7 +53,6 @@ use App\Http\Controllers\API\User\UserOrderController;
 use App\Http\Controllers\API\User\UserReportController;
 use App\Http\Controllers\API\User\UserReviewController;
 use App\Http\Controllers\API\User\WaitListController;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\User\PujaController;
 use App\Http\Controllers\API\User\ExotelController;
@@ -68,8 +67,7 @@ use App\Http\Controllers\API\User\TrainingVideoController;
 use App\Http\Controllers\Admin\SendScheduledNotificationsController;
 
 
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 header('Authorization:Bearer '.$token);
 // header('Content-Type:application/json');
 header('Accept:application/json');
@@ -347,8 +345,8 @@ Route::post('astrologerAssistant/unBlock', [AstrologerAssistantController::class
 //Astrologer available
 Route::post('astrologerAvailable/add', [AstrologerAvailabilityController::class, 'addAstrologerAvailable']);
 
-//Astrologer Product
-Route::post('astrologerProduct/get', [AstrologerProductController::class, 'getAstrologerForProduct']);
+//Astrologer Product - COMMENTED OUT: Controller does not exist
+// Route::post('astrologerProduct/get', [AstrologerProductController::class, 'getAstrologerForProduct']);
 
 //chatRequest
 Route::post('chatcallrequest/deleteauto', [ChatRequestController::class, 'rejectChatCallAutomatic']);
@@ -435,13 +433,13 @@ Route::post('waitlist/updateStatus', [WaitListController::class, 'editWaitList']
 Route::post('getSystemFlag', [SystemFlagController::class, 'getSystemFlag']);
 Route::post('getSubCategory', [SystemFlagController::class, 'getSubCategory']);
 Route::post('getAppLanguage', [SystemFlagController::class, 'getAppLanguage']);
-//report
+//report - COMMENTED OUT: API\User\ReportController does not exist
 
-Route::post('getCallHistoryReport', [ReportController::class, 'getCallHistory']);
-Route::post('getChatHistoryReport', [ReportController::class, 'getChatHistory']);
-Route::post('partnerWiseEarning', [ReportController::class, 'partnerWiseEarning']);
-Route::post('astrologerEarning', [ReportController::class, 'getAstrologerEarning']);
-Route::post('orderReport', [ReportController::class, 'orderRequest']);
+// Route::post('getCallHistoryReport', [ReportController::class, 'getCallHistory']);
+// Route::post('getChatHistoryReport', [ReportController::class, 'getChatHistory']);
+// Route::post('partnerWiseEarning', [ReportController::class, 'partnerWiseEarning']);
+// Route::post('astrologerEarning', [ReportController::class, 'getAstrologerEarning']);
+// Route::post('orderReport', [ReportController::class, 'orderRequest']);
 //liveUser
 Route::post('addLiveUser', [LiveUserController::class, 'addLiveUser']);
 Route::post('getLiveUser', [LiveUserController::class, 'getLiveUser'])->name('api.getLiveUser');

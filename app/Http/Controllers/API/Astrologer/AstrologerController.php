@@ -1879,7 +1879,7 @@ class AstrologerController extends Controller
         //     ->join('courses', 'courses.id', 'course_orders.course_id')
         //     ->where('course_completion_status', 'completed')
         //     ->select('courses.course_badge')
-        //     ->get();
+        //     session()->get();
 
         $isFreeAvailable = true;
         $isFreeChat = DB::table('systemflag')->where('name', 'FirstFreeChat')->select('value')->first();
@@ -2142,7 +2142,7 @@ class AstrologerController extends Controller
             if ($req->filterKey == 'astromall') {
                 $result = DB::table('astromall_products')
                     ->where('name', 'LIKE', '%' . $req->searchString . '%');
-                // ->get();
+                // session()->get();
                 if ($req->startIndex >= 0 && $req->fetchRecord) {
                     $result = $result->skip($req->startIndex);
                     $result = $result->take($req->fetchRecord);
@@ -2190,7 +2190,7 @@ class AstrologerController extends Controller
 
                 // $result = DB::table('astrologers')
                 //     ->where('name', 'LIKE', '%' . $req->searchString . '%');
-                // // ->get();
+                // // session()->get();
                 // if ($req->startIndex >= 0 && $req->fetchRecord) {
                 //     $result = $result->skip($req->startIndex);
                 //     $result = $result->take($req->fetchRecord);
@@ -2307,7 +2307,7 @@ class AstrologerController extends Controller
         //     ->join('courses', 'courses.id', 'course_orders.course_id')
         //     ->where('course_completion_status', 'completed')
         //     ->select('courses.course_badge')
-        //     ->get();
+        //     session()->get();
 
         if ($astrologer && count($astrologer) > 0) {
 

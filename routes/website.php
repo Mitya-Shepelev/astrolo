@@ -24,7 +24,6 @@ use App\Http\Controllers\frontend\PageManagementController as FrontendPageManage
 use App\Http\Controllers\frontend\ProductController;
 use App\Http\Controllers\frontend\ReportController;
 use App\Http\Controllers\frontend\WalletController;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Http\Controllers\frontend\PujaController;
 use App\Http\Controllers\frontend\BroadcastController;
 use App\Http\Controllers\frontend\DefaulterMessageController;
@@ -44,8 +43,7 @@ $professionTitle = strtolower($professionTitle ?: 'partner');
 
 
 // $prefix='partner';
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 header('Authorization:Bearer ' . $token);
 // header('Content-Type:application/json');
 header('Access-Control-Allow-Headers: Origin, Content-Type, Accept, Authorization');

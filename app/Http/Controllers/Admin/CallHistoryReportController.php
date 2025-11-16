@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PDF;
 use Response;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Carbon\Carbon;
 
 class CallHistoryReportController extends Controller

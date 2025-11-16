@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class AccountController extends Controller
 {
@@ -20,8 +19,7 @@ class AccountController extends Controller
         if(!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getuserdetails = Http::withoutVerifying()->post(url('/') . '/api/getUserdetails', [
             'token' => $token,
@@ -65,8 +63,7 @@ class AccountController extends Controller
             return redirect()->route('front.home');
 
             Artisan::call('cache:clear');
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getfollowing = Http::withoutVerifying()->post(url('/') . '/api/getFollower', [
             'token' => $token,
@@ -101,8 +98,7 @@ class AccountController extends Controller
             return redirect()->route('front.home');
 
             Artisan::call('cache:clear');
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getblockastro = Http::withoutVerifying()->post(url('/') . '/api/getBlockAstrologer', [
             'token' => $token,

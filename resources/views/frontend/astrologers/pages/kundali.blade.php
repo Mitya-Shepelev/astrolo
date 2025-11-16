@@ -508,9 +508,7 @@ $apikey = $getsystemflag->where('name', 'googleMapApiKey')->first();
 
 
                 @php
-                    use Symfony\Component\HttpFoundation\Session\Session;
-                    $session = new Session();
-                    $token = $session->get('astrotoken');
+                    $token = session()->get('astrotoken');
 
                 @endphp
                 var formData = $('#kundliForm').serialize();

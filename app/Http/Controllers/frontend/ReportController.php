@@ -12,7 +12,6 @@ use App\Models\AstrologerModel\AstrologerCategory;
 use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
 use App\Models\UserModel\UserWallet;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class ReportController extends Controller
 {
@@ -24,8 +23,7 @@ class ReportController extends Controller
 		$userId=authcheck()['id'];
 		}
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
         $sortBy = $request->sortBy;
@@ -181,8 +179,7 @@ class ReportController extends Controller
         if(!authcheck())
             return redirect()->route('front.home');
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
 
         // dd($token);
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById',[

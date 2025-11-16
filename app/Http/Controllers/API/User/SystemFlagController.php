@@ -7,7 +7,6 @@ use App\Models\AdminModel\SystemFlag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 class SystemFlagController extends Controller
 {
@@ -16,8 +15,7 @@ class SystemFlagController extends Controller
 {
     try {
         if (!isset($req['token'])) {
-            $session = new Session();
-            $req['token'] = $session?->get('token');
+            $req['token'] = session()->get('token');
         }
 
         $systemFlag = SystemFlag::all();

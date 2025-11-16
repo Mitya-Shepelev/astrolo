@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Auth;
 use DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 use App\Models\User;
 use Carbon\Carbon;
@@ -21,7 +20,9 @@ use Illuminate\Support\Str;
 use PDF;
 use Response;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class MasterAiChatBotController extends Controller
 {
@@ -196,8 +197,7 @@ class MasterAiChatBotController extends Controller
         if (authcheck()) {
             $userId=authcheck()['id'];
             // $getsystemflag  = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                 'token' => $token,
                 ])->json();
@@ -233,8 +233,7 @@ class MasterAiChatBotController extends Controller
             if (authcheck()) {
                 $userId=authcheck()['id'];
                 // $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-                $session = new Session();
-                $token = $session->get('token');
+                $token = session()->get('token');
                 $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();

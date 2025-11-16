@@ -4,12 +4,10 @@
 @php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-->get();
+session()->get();
 
 
-use Symfony\Component\HttpFoundation\Session\Session;
-$session = new Session();
-$token = $session->get('token');
+$token = session()->get('token');
 
 @endphp
 <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
@@ -928,8 +926,7 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
 
             @php
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
             @endphp
 
 

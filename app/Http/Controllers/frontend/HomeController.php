@@ -17,12 +17,11 @@ use App\Models\AstrologerModel\AstrologyVideo;
 use App\Models\AstrologerModel\Blog;
 use App\Models\UserModel\AstrotalkInNews;
 use App\Models\UserModel\ProductCategory;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Models\Horosign;
 use App\Models\WebHomeFaq;
 use App\Models\UserModel\UserDeviceDetail;
 use Illuminate\Support\Facades\Cache;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use App\Models\AstrologerModel\AstrologerCategory;
 use App\Models\UserModel\UserWallet;
 use App\Models\PujaCategory;
@@ -31,8 +30,7 @@ class HomeController extends Controller
 {
     public function home(Request $request)
     {
-//    $session = new Session();
-//      $token = $session->get('token');
+//      $token = session()->get('token');
 //     JWTAuth::setToken($token);
 //             $user = JWTAuth::authenticate();
 //             // $user->load('wallet');
@@ -43,12 +41,10 @@ class HomeController extends Controller
         $userId=authcheck()['id'];
         }
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         Artisan::call('cache:clear');
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $banner = Banner::query()->join('banner_types','banner_types.id','banners.bannerTypeId')->where('banners.isActive', '=', '1')->whereDate('fromDate', '<=', Carbon::today())->whereDate('ToDate', '>=', Carbon::today())
                 ->limit(10)->select('banners.*','banner_types.name as bannerType')->orderBy('banners.id', 'DESC')->get();
@@ -203,27 +199,33 @@ class HomeController extends Controller
                 $ip = '103.238.108.209';
             }
 
-
-                $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
+            try {
+                $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");
                 $geoData = $geoResponse->json();
 
-                $latitude = $geoData['lat'];
-                $longitude = $geoData['lon'];
-                $timezone = $geoData['timezone'];
+                $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
+                $longitude = $geoData['lon'] ?? 77.1025;
+                $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+            } catch (\Exception $e) {
+                // Fallback to default location if API fails
+                $latitude = 28.7041; // Delhi
+                $longitude = 77.1025;
+                $timezone = 'Asia/Kolkata';
+            }
 
-                $date = date('d/m/Y');
-                $time = now($timezone)->format('H:i');
+            $date = date('d/m/Y');
+            $time = now($timezone)->format('H:i');
 
             // Generate a unique session key based on the IP and date
             $sessionKey = 'panchang_data_' . $ip . '_' . date('Y-m-d');
 
             // Check if the panchang data is already stored in the session
-            if ($session->has($sessionKey)) {
-                $sessionData = $session->get($sessionKey);
+            if (session()->has($sessionKey)) {
+                $sessionData = session()->get($sessionKey);
 
                 // Check if the session data has expired
                 if (time() > $sessionData['expires_at']) {
-                    $session->remove($sessionKey);
+                    session()->remove($sessionKey);
                 } else {
                     // Use the existing session data
                     $Tpanchangs = $sessionData['data'];
@@ -231,7 +233,7 @@ class HomeController extends Controller
             }
 
             // If the session does not exist or has expired, fetch new data from the API
-            if (!$session->has($sessionKey)) {
+            if (!session()->has($sessionKey)) {
 
 
                 $Todayspanchang = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
@@ -247,14 +249,14 @@ class HomeController extends Controller
                 $Tpanchangs = $Todayspanchang->json();
 
                 // Store the panchang data in the session with a 24-hour expiry
-                $session->set($sessionKey, [
+                session()->put($sessionKey, [
                     'data' => $Tpanchangs,
                     'expires_at' => time() + (24 * 60 * 60), // 24 hours from now
                 ]);
             }
 
         if($request->ref){
-            $session->set('referrel_token', $request->ref);
+            session()->put('referrel_token', $request->ref);
         }
 
         $sortBy = $request->sortBy;
@@ -722,8 +724,7 @@ public function show($id)
         if($callrequest->callStatus!='Confirmed')
             return redirect()->route('front.home');
 
-            $session = new Session();
-            $token = $session->get('token');
+            $token = session()->get('token');
 
         Artisan::call('cache:clear');
 
@@ -765,8 +766,7 @@ public function show($id)
         if(!authcheck())
             return redirect()->route('front.home');
 
-        $session = new Session();
-        $token = $session->get('token');
+        $token = session()->get('token');
 
         $getUserById = Http::withoutVerifying()->post(url('/') . '/api/getUserById',[
             'userId' => authcheck()['id'],

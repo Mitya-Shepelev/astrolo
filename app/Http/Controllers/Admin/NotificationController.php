@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\Redirect;
 use Carbon\Carbon;
 use Exception;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class NotificationController extends Controller
 {

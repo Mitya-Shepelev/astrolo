@@ -98,7 +98,7 @@ class DataMonitorController extends Controller
                 //     ->orderBy('chatrequest.id', 'DESC')
                 //     ->skip($paginationStart)
                 //     ->take($this->limit)
-                //     ->get();
+                //     session()->get();
 
                 // $totalRecords = $completedChats->count();
 

@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Auth;
 use DB;
-use Symfony\Component\HttpFoundation\Session\Session;
 
 use App\Models\User;
 use App\Models\UserModel\UserRole;
@@ -24,7 +23,9 @@ use Illuminate\Support\Str;
 use PDF;
 use Response;
 
-define('LOGINPATH', '/admin/login');
+if (!defined('LOGINPATH')) {
+    define('LOGINPATH', '/admin/login');
+}
 
 class AiAstrologerController extends Controller
 {
@@ -60,8 +61,7 @@ class AiAstrologerController extends Controller
                 $paginationStart = ($page - 1) * $this->limit;
 
                 // $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-                $session = new Session();
-                $token = $session->get('token');
+                $token = session()->get('token');
                 $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();
@@ -263,8 +263,7 @@ class AiAstrologerController extends Controller
                     $userId=authcheck()['id'];
                 }
                 // $getsystemflag  = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-                $session = new Session();
-                $token = $session->get('token');
+                $token = session()->get('token');
                 $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
                     'token' => $token,
                     ])->json();

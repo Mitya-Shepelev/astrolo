@@ -14,9 +14,7 @@
 
 </style>
 <?php
-    use Symfony\Component\HttpFoundation\Session\Session;
-    $session = new Session();
-    $token = $session->get('token');
+    $token = session()->get('token');
     $countries = DB::table('countries')
     ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
     ->get();
@@ -785,4 +783,4 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
     </script>
 <?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('frontend.layout.master', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\wamp64\www\astrolo\resources\views/frontend/pages/astrologer-report-list.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('frontend.layout.master', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\wamp64\www\astrolo\resources\views/frontend/pages/astrologer-report-list.blade.php ENDPATH**/ ?>

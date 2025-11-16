@@ -11,7 +11,9 @@ use App\Models\MstControl;
 use App\Models\Horoscope;
 use DateTime;
 
-define('DATEFORMAT', "(DATE_FORMAT(horoscopeDate,'%Y-%m-%d'))");
+          if (!defined('DATEFORMAT')) {
+    define('DATEFORMAT', "(DATE_FORMAT(horoscopeDate,'%Y-%m-%d'))");
+          }
 
 class DailyHoroscopeController extends Controller
 {

@@ -420,9 +420,7 @@
         $('#kundalimatchloaderbtn').show();
 
         @php
-            use Symfony\Component\HttpFoundation\Session\Session;
-            $session = new Session();
-            $token = $session->get('astrotoken');
+            $token = session()->get('astrotoken');
         @endphp
         var formData = $('#kundalimatchForm').serialize();
         // console.log(formData);
