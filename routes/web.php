@@ -269,7 +269,7 @@ Route::group(['middleware' => ['web']], function () use($professionTitle) {
         Route::get('faq-layout-2-page', 'faqLayout2')->name('faq-layout-2');
         Route::get('faq-layout-3-page', 'faqLayout3')->name('faq-layout-3');
         Route::get('login-page', 'loginAdmin')->name('loginAdmin');
-        Route::get('/', 'loginAdmin')->name('loginAdmin');
+        // Route::get('/', 'loginAdmin')->name('loginAdmin'); // COMMENTED: Conflicted with frontend homepage
         Route::get('register-page', 'register')->name('register');
         Route::get('error-page-page', 'errorPage')->name('error-page');
         Route::get('update-profile-page', 'updateProfile')->name('update-profile');
