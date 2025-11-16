@@ -10,11 +10,11 @@
 </style>
 @php
         $countries = DB::table('countries2')
-    session()->get();
+    ->get();
 
      $countries2 = DB::table('countries')
     ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-    session()->get();
+    ->get();
 @endphp
     <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
         <div class="container">

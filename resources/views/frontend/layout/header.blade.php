@@ -40,14 +40,14 @@
                 DB::raw('IF(callrequest.id IS NOT NULL, callrequest.call_method, NULL) as call_method'),
             )
             ->orderBy('user_notifications.id', 'DESC')
-            session()->get();
+            ->get();
 
-        $chatrequest = DB::table('chatrequest')->where('userId', authcheck()['id'])session()->get();
+        $chatrequest = DB::table('chatrequest')->where('userId', authcheck()['id'])->get();
     }
     $logo = DB::table('systemflag')->where('name', 'AdminLogo')->select('value')->first();
     $appName = DB::table('systemflag')->where('name', 'AppName')->select('value')->first();
     $OneSignalAppId = SystemFlag::where('name', 'OneSignalAppId')->first();
-    $getsystemflag = DB::table('systemflag')session()->get();
+    $getsystemflag = DB::table('systemflag')->get();
     $currency = SystemFlag::where('name', 'currencySymbol')->first();
     $appId = DB::table('systemflag')->where('name', 'firebaseappId')->first();
     $measurementId = DB::table('systemflag')->where('name', 'firebasemeasurementId')->first();
@@ -59,7 +59,7 @@
     $apiKey = DB::table('systemflag')->where('name', 'firebaseapiKey')->first();
 
 
-    $getsystemflag = DB::table('systemflag')session()->get();
+    $getsystemflag = DB::table('systemflag')->get();
     $freekundali = $getsystemflag->where('name', 'FreeKundali')->first();
     $kundali_matching = $getsystemflag->where('name', 'KundaliMatching')->first();
     $panchang = $getsystemflag->where('name', 'TodayPanchang')->first();
@@ -69,7 +69,7 @@
     $puja = $getsystemflag->where('name', 'Puja')->first();
     $countries = DB::table('countries')
     ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-    session()->get();
+    ->get();
 
 $playstore = DB::table('systemflag')->where('name', 'PlayStore')->select('value')->first();
 $appstore = DB::table('systemflag')->where('name', 'AppStore')->select('value')->first();

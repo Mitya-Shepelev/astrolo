@@ -83,7 +83,7 @@
     @php
         $logo = DB::table('systemflag')->where('name', 'partnerLogo')->select('value')->first();
         $appName = DB::table('systemflag')->where('name', 'AppName')->select('value')->first();
-        $countries = DB::table('countries')->orderByRaw('CASE WHEN phonecode = 91 THEN 0 ELSE 1 END')session()->get();
+        $countries = DB::table('countries')->orderByRaw('CASE WHEN phonecode = 91 THEN 0 ELSE 1 END')->get();
     @endphp
 
     <style>

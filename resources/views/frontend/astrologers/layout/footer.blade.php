@@ -10,7 +10,7 @@
 </style>
 @php
 use App\Models\AstrologerModel\AstrologerCategory;
-$getAstrologerCategory = AstrologerCategory::where('isActive',1)->orderBy('id', 'DESC')session()->get();
+$getAstrologerCategory = AstrologerCategory::where('isActive',1)->orderBy('id', 'DESC')->get();
 $facebook = DB::table('systemflag')->where('name', 'Facebook')->select('value')->first();
 $apple = DB::table('systemflag')->where('name', 'Apple')->select('value')->first();
 $website = DB::table('systemflag')->where('name', 'Website')->select('value')->first();

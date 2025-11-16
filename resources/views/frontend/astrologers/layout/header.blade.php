@@ -41,7 +41,7 @@ DB::raw(
 ->where('created_at', '<=', Carbon::now())
     ->where('astrologerId', astroauthcheck()['astrologerId'])
     ->orderBy('created_at', 'DESC')
-    session()->get();
+    ->get();
     }
     $logo = DB::table('systemflag')->where('name', 'PartnerLogo')->select('value')->first();
     $appName = DB::table('systemflag')->where('name', 'AppName')->select('value')->first();
@@ -77,7 +77,7 @@ DB::raw(
     $otplessAppId = $getsystemflag->where('name', 'otplessAppId')->first();
 
     $getsystemflags = DB::table('systemflag')
-    session()->get();
+    ->get();
     $freekundali = $getsystemflags->where('name', 'FreeKundali')->first();
     $kundali_matching = $getsystemflags->where('name', 'KundaliMatching')->first();
     $panchang = $getsystemflags->where('name', 'TodayPanchang')->first();

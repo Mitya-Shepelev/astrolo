@@ -76,14 +76,14 @@
                             ->join('adminpages', 'adminpages.id', 'rolepages.adminPageId')
                             ->where('teamRoleId', $teamMember->teamRoleId)
                             ->select('adminpages.*')
-                            session()->get();
+                            ->get();
                         $pageGroup = DB::table('adminpages')
                             ->whereNull('pageGroup')
-                            session()->get();
+                            ->get();
                         for ($i = 0; $i < count($pageGroup); $i++) {
                             $pages = DB::table('adminpages')
                                 ->where('pageGroup', $pageGroup[$i]->id)
-                                session()->get();
+                                ->get();
                             $pageGroup[$i]->sub_menu = [];
                             if ($pages && count($pages) > 0) {
                                 for ($j = 0; $j < count($rolePages); $j++) {
@@ -107,16 +107,16 @@
                             ->where('teamRoleId', $teamMember->teamRoleId)
                             ->whereNull('adminpages.pageGroup')
                             ->select('adminpages.*')
-                            session()->get();
+                            ->get();
                         $side_menu = array_merge($side_menu, json_decode($parentPages));
                     } else {
                         $pageGroup = DB::table('adminpages')
                             ->whereNull('pageGroup')
-                            session()->get();
+                            ->get();
                         for ($i = 0; $i < count($pageGroup); $i++) {
                             $pages = DB::table('adminpages')
                                 ->where('pageGroup', $pageGroup[$i]->id)
-                                session()->get();
+                                ->get();
                             $pageGroup[$i]->sub_menu = [];
                             if ($pages && count($pages) > 0) {
                                 $pageGroup[$i]->sub_menu = $pages;

@@ -289,7 +289,7 @@
             ->where('id', $astrologerId)
             ->value('userId');
 
-            $keywords = DB::table('block-keywords')session()->get(['type','pattern']);
+            $keywords = DB::table('block-keywords')->get(['type','pattern']);
 
 
         @endphp

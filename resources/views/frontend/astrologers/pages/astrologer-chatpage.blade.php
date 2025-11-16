@@ -345,7 +345,7 @@
 
             $token = session()->get('astrotoken');
 
-            $keywords = DB::table('block-keywords')session()->get(['type', 'pattern']);
+            $keywords = DB::table('block-keywords')->get(['type', 'pattern']);
 
 
         @endphp
