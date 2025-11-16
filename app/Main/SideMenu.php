@@ -195,12 +195,13 @@ class SideMenu
                 'icon' => 'book',
                 'title' => 'Course',
                 'sub_menu' => [
-                    'categories' => [
-                        'icon' => 'asterisk',
-                        'route_name' => 'course-categories-list',
-                        'params' => "",
-                        'title' => 'Categories',
-                    ],
+                    // COMMENTED: course-categories-list route does not exist
+                    // 'categories' => [
+                    //     'icon' => 'asterisk',
+                    //     'route_name' => 'course-categories-list',
+                    //     'params' => "",
+                    //     'title' => 'Categories',
+                    // ],
                     'course' => [
                         'icon' => 'package',
                         'route_name' => 'CourseList-list',
@@ -213,12 +214,13 @@ class SideMenu
                         'params' => "",
                         'title' => 'Chapters',
                     ],
-                    'courseorders' => [
-                        'icon' => 'shopping-cart',
-                        'route_name' => 'courseOrderList',
-                        'params' => "",
-                        'title' => 'Course Orders',
-                    ],
+                    // COMMENTED: Course Orders route does not exist
+                    // 'courseorders' => [
+                    //     'icon' => 'shopping-cart',
+                    //     'route_name' => 'courseOrderList',
+                    //     'params' => "",
+                    //     'title' => 'Course Orders',
+                    // ],
 
                 ],
             ],

@@ -42,7 +42,7 @@ use App\Http\Controllers\API\User\OrderAddressController;
 use App\Http\Controllers\API\User\PaymentController;
 use App\Http\Controllers\API\User\ProductCategoryController;
 use App\Http\Controllers\API\User\ProductDetailController;
-use App\Http\Controllers\API\User\ReportController;
+// use App\Http\Controllers\API\User\ReportController; // Controller does not exist
 use App\Http\Controllers\API\User\ReportTypeController;
 use App\Http\Controllers\API\User\SystemFlagController;
 use App\Http\Controllers\API\User\TicketController;
@@ -433,13 +433,13 @@ Route::post('waitlist/updateStatus', [WaitListController::class, 'editWaitList']
 Route::post('getSystemFlag', [SystemFlagController::class, 'getSystemFlag']);
 Route::post('getSubCategory', [SystemFlagController::class, 'getSubCategory']);
 Route::post('getAppLanguage', [SystemFlagController::class, 'getAppLanguage']);
-//report
+//report - COMMENTED OUT: API\User\ReportController does not exist
 
-Route::post('getCallHistoryReport', [ReportController::class, 'getCallHistory']);
-Route::post('getChatHistoryReport', [ReportController::class, 'getChatHistory']);
-Route::post('partnerWiseEarning', [ReportController::class, 'partnerWiseEarning']);
-Route::post('astrologerEarning', [ReportController::class, 'getAstrologerEarning']);
-Route::post('orderReport', [ReportController::class, 'orderRequest']);
+// Route::post('getCallHistoryReport', [ReportController::class, 'getCallHistory']);
+// Route::post('getChatHistoryReport', [ReportController::class, 'getChatHistory']);
+// Route::post('partnerWiseEarning', [ReportController::class, 'partnerWiseEarning']);
+// Route::post('astrologerEarning', [ReportController::class, 'getAstrologerEarning']);
+// Route::post('orderReport', [ReportController::class, 'orderRequest']);
 //liveUser
 Route::post('addLiveUser', [LiveUserController::class, 'addLiveUser']);
 Route::post('getLiveUser', [LiveUserController::class, 'getLiveUser'])->name('api.getLiveUser');

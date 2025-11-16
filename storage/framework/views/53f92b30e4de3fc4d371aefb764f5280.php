@@ -232,7 +232,8 @@
                         </a>
                     </div>
                     <?php endif; ?>
-                    <?php if(in_array(77, $accessRoutes)): ?>
+                    
+                    <?php if(false && in_array(77, $accessRoutes)): ?>
                     <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
                         <a href="<?php echo e(route('courseOrderList')); ?>">
                             <div class="report-box zoom-in">

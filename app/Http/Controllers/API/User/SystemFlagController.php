@@ -15,7 +15,7 @@ class SystemFlagController extends Controller
 {
     try {
         if (!isset($req['token'])) {
-            $req['token'] = $session?session()->get('token');
+            $req['token'] = session()->get('token');
         }
 
         $systemFlag = SystemFlag::all();

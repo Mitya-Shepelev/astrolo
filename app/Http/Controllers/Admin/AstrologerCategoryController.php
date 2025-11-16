@@ -553,7 +553,7 @@ public function editAstrolgerCategoryApi(Request $request)
                  }
                  $courseCategory->image = $path;
                  $courseCategory->update();
-                 return redirect()->route('course-categories-list')->with('message', 'Data added Successfully');
+                 return back()->with('message', 'Data added Successfully'); // Changed from course-categories-list route
              } else {
                  return redirect('/admin/login');
              }
@@ -597,7 +597,7 @@ public function editAstrolgerCategoryApi(Request $request)
                     $courseCategory->name = $request->name;
                     $courseCategory->image = $path;
                     $courseCategory->update();
-                    return redirect()->route('course-categories-list');
+                    return back(); // Changed from course-categories-list route
                 }
             } else {
                 return redirect('/admin/login');
@@ -616,7 +616,7 @@ public function editAstrolgerCategoryApi(Request $request)
             if (Auth::guard('web')->check()) {
                 $astrologerCategory->isActive = !$astrologerCategory->isActive;
                 $astrologerCategory->update();
-                return redirect()->route('course-categories-list');
+                return back(); // Changed from course-categories-list route
             } else {
                 return redirect('/admin/login');
             }
