@@ -13,7 +13,10 @@
       "Bash(tee:*)",
       "Bash(tasklist:*)",
       "Bash(findstr:*)",
-      "Bash(composer dump-autoload:*)"
+      "Bash(composer dump-autoload:*)",
+      "Bash(composer show:*)",
+      "WebFetch(domain:packagist.org)",
+      "WebSearch"
     ],
     "deny": [],
     "ask": []

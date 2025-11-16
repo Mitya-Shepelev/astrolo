@@ -1,0 +1,25 @@
+[32mLoading composer repositories with package information[39m
+[32mUpdating dependencies[39m
+[37;41mYour requirements could not be resolved to an installable set of packages.[39;49m
+
+  Problem 1
+    - Root composer.json requires laravel/framework ^11.0 -> satisfiable by laravel/framework[v11.44.1, ..., v11.46.1].
+    - Root composer.json requires livewire/livewire ^2.12.7 -> satisfiable by livewire/livewire[v2.12.7, v2.12.8].
+    - illuminate/validation[v7.0.0, ..., v7.28.4] require php ^7.2.5 -> your php version (8.3.14) does not satisfy that requirement.
+    - illuminate/validation[v8.0.0, ..., v8.11.2] require php ^7.3 -> your php version (8.3.14) does not satisfy that requirement.
+    - livewire/livewire[v2.12.7, ..., v2.12.8] require illuminate/validation ^7.0|^8.0|^9.0|^10.0 -> satisfiable by illuminate/validation[v7.0.0, ..., v7.30.6, v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0].
+    - Conclusion: don't install laravel/framework v11.44.2 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.44.3 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.44.4 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.44.5 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.44.6 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.44.7 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.45.0 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.45.1 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.45.2 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.45.3 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.46.0 (conflict analysis result)
+    - Conclusion: don't install laravel/framework v11.46.1 (conflict analysis result)
+    - Only one of these can be installed: illuminate/validation[v7.0.0, ..., v7.30.6, v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.46.1, v12.0.0, ..., v12.38.1], laravel/framework[v11.44.1, ..., v11.46.1]. laravel/framework replaces illuminate/validation and thus cannot coexist with it.
+
+Use the option --with-all-dependencies (-W) to allow upgrades, downgrades and removals for packages currently locked to specific versions.
