@@ -374,14 +374,25 @@ public function getPanchang(Request $req)
 
     // If the session does not exist or has expired, fetch new data from the API
     try {
-        $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
-        $geoData = $geoResponse->json();
+        try {
 
-        $latitude = $geoData['lat'];
-        $longitude = $geoData['lon'];
-        $timezone = $geoData['timezone'];
+            $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");            $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
 
-        $time = now($timezone)->format('H:i');
+            $longitude = $geoData['lon'] ?? 77.1025;
+
+            $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+
+        } catch (\Exception $e) {
+
+            // Fallback to default location if API fails
+
+            $latitude = 28.7041; // Delhi
+
+            $longitude = 77.1025;
+
+            $timezone = 'Asia/Kolkata';
+
+        }        $time = now($timezone)->format('H:i');
         $lang = $req->lang;
 
         $curl = curl_init();

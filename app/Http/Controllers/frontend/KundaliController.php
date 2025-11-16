@@ -26,9 +26,34 @@ class KundaliController extends Controller
         $ip = '103.238.108.209';
     }
     
-    $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
-    $geoData = $geoResponse->json();
-    $latitude = $geoData['lat'] ?? 28.6139;
+    try {
+
+    
+        $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");        $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
+
+    
+        $longitude = $geoData['lon'] ?? 77.1025;
+
+    
+        $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+
+    
+    } catch (\Exception $e) {
+
+    
+        // Fallback to default location if API fails
+
+    
+        $latitude = 28.7041; // Delhi
+
+    
+        $longitude = 77.1025;
+
+    
+        $timezone = 'Asia/Kolkata';
+
+    
+    }    $latitude = $geoData['lat'] ?? 28.6139;
     $longitude = $geoData['lon'] ?? 77.2090;
     $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
 

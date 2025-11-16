@@ -199,16 +199,22 @@ class HomeController extends Controller
                 $ip = '103.238.108.209';
             }
 
-
-                $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
+            try {
+                $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");
                 $geoData = $geoResponse->json();
 
-                $latitude = $geoData['lat'];
-                $longitude = $geoData['lon'];
-                $timezone = $geoData['timezone'];
+                $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
+                $longitude = $geoData['lon'] ?? 77.1025;
+                $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+            } catch (\Exception $e) {
+                // Fallback to default location if API fails
+                $latitude = 28.7041; // Delhi
+                $longitude = 77.1025;
+                $timezone = 'Asia/Kolkata';
+            }
 
-                $date = date('d/m/Y');
-                $time = now($timezone)->format('H:i');
+            $date = date('d/m/Y');
+            $time = now($timezone)->format('H:i');
 
             // Generate a unique session key based on the IP and date
             $sessionKey = 'panchang_data_' . $ip . '_' . date('Y-m-d');

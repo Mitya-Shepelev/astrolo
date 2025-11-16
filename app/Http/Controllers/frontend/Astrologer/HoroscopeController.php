@@ -102,17 +102,34 @@ class HoroscopeController extends Controller
                 $ip = '103.238.108.209';
             }
 
-        $geoResponse = Http::get("http://ip-api.com/json/{$ip}");
-        $geoData = $geoResponse->json();
+        try {
 
 
+            $geoResponse = Http::timeout(5)->get("http://ip-api.com/json/{$ip}");            $latitude = $geoData['lat'] ?? 28.7041; // Default: Delhi
 
 
-        $latitude = $geoData['lat'];
-        $longitude = $geoData['lon'];
-        $timezone = $geoData['timezone'];
+            $longitude = $geoData['lon'] ?? 77.1025;
 
-        $date = date('d/m/Y');
+
+            $timezone = $geoData['timezone'] ?? 'Asia/Kolkata';
+
+
+        } catch (\Exception $e) {
+
+
+            // Fallback to default location if API fails
+
+
+            $latitude = 28.7041; // Delhi
+
+
+            $longitude = 77.1025;
+
+
+            $timezone = 'Asia/Kolkata';
+
+
+        }        $date = date('d/m/Y');
             if($request->panchangDate){
                 $date = date('d/m/Y',strtotime($request->panchangDate));
             }
