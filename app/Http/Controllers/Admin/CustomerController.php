@@ -171,7 +171,7 @@ public function addUserApi(Request $req)
 
                 $customers = $query->skip($paginationStart)
                                    ->take($this->limit)
-                                   session()->get();
+                                   ->get();
 
                $userdatas = DB::table('users as u')
                             ->join('user_roles', 'user_roles.userId', '=', 'u.id')
@@ -179,7 +179,7 @@ public function addUserApi(Request $req)
                             ->where('user_roles.roleId', '=', 3)
                             ->select('u.name as userName','u.id as userId','u.contactNo as usercontactNo','u.email')
                             ->orderBy('u.id', 'DESC')
-                            session()->get();
+                            ->get();
 
                 return view('pages.customer-list', compact('customers', 'searchString', 'totalPages', 'totalRecords', 'start', 'end', 'page', 'userdatas','from_date', 'to_date'));
             } else {
@@ -291,24 +291,24 @@ public function editUserApi(Request $req)
             if (Auth::guard('web')->check()) {
                 $user = DB::table('users')
                     ->where('id', '=', $id)
-                    session()->get();
+                    ->get();
                 if ($user) {
                     $follower = DB::table('astrologer_followers')
                         ->join('astrologers', 'astrologer_followers.astrologerId', '=', 'astrologers.id')
                         ->where('astrologer_followers.userId', '=', $id)
                         ->select('astrologers.*', 'astrologer_followers.created_at as followingDate')
                         ->orderBy('astrologer_followers.id', 'DESC')
-                        session()->get();
+                        ->get();
                     if ($follower && count($follower) > 0) {
                         foreach ($follower as $follow) {
                             $languages = DB::table('languages')
                                 ->whereIn('id', explode(',', $follow->languageKnown))
                                 ->select('languageName')
-                                session()->get();
+                                ->get();
 
                             $allSkill = DB::table('skills')
                                 ->whereIn('id', explode(',', $follow->languageKnown))
-                                session()->get('name');
+                                ->get('name');
                             $follow->languageKnown = $languages;
                             $follow->allSkill = $allSkill;
                         }
@@ -328,7 +328,7 @@ public function editUserApi(Request $req)
                         $orderRequest->skip($req->startIndex);
                         $orderRequest->take($req->fetchRecord);
                     }
-                    $orderRequest = $orderRequestsession()->get();
+                    $orderRequest = $orderRequest->get();
 
                     $pujaorder = PujaOrder::where('user_id', '=', $id);
 
@@ -340,7 +340,7 @@ public function editUserApi(Request $req)
                         $pujaorder->skip($req->startIndex);
                         $pujaorder->take($req->fetchRecord);
                     }
-                    $pujaorder = $pujaordersession()->get();
+                    $pujaorder = $pujaorder->get();
 
                     $giftList = AstrologerGift::join('gifts', 'gifts.id', 'astrologer_gifts.giftId')
                         ->join('astrologers as astro', 'astro.id', '=', 'astrologer_gifts.astrologerId')
@@ -354,7 +354,7 @@ public function editUserApi(Request $req)
                         $giftList->skip($req->startIndex);
                         $giftList->take($req->fetchRecord);
                     }
-                    $giftList = $giftListsession()->get();
+                    $giftList = $giftList->get();
                     // dd($giftList);
                     $chatHistory = ChatRequest::join('astrologers as astr', 'astr.id', '=', 'chatrequest.astrologerId')
                         ->where('chatrequest.userId', '=', $id);
@@ -362,7 +362,7 @@ public function editUserApi(Request $req)
                     $chatHistoryCount = $chatHistory->count();
                     $chatHistory->select('chatrequest.*', 'astr.id as astrologerId', 'astr.name as astrologerName', 'astr.contactNo', 'astr.profileImage', 'astr.charge');
                     $chatHistory->orderBy('chatrequest.id', 'DESC');
-                    $chatHistory = $chatHistorysession()->get();
+                    $chatHistory = $chatHistory->get();
                     $callHistory = CallRequest::join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                         ->where('callrequest.userId', '=', $id);
                     $callHistoryCount = $callHistory->count();
@@ -373,7 +373,7 @@ public function editUserApi(Request $req)
                         $callHistory->skip($req->startIndex);
                         $callHistory->take($req->fetchRecord);
                     }
-                    $callHistory = $callHistorysession()->get();
+                    $callHistory = $callHistory->get();
 
                     $reportHistory = UserReport::join('astrologers', 'astrologers.id', '=', 'user_reports.astrologerId')
                         ->join('report_types', 'report_types.id', '=', 'user_reports.reportType')
@@ -388,7 +388,7 @@ public function editUserApi(Request $req)
                         $reportHistory->skip($req->startIndex);
                         $reportHistory->take($req->fetchRecord);
                     }
-                    $reportHistory = $reportHistorysession()->get();
+                    $reportHistory = $reportHistory->get();
                     if ($reportHistory && count($reportHistory) > 0) {
                         for ($i = 0; $i < count($reportHistory); $i++) {
                             if (!$reportHistory[$i]->reportFile) {
@@ -408,7 +408,7 @@ public function editUserApi(Request $req)
                         $wallet->skip($req->startIndex);
                         $wallet->take($req->fetchRecord);
                     }
-                    $wallet = $walletsession()->get();
+                    $wallet = $wallet->get();
 
                     $payment = DB::table('payment')
                         ->where('userId', '=', $id)
@@ -418,12 +418,12 @@ public function editUserApi(Request $req)
                         $payment->skip($req->startIndex);
                         $payment->take($req->fetchRecord);
                     }
-                    $payment = $paymentsession()->get();
+                    $payment = $payment->get();
 
                     $notification = DB::table('user_notifications')
                         ->where('userId', '=', $id)
                         ->orderBy('id', 'DESC')
-                        session()->get();
+                        ->get();
                     $orderRequests = array(
                         'totalCount' => $orderRequestCount,
                         'order' => $orderRequest,
@@ -511,7 +511,7 @@ public function editUserApi(Request $req)
                         ->orWhere('users.contactNo', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $customers = $customerssession()->get();
+            $customers = $customers->get();
             $data = [
                 'title' => 'Customers',
                 'date' => Carbon::now()->format('d-m-Y h:i a'),
@@ -541,7 +541,7 @@ public function editUserApi(Request $req)
                     ->orWhere('users.contactNo', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $customers = $customerssession()->get();
+        $customers = $customers->get();
         // $callHistory =
 
         $headers = array(
@@ -602,7 +602,7 @@ public function editUserApi(Request $req)
 
             $userWallet = UserWallet::query()
                 ->where('userId', '=', $req->userId)
-                session()->get();
+                ->get();
 
             if ($userWallet && count($userWallet) > 0) {
                 $userWallet[0]->amount = $userWallet[0]->amount + $req->amount;

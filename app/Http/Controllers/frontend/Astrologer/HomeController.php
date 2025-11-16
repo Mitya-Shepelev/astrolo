@@ -182,7 +182,7 @@ public function astroAppointment(Request $request)
             'astrologers.profileImage'
         )
         ->orderBy('call_request_apoinments.id', 'DESC')
-        session()->get();
+        ->get();
 
     return view('frontend.astrologers.pages.astro-appointments', compact('appointments'));
 }

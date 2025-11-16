@@ -29,7 +29,7 @@ class DashboardController extends Controller
             $faq->skip($req->startIndex);
             $faq->take($req->fetchRecord);
         }
-        $faq = $faqsession()->get();
+        $faq = $faq->get();
 
         return response()->json([
             "message" => count($faq) > 0 ? "FAQ data found" : "FAQ data not found",
@@ -115,7 +115,7 @@ class DashboardController extends Controller
                 ->count();
 
                 // Get all user orders of type 'aiChat'
-                $userOrder = UserOrder::where('orderType', 'aiChat')session()->get();
+                $userOrder = UserOrder::where('orderType', 'aiChat')->get();
                 $aichatearning = $userOrder->sum('totalPayable');
                 $totalEarning = AdminGetCommission::get()->sum('amount');
 
@@ -124,7 +124,7 @@ class DashboardController extends Controller
                     ->where('isVerified', '=', true)
                     ->orderBy('totalOrder', 'desc')
                     ->limit(10)
-                    session()->get();
+                    ->get();
                 if ($topAstrologers && count($topAstrologers) > 0) {
                     foreach ($topAstrologers as $astrologer) {
                         $allSkill = array_map('intval', explode(',', $astrologer->allSkill));
@@ -132,13 +132,13 @@ class DashboardController extends Controller
                         $allSkill = DB::table('skills')
                             ->whereIn('id', $allSkill)
                             ->select('name')
-                            session()->get();
+                            ->get();
                         $skill = $allSkill->pluck('name')->all();
                         $astrologer->allSkill = implode(",", $skill);
                         $languageKnown = DB::table('languages')
                             ->whereIn('id', $languages)
                             ->select('languageName')
-                            session()->get();
+                            ->get();
                         $languageKnown = $languageKnown->pluck('languageName')->all();
                         $astrologer->languageKnown = implode(",", $languageKnown);
                         $totalCall = DB::table('callrequest')
@@ -172,28 +172,28 @@ class DashboardController extends Controller
                         ->whereyear('created_at', '=', $last12monthyear)
                         ->wheremonth('created_at', '=', $last12monthofmonth)
                         ->groupBy(DB::raw(MONTHGROUP))
-                        session()->get();
+                        ->get();
                     $chatRequest = DB::table('chatrequest')
                         ->selectRaw('month(created_at) as chatMonth')
                         ->selectRaw('count(id) as totalChat')
                         ->whereyear('created_at', '=', $last12monthyear)
                         ->wheremonth('created_at', '=', $last12monthofmonth)
                         ->groupBy(DB::raw(MONTHGROUP))
-                        session()->get();
+                        ->get();
                     $reportRequest = DB::table('user_reports')
                         ->selectRaw('month(created_at) as month')
                         ->selectRaw('count(id) as totalReport')
                         ->whereyear('created_at', '=', $last12monthyear)
                         ->wheremonth('created_at', '=', $last12monthofmonth)
                         ->groupBy(DB::raw(MONTHGROUP))
-                        session()->get();
+                        ->get();
                     $monthyCommission = DB::table('admin_get_commissions')
                         ->selectRaw('month(created_at) as month')
                         ->selectRaw('sum(amount) as totalEarning')
                         ->whereyear('created_at', '=', $last12monthyear)
                         ->wheremonth('created_at', '=', $last12monthofmonth)
                         ->groupBy(DB::raw(MONTHGROUP))
-                        session()->get();
+                        ->get();
                     $dateObj = DateTime::createFromFormat('!m', $last12monthofmonth);
                     $data = array(
                         'callMonth' => $dateObj->format('M'),
@@ -222,20 +222,20 @@ class DashboardController extends Controller
                 }
                 $unverifiedAstrologer = DB::table('astrologers')
                     ->where('isVerified', '=', 'false')
-                    session()->get();
+                    ->get();
                 foreach ($unverifiedAstrologer as $astrologers) {
                     $allSkill = array_map('intval', explode(',', $astrologers->allSkill));
                     $languages = array_map('intval', explode(',', $astrologers->languageKnown));
                     $allSkill = DB::table('skills')
                         ->whereIn('id', $allSkill)
                         ->select('name')
-                        session()->get();
+                        ->get();
                     $skill = $allSkill->pluck('name')->all();
                     $astrologers->allSkill = implode(",", $skill);
                     $languageKnown = DB::table('languages')
                         ->whereIn('id', $languages)
                         ->select('languageName')
-                        session()->get();
+                        ->get();
                     $languageKnown = $languageKnown->pluck('languageName')->all();
                     $astrologers->languageKnown = implode(",", $languageKnown);
                 }
@@ -289,9 +289,9 @@ class DashboardController extends Controller
                         ->join('teammember', 'teammember.teamRoleId', '=', 'rolepages.teamRoleId')
                         ->where('teammember.userId', '=', Auth::guard('web')->user()->id)
                         ->select('adminpages.id')
-                        session()->get()->toArray();
+                        ->get()->toArray();
                 } else {
-                    $accessRoutes = DB::table('adminpages')->select('id')session()->get()->toArray();
+                    $accessRoutes = DB::table('adminpages')->select('id')->get()->toArray();
                 }
                 $accessRoutes = count($accessRoutes) > 0 ? array_column($accessRoutes, 'id') : [];
                 return view('pages.dashboard-overview-1', compact('result', 'labels', 'data', 'callData', 'chatData', 'reportData', 'accessRoutes'));

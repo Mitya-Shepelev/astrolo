@@ -63,7 +63,7 @@ class PermissionController extends Controller
                 $permisssion->where('name', 'LIKE', '%' . $s . '%');
             }
             return response()->json([
-                'recordList' => $permisssionsession()->get(),
+                'recordList' => $permisssion->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception$e) {

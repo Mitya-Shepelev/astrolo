@@ -49,10 +49,10 @@ class TicketController extends Controller
                     $ticket->where('tickets.created_at', '<=', $to_date . ' 23:59:59');
                     $countQuery->where('tickets.created_at', '<=', $to_date . ' 23:59:59');
                 }
-                $tickit = $ticket->orderBy('id', 'DESC')session()->get();
+                $tickit = $ticket->orderBy('id', 'DESC')->get();
                 if ($tickit && count($tickit) > 0) {
                     for ($i = 0; $i < count($tickit); $i++) {
-                        $ticketReview = DB::table('ticketreview')->where('ticketId', '=', $tickit[$i]->id)session()->get();
+                        $ticketReview = DB::table('ticketreview')->where('ticketId', '=', $tickit[$i]->id)->get();
                         $tickit[$i]->ticketReview = $ticketReview;
                     }
                 }
@@ -98,10 +98,10 @@ class TicketController extends Controller
                     $ticket->where('tickets.created_at', '<=', $to_date . ' 23:59:59');
                     $countQuery->where('tickets.created_at', '<=', $to_date . ' 23:59:59');
                 }
-                $tickit = $ticket->orderBy('id', 'DESC')session()->get();
+                $tickit = $ticket->orderBy('id', 'DESC')->get();
                 if ($tickit && count($tickit) > 0) {
                     for ($i = 0; $i < count($tickit); $i++) {
-                        $ticketReview = DB::table('ticketreview')->where('ticketId', '=', $tickit[$i]->id)session()->get();
+                        $ticketReview = DB::table('ticketreview')->where('ticketId', '=', $tickit[$i]->id)->get();
                         $tickit[$i]->ticketReview = $ticketReview;
                     }
                 }
@@ -133,7 +133,7 @@ class TicketController extends Controller
                     ->join('tickets', 'tickets.userId', '=', 'user_device_details.userId')
                     ->where('tickets.id', '=', $request->ticket_id)
                     ->select('user_device_details.*')
-                    session()->get();
+                    ->get();
 
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
@@ -152,7 +152,7 @@ class TicketController extends Controller
 
                 $ticket = DB::table('tickets')
                     ->where('id', '=', $request->ticket_id)
-                    session()->get();
+                    ->get();
 
                 // Firestore REST API Integration
                 $projectId = systemflag('firebaseprojectId');
@@ -212,7 +212,7 @@ class TicketController extends Controller
                 ->join('tickets', 'tickets.userId', '=', 'user_device_details.userId')
                 ->where('tickets.id', '=', $request->ticket_id)
                 ->select('user_device_details.*')
-                session()->get();
+                ->get();
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
 
@@ -229,7 +229,7 @@ class TicketController extends Controller
             }
             $ticket = DB::table('tickets')
                 ->where('id', '=', $request->ticket_id)
-                session()->get();
+                ->get();
             $db = new FirestoreClient([
                 'projectId' => systemflag('firebaseprojectId'),
             ]);

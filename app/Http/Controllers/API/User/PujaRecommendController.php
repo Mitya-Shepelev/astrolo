@@ -67,13 +67,13 @@ class PujaRecommendController extends Controller
             ->leftjoin('user_device_details', 'user_device_details.userId', 'astrologers.userId')
             ->where('astrologers.id', '=', $req->astrologerId)
             ->select('name', 'profileImage', 'user_device_details.fcmToken')
-            session()->get();
+            ->get();
 
             $userDeviceDetail = DB::table('user_device_details')
             ->JOIN('users', 'users.id', '=', 'user_device_details.userId')
             ->WHERE('user_device_details.userId', '=', $req->userId)
             ->SELECT('user_device_details.*','users.name')
-            session()->get();
+            ->get();
 
 
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
@@ -132,7 +132,7 @@ class PujaRecommendController extends Controller
             ->join('astrologers', 'astrologers.id', '=', 'puja_recommends.astrologerId')
             ->where('puja_recommends.recommDateTime', '>=', Carbon::now()->subDay())
             ->select('pujas.*', 'puja_recommends.recommDateTime', 'puja_recommends.package_id as puja_package_id','puja_recommends.id as recommend_id', 'astrologers.name as astrologerName','puja_recommends.package_id as isPurchased') // Select recommended package_id
-            session()->get()
+            ->get()
             ->map(function ($puja) {
                 $puja->packages = $puja->package();
                 return $puja;

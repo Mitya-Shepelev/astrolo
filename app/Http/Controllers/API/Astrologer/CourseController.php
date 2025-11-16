@@ -22,7 +22,7 @@ class CourseController extends Controller
     {
         try {
 
-            $getCoursecategory=CourseCategory::where('isActive',1)->orderBy('id', 'DESC')session()->get();
+            $getCoursecategory=CourseCategory::where('isActive',1)->orderBy('id', 'DESC')->get();
             $coursecategoryCount = Course::count();
             return response()->json([
                 'recordList' => $getCoursecategory,
@@ -51,7 +51,7 @@ class CourseController extends Controller
             $getCourse = $getCourse->where('course_category_id', $request->course_category_id);
             }
 
-            $getCourse = $getCourse->orderBy('id', 'DESC')session()->get();
+            $getCourse = $getCourse->orderBy('id', 'DESC')->get();
             foreach ($getCourse as $course) {
             $course->category_name = $course->category ? $course->category->name : null;
             }
@@ -124,7 +124,7 @@ class CourseController extends Controller
                 ], 400);
             }
 
-            $getChapters=CourseChapter::where('course_id',$request->course_id)->where('isActive',1)->orderBy('id', 'DESC')session()->get();
+            $getChapters=CourseChapter::where('course_id',$request->course_id)->where('isActive',1)->orderBy('id', 'DESC')->get();
             foreach ($getChapters as $chapters) {
                 $chapters->course ? $chapters->course->name : null;
             }
@@ -202,18 +202,18 @@ class CourseController extends Controller
 
            $wallet = DB::table('user_wallets')
            ->where('userId', '=', $id)
-           session()->get();
+           ->get();
 
 
 
            $commission = DB::table('commissions')
            ->where('commissionTypeId', '=', '8')
            ->where('astrologerId', '=', $request->astrologerId)
-           session()->get();
+           ->get();
             if ($commission && count($commission) > 0) {
                 $adminCommission = ($commission[0]->commission * $totalPayable) / 100;
             } else {
-                $syscommission = DB::table('systemflag')->where('name', 'GiftCommission')->select('value')session()->get();
+                $syscommission = DB::table('systemflag')->where('name', 'GiftCommission')->select('value')->get();
 
                 $adminCommission = $totalPayable;
             }
@@ -379,7 +379,7 @@ class CourseController extends Controller
                 ], 400);
             }
 
-            $courseOrder = CourseOrder::with('course','courseChapters')->where('astrologerId',$request->astrologerId)session()->get();
+            $courseOrder = CourseOrder::with('course','courseChapters')->where('astrologerId',$request->astrologerId)->get();
 
             $courseOrdercount = CourseOrder::where('astrologerId',$request->astrologerId)->count();
 

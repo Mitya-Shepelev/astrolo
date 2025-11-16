@@ -31,7 +31,7 @@ class ReportController extends Controller
         $searchTerm = $request->input('s');
 
         // dd( $getAstrologer);
-        $getAstrologerCategory = AstrologerCategory::where('isActive',1)session()->get();
+        $getAstrologerCategory = AstrologerCategory::where('isActive',1)->get();
         $getReportType = Http::withoutVerifying()->post(url('/') . '/api/getReportType')->json();
 
 

@@ -33,7 +33,7 @@ class AstrologerChatController extends Controller
 
         // $getAstrologerCategory = Http::withoutVerifying()->post(url('/') . '/api/getAstrologerCategory')->json();
 
-        $getAstrologerCategory = AstrologerCategory::where('isActive', 1)session()->get();
+        $getAstrologerCategory = AstrologerCategory::where('isActive', 1)->get();
 
         $getIntakeForm = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/getIntakeForm', [
             'token' => $token,

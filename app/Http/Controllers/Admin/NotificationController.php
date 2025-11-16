@@ -58,7 +58,7 @@ class NotificationController extends Controller
                 $notificationCount = $notifications->count();
                 $notifications->skip($paginationStart);
                 $notifications->take($this->limit);
-                $notifications = $notificationssession()->get();
+                $notifications = $notifications->get();
                 $totalPages = ceil($notificationCount / $this->limit);
                 $totalRecords = $notificationCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -69,7 +69,7 @@ class NotificationController extends Controller
                     ->where('isActive', '=', true)
                 // ->where('user_roles.roleId', '=', 3)
                     ->select('users.*','user_roles.roleId')
-                    session()->get();
+                    ->get();
 
                 //  filters by wallet never recharged
                 $wallet_empty = DB::table('users')
@@ -80,7 +80,7 @@ class NotificationController extends Controller
                 ->where('users.isActive', '=', true)
                 ->where('user_roles.roleId', '=', 3)
                 ->select('users.*')
-                session()->get();
+                ->get();
 
                 $usersNotUsedFree = DB::table('users')
                 ->join('user_roles', 'user_roles.userId', '=', 'users.id')
@@ -100,7 +100,7 @@ class NotificationController extends Controller
                 ->where('users.isActive', '=', true)
                 ->where('user_roles.roleId', '=', 3)
                 ->select('users.*')
-                session()->get();
+                ->get();
 
                 return view('pages.notification-list', compact('notifications', 'users', 'totalPages', 'totalRecords', 'start', 'end', 'page','wallet_empty','usersNotUsedFree'));
             } else {

@@ -21,12 +21,12 @@ class AssistantChatController extends Controller
             $chatData = DB::table('assistantchat')
                 ->where('senderId', '=', $req->senderId)
                 ->where('receiverId', '=', $req->receiverId)
-                session()->get();
+                ->get();
             if (!($chatData && count($chatData) > 0)) {
                 $partnerChatData = DB::table('assistantchat')
                     ->where('senderId', '=', $req->receiverId)
                     ->where('receiverId', '=', $req->senderId)
-                    session()->get();
+                    ->get();
                 if (!($partnerChatData && count($partnerChatData) > 0)) {
                     $chatId = $req->senderId . '_' . $req->receiverId;
 
@@ -48,11 +48,11 @@ class AssistantChatController extends Controller
                 ->join('astrologers', 'astrologers.userId', '=', 'user_device_details.userId')
                 ->WHERE('astrologers.id', '=', $req->astrologerId)
                 ->SELECT('user_device_details.*', 'astrologers.userId as astrologerUserId')
-                session()->get();
+                ->get();
 
             $customer = DB::Table('users')
                 ->where('id', '=', $req->customerId)
-                session()->get();
+                ->get();
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
                  // One signal FOr notification send
@@ -108,7 +108,7 @@ class AssistantChatController extends Controller
                 ->join('astrologers', 'astrologers.id', '=', 'assistantchat.astrologerId')
                 ->where('customerId', '=', $id)
                 ->select('assistantchat.*', 'astrologers.profileImage', 'astrologers.name as astrologerName')
-                session()->get();
+                ->get();
 
             return response()->json([
                 'recordList' => $assistantChat,
@@ -138,7 +138,7 @@ class AssistantChatController extends Controller
                 ->where('chatStatus', '=', 'Completed')
                 ->where('deduction', '>', 0)
                 ->limit(1)
-                session()->get();
+                ->get();
 
             if (!($assistantChat && count($assistantChat) > 0)) {
                 $callAssistantChat = DB::table('callrequest')
@@ -147,7 +147,7 @@ class AssistantChatController extends Controller
                     ->where('callStatus', '=', 'Completed')
                     ->where('deduction', '>', 0)
                     ->limit(1)
-                    session()->get();
+                    ->get();
                 if ($callAssistantChat && count($callAssistantChat) > 0) {
                     $isAvailable = true;
                 } else {
@@ -178,7 +178,7 @@ class AssistantChatController extends Controller
             $assistantChatRequest = DB::Table('assistantchat')
                 ->join('users', 'users.id', '=', 'assistantchat.customerId')
                 ->select('assistantchat.*', 'users.name as userName', 'users.profile', 'users.contactNo as contactNo')
-                ->where('astrologerId', '=', $req->astrologerId)session()->get();
+                ->where('astrologerId', '=', $req->astrologerId)->get();
             return response()->json([
                 "status" => 200,
                 "recordList" => $assistantChatRequest,

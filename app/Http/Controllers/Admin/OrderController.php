@@ -75,7 +75,7 @@ class OrderController extends Controller
                 $orderCount = $orderCount->count();
                 $orderRequest->skip($paginationStart);
                 $orderRequest->take($this->limit);
-                $orderRequest = $orderRequestsession()->get();
+                $orderRequest = $orderRequest->get();
                 if ($orderRequest && count($orderRequest) > 0) {
                     foreach ($orderRequest as $od) {
                         if ($od->gstPercent > 0) {
@@ -176,7 +176,7 @@ class OrderController extends Controller
                     //--------------------------------------cancelled-------------------------------------------
                     if($request->status == 'Cancelled'){
 
-                    $order1 = DB::table('order_request')->where('id', '=', $request->id)session()->get();
+                    $order1 = DB::table('order_request')->where('id', '=', $request->id)->get();
 
                     $data1 = array(
                         'orderStatus' => $request->status,
@@ -186,7 +186,7 @@ class OrderController extends Controller
 
                     $wallet = DB::table('user_wallets')
                         ->where('userId', '=', $request->userId)
-                        session()->get();
+                        ->get();
 
                     $wallets = array(
                         // 'amount' => $wallet[0]->amount + ($user_country ? ($order1[0]->totalPayable * $inr_usd_conv_rate->value) : $order1[0]->totalPayable),
@@ -243,10 +243,10 @@ class OrderController extends Controller
                             $astrologerUserId = DB::table('astrologers')
                             ->where('id', '=', $astrologerId)
                             ->selectRaw('userId,name')
-                            session()->get();
+                            ->get();
                             $astrologerWallet = DB::table('user_wallets')
                             ->where('userId', '=', $astrologerUserId[0]->userId)
-                            session()->get();
+                            ->get();
 
                             $astrologerWalletData = array(
                                 // 'amount' => $astrologerWallet && count($astrologerWallet) > 0 ? $astrologerWallet[0]->amount + ($astrologercountry ? ($productrefComminrs * $inr_usd_conv_rate->value) : $productrefComminrs) : ($astrologercountry ? ($productrefComminrs * $inr_usd_conv_rate->value) : $productrefComminrs),
@@ -287,7 +287,7 @@ class OrderController extends Controller
                         ->join('order_request', 'order_request.userId', '=', 'user_device_details.userId')
                         ->where('order_request.id', '=', $request->id)
                         ->select('user_device_details.*')
-                        session()->get();
+                        ->get();
                     if ($userDeviceDetail && count($userDeviceDetail) > 0) {
                         $title = $request->status == 'Confirmed' ? 'Your Order has been accept from admin' : 'Your Order ' . $request->status . ' Successfully';
 
@@ -357,7 +357,7 @@ class OrderController extends Controller
                 ->orderBy('product_recommends.id', 'DESC')
                 ->skip($paginationStart)
                 ->take($this->limit)
-                session()->get();
+                ->get();
 
                 // dd( $productrecommend );
 

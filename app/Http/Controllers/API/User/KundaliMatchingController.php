@@ -97,7 +97,7 @@ class KundaliMatchingController extends Controller
             $femaleKundliId = $req->female_kundli_id;
             $maleRcd = Kundali::where('id', $maleKundliId)->first();
             $femaleRcd = Kundali::where('id', $femaleKundliId)->first();
-            $girlMangalikRpt = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', [
+            $girlMangalikRpt = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', [
                 'dob' => date('d/m/Y',strtotime($maleRcd->birthDate)),
                 'tob' => date('H:i',strtotime($maleRcd->birthTime)),
                 'tz' => $maleRcd->timezone,
@@ -106,7 +106,7 @@ class KundaliMatchingController extends Controller
                 'api_key' => $api_key->value,
                 'lang' => 'en'
             ]);
-            $boyManaglikRpt = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', [
+            $boyManaglikRpt = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', [
                 'dob' => date('d/m/Y',strtotime($femaleRcd->birthDate)),
                 'tob' => date('H:i',strtotime($femaleRcd->birthTime)),
                 'tz' => $femaleRcd->timezone,
@@ -117,7 +117,7 @@ class KundaliMatchingController extends Controller
             ]);
             if(strtolower($femaleRcd->match_type) == strtolower('North')){
                 //
-                $dailyHorscope = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/matching/ashtakoot', [
+                $dailyHorscope = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/matching/ashtakoot', [
                     'boy_dob' => date('d/m/Y',strtotime($maleRcd->birthDate)),
                     'boy_tob' => date('H:i',strtotime($maleRcd->birthTime)),
                     'boy_tz' => $maleRcd->timezone,
@@ -133,7 +133,7 @@ class KundaliMatchingController extends Controller
                 ]);
             }else{
                 //
-                $dailyHorscope = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/matching/dashakoot', [
+                $dailyHorscope = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/matching/dashakoot', [
                     'boy_dob' => date('d/m/Y',strtotime($maleRcd->birthDate)),
                     'boy_tob' => date('H:i',strtotime($maleRcd->birthTime)),
                     'boy_tz' => $maleRcd->timezone,
@@ -259,7 +259,7 @@ class KundaliMatchingController extends Controller
     }
 
         // Fetch other horoscope details
-        $personal = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/personal-characteristics', [
+        $personal = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/personal-characteristics', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => date('H:i',strtotime($maleRcd->birthTime)),
             'tz' => $maleRcd->timezone,
@@ -269,7 +269,7 @@ class KundaliMatchingController extends Controller
             'lang' => $req->lang ?? "en"
         ]);
 
-        $ascendant = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/ascendant-report', [
+        $ascendant = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/ascendant-report', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => date('H:i',strtotime($maleRcd->birthTime)),
             'tz' => $maleRcd->timezone,
@@ -279,7 +279,7 @@ class KundaliMatchingController extends Controller
             'lang' => $req->lang ?? "en"
         ]);
 
-        $ashtakvarga = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/ashtakvarga', [
+        $ashtakvarga = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/ashtakvarga', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => date('H:i',strtotime($maleRcd->birthTime)),
             'tz' => $maleRcd->timezone,
@@ -289,7 +289,7 @@ class KundaliMatchingController extends Controller
             'lang' => $req->lang ?? "en"
         ]);
 
-         $binnashtakvarga = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/binnashtakvarga', [
+         $binnashtakvarga = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/binnashtakvarga', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -300,7 +300,7 @@ class KundaliMatchingController extends Controller
             'planet'=>"Sun",
         ]);
 
-        $planet = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-details', [
+        $planet = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-details', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -312,7 +312,7 @@ class KundaliMatchingController extends Controller
 
 
         //
-         $maha_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha', [
+         $maha_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -321,7 +321,7 @@ class KundaliMatchingController extends Controller
             'api_key' => $api_key->value,
             'lang' => $req->lang ?? "en",
         ]);
-        $maha_dasha_predictions = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha-predictions', [
+        $maha_dasha_predictions = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha-predictions', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -330,7 +330,7 @@ class KundaliMatchingController extends Controller
             'api_key' => $api_key->value,
             'lang' => $req->lang ?? "en",
         ]);
-        $antar_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/antar-dasha', [
+        $antar_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/antar-dasha', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -339,7 +339,7 @@ class KundaliMatchingController extends Controller
             'api_key' => $api_key->value,
             'lang' => $req->lang ?? "en",
         ]);
-        $char_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-current', [
+        $char_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-current', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -348,26 +348,7 @@ class KundaliMatchingController extends Controller
             'api_key' => $api_key->value,
             'lang' => $req->lang ?? "en",
         ]);
-        $char_dasha_main = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-main', [
-            'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
-            'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
-            'tz' => $maleRcd->timezone,
-            'lat' => $maleRcd->latitude,
-            'lon' => $maleRcd->longitude,
-            'api_key' => $api_key->value,
-            'lang' => $req->lang ?? "en",
-        ]);
-
-        $yogini_dasha_main = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/yogini-dasha-main', [
-            'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
-            'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
-            'tz' => $maleRcd->timezone,
-            'lat' => $maleRcd->latitude,
-            'lon' => $maleRcd->longitude,
-            'api_key' => $api_key->value,
-            'lang' => $req->lang ?? "en",
-        ]);
-            $paryantar_dasha = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dashas/paryantar-dasha', [
+        $char_dasha_main = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/char-dasha-main', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -377,8 +358,7 @@ class KundaliMatchingController extends Controller
             'lang' => $req->lang ?? "en",
         ]);
 
-
-         $mangal_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/mangal-dosh', [
+        $yogini_dasha_main = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/yogini-dasha-main', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -386,10 +366,19 @@ class KundaliMatchingController extends Controller
             'lon' => $maleRcd->longitude,
             'api_key' => $api_key->value,
             'lang' => $req->lang ?? "en",
-
+        ]);
+            $paryantar_dasha = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dashas/paryantar-dasha', [
+            'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
+            'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
+            'tz' => $maleRcd->timezone,
+            'lat' => $maleRcd->latitude,
+            'lon' => $maleRcd->longitude,
+            'api_key' => $api_key->value,
+            'lang' => $req->lang ?? "en",
         ]);
 
-         $kaalsarp_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/kaalsarp-dosh', [
+
+         $mangal_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/mangal-dosh', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -400,7 +389,7 @@ class KundaliMatchingController extends Controller
 
         ]);
 
-         $manglik_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', [
+         $kaalsarp_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/kaalsarp-dosh', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -411,7 +400,7 @@ class KundaliMatchingController extends Controller
 
         ]);
 
-         $pitra_dosh = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/pitra-dosh', [
+         $manglik_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/manglik-dosh', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -422,7 +411,18 @@ class KundaliMatchingController extends Controller
 
         ]);
 
-         $papasamaya = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/dosha/papasamaya', [
+         $pitra_dosh = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/pitra-dosh', [
+            'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
+            'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
+            'tz' => $maleRcd->timezone,
+            'lat' => $maleRcd->latitude,
+            'lon' => $maleRcd->longitude,
+            'api_key' => $api_key->value,
+            'lang' => $req->lang ?? "en",
+
+        ]);
+
+         $papasamaya = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/dosha/papasamaya', [
             'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
             'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
             'tz' => $maleRcd->timezone,
@@ -438,7 +438,7 @@ class KundaliMatchingController extends Controller
         $planet_reports = [];
 
         foreach ($planetss as $planets) {
-            $response = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-report', [
+            $response = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/horoscope/planet-report', [
                 'dob' => date('d/m/Y', strtotime($maleRcd->birthDate)),
                 'tob' => Carbon::parse($maleRcd->birthTime)->format('H:i'),
                 'tz' => $maleRcd->timezone,

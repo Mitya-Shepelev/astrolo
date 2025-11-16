@@ -78,7 +78,7 @@ class UserReviewController extends Controller
                 ->join('users', 'user_reviews.userId', '=', 'users.id')
                 ->join('astromall_products', 'user_reviews.astromallProductId', '=', 'astromall_products.id')
                 ->select('users.name', 'users.profile')
-                session()->get();
+                ->get();
             return response()->json([
                 'recordList' => $userReview,
                 'status' => 200,
@@ -104,7 +104,7 @@ class UserReviewController extends Controller
                 $astrologerUserReview = $astrologerUserReview->where('user_reviews.userId', '=', $req->userId);
             }
             $astrologerUserReview = $astrologerUserReview->select('users.name', 'users.profile', 'user_reviews.*');
-            $astrologerUserReview = $astrologerUserReviewsession()->get();
+            $astrologerUserReview = $astrologerUserReview->get();
             return response()->json([
                 'recordList' => $astrologerUserReview,
                 'status' => 200,
@@ -131,7 +131,7 @@ class UserReviewController extends Controller
                     $astrologerUserReview = $astrologerUserReview->where('user_reviews.userId', '=', $req->userId);
                 }
                 $astrologerUserReview = $astrologerUserReview->select('users.name', 'users.profile', 'user_reviews.*');
-                $astrologerUserReview = $astrologerUserReviewsession()->get();
+                $astrologerUserReview = $astrologerUserReview->get();
                 return response()->json([
                     'recordList' => $astrologerUserReview,
                     'status' => 200,

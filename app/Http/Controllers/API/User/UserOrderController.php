@@ -62,7 +62,7 @@ class UserOrderController extends Controller
 
             $wallet = DB::table('user_wallets')
             ->where('userId', '=', $id)
-            session()->get();
+            ->get();
             if ($wallet->isEmpty()  || $wallet[0]->amount< $req->payableAmount) {
                 return response()->json([
                     'message' => 'Insufficient Balance in Your Wallet !',
@@ -95,7 +95,7 @@ class UserOrderController extends Controller
 
             $wallet = DB::table('user_wallets')
                 ->where('userId', '=', $id)
-                session()->get();
+                ->get();
                 $wallets = array(
                     // 'amount' => $wallet[0]->amount - ($user_country ? ($req->totalPayable * $inr_usd_conv_rate->value) : $req->totalPayable),
                     'amount' => $wallet[0]->amount - $req->totalPayable,
@@ -143,14 +143,14 @@ class UserOrderController extends Controller
             $user_country=User::where('id',$id)->where('country','+91')->first();   // added
             $inr_usd_conv_rate = DB::table('systemflag')->where('name','UsdtoInr')->select('value')->first();
 
-            $order = DB::table('order_request')->where('id', '=', $req->id)session()->get();
+            $order = DB::table('order_request')->where('id', '=', $req->id)->get();
             $data = array(
                 'orderStatus' => 'Cancelled',
             );
             DB::table('order_request')->where('id', '=', $req->id)->update($data);
             $wallet = DB::table('user_wallets')
                 ->where('userId', '=', $id)
-                session()->get();
+                ->get();
             $wallets = array(
                 // 'amount' => $wallet[0]->amount + ($user_country ? ($order[0]->totalPayable * $inr_usd_conv_rate->value) : $order[0]->totalPayable),
                 'amount' => $wallet[0]->amount + $order[0]->totalPayable,

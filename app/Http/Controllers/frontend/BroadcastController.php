@@ -121,7 +121,7 @@ class BroadcastController extends Controller
             ->where('puja_order_status', '!=', 'completed')
             ->where('is_puja_approved', '!=', 'approved')
             ->where('puja_end_datetime', '<=', $currentDatetime)
-            session()->get();
+            ->get();
 
         if ($puja) {
             foreach ($puja as $pujacommissions) {
@@ -145,12 +145,12 @@ class BroadcastController extends Controller
                 $commission = DB::table(table: 'commissions')
                     ->where('commissionTypeId', '=', '6')
                     ->where('astrologerId', '=', $pujacommissions->astrologer_id)
-                    session()->get();
+                    ->get();
 
                 if ($commission && count($commission) > 0) {
                     $adminCommission = ($commission[0]->commission * $deduction) / 100;
                 } else {
-                    $syscommission = DB::table('systemflag')->where('name', 'PujaCommission')->select('value')session()->get();
+                    $syscommission = DB::table('systemflag')->where('name', 'PujaCommission')->select('value')->get();
 
                     $adminCommission = ($syscommission[0]->value * $deduction) / 100;
                 }
@@ -163,10 +163,10 @@ class BroadcastController extends Controller
                 $astrologerUserId = DB::table('astrologers')
                     ->where('id', '=', $astrologerId)
                     ->selectRaw('userId,name')
-                    session()->get();
+                    ->get();
                 $astrologerWallet = DB::table('user_wallets')
                     ->where('userId', '=', $astrologerUserId[0]->userId)
-                    session()->get();
+                    ->get();
 
                 $astrologerWalletData = array(
                     // 'amount' => $astrologerWallet && count($astrologerWallet) > 0

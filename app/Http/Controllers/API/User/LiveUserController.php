@@ -76,7 +76,7 @@ class LiveUserController extends Controller
             ->join('users', 'users.id', '=', 'liveuser.userId')
             ->where('channelName', '=', $req->channelName)
             ->select('liveuser.*', 'users.name as userName', 'users.profile')
-            session()->get();
+            ->get();
             return response()->json([
                 'recordList'=>$liveUser,
                 'message' => 'LiveUser get successfully',

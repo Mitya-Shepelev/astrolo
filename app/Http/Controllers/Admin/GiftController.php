@@ -95,7 +95,7 @@ class GiftController extends Controller
                 $gifts->orderBy('id', 'DESC');
                 $gifts->skip($paginationStart);
                 $gifts->take($this->limit);
-                $gifts = $giftssession()->get();
+                $gifts = $gifts->get();
                 $totalPages = (int) ceil($giftCount / $this->limit);
                 $totalRecords = $giftCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -120,7 +120,7 @@ class GiftController extends Controller
             $gifts->orderBy('id', 'DESC');
             $gifts->skip($paginationStart);
             $gifts->take($this->limit);
-            $gifts = $giftssession()->get();
+            $gifts = $gifts->get();
             $totalPages = (int) ceil($giftCount / $this->limit);
             $totalRecords = $giftCount;
             $start = ($this->limit * ($page - 1)) + 1;

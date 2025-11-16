@@ -117,7 +117,7 @@ class UserNotificationController extends Controller
 
             )
             ->orderBy('user_notifications.id', 'DESC')
-            session()->get();
+            ->get();
 
 
 

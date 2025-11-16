@@ -35,7 +35,7 @@ class AppFeedbackController extends Controller
                 $feedback = $feedback->skip($paginationStart)
                     ->take($this->limit)
                     ->orderBy('app_reviews.id', 'DESC')
-                    session()->get();
+                    ->get();
 
                 // Calculate start and end records for the current page
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -62,7 +62,7 @@ class AppFeedbackController extends Controller
                 $contacts = Contactus::orderBy('id', 'DESC')
                 ->skip($paginationStart)
                 ->take($this->limit)
-                session()->get();
+                ->get();
 
                 $totalRecords = $contacts->count();
 

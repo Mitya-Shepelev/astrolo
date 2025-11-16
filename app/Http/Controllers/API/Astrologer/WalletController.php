@@ -115,7 +115,7 @@ class WalletController extends Controller
             return response()->json([
                 'message' => 'Request send to admin successfully',
                 'status' => 200,
-                'recordList' => $withdrawRequestsession()->get(),
+                'recordList' => $withdrawRequest->get(),
             ], 200);
         } catch (\Exception$e) {
             return response()->json([

@@ -55,13 +55,13 @@ class ProductRecommendController extends Controller
             ->leftjoin('user_device_details', 'user_device_details.userId', 'astrologers.userId')
             ->where('astrologers.id', '=', $req->astrologerId)
             ->select('astrologers.name', 'astrologers.profileImage', 'user_device_details.fcmToken')
-            session()->get();
+            ->get();
 
             $userDeviceDetail = DB::table('user_device_details')
             ->JOIN('users', 'users.id', '=', 'user_device_details.userId')
             ->WHERE('user_device_details.userId', '=', $req->userId)
             ->SELECT('user_device_details.*','users.name')
-            session()->get();
+            ->get();
 
 
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
@@ -125,7 +125,7 @@ class ProductRecommendController extends Controller
                 'astromall_products.amount',
             )
             ->groupBy('productId')
-            session()->get();
+            ->get();
 
             return response()->json([
                 'message' => 'Get Product successfully',

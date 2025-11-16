@@ -65,11 +65,11 @@ class ProductController extends Controller
         ->select('astromall_products.*', 'product_categories.name as productCategory')
         ->first();
         // dd($getproductdetails);
-        $productfaq=DB::table('product_details')->where('astromallProductId',$getproductdetails->id)session()->get();
+        $productfaq=DB::table('product_details')->where('astromallProductId',$getproductdetails->id)->get();
         $getsystemflag = SystemFlag::all();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
 
-        $productlist = Product::query()->where('isActive', 1)->where('id', '!=', $request->id)->orderBy('created_at', 'desc')->take(4)session()->get();
+        $productlist = Product::query()->where('isActive', 1)->where('id', '!=', $request->id)->orderBy('created_at', 'desc')->take(4)->get();
         
 
         return view('frontend.pages.product-details', [

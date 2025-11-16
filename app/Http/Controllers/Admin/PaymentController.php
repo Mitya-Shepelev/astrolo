@@ -175,7 +175,7 @@ class PaymentController extends Controller
              'Content-Type' => 'application/json',
              'Accept' => 'application/json',
              'Authorization' => 'O-Bearer ' . $accessToken
-         ])session()->get($phonePeStatusUrl);
+         ])->get($phonePeStatusUrl);
     //   dd($statusResponse->json());
          if ($statusResponse->successful()) {
              $api_response = $statusResponse->json();
@@ -773,7 +773,7 @@ class PaymentController extends Controller
 
           $userWallet = UserWallet::query()
               ->where('userId', '=', $payment->userId)
-              session()->get();
+              ->get();
           if ($userWallet && count($userWallet) > 0) {
               $userWallet[0]->amount = $userWallet[0]->amount + $payment->amount + $payment->cashback_amount - $gst_amount;
               $userWallet[0]->update();

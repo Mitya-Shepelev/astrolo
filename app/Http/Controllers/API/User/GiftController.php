@@ -39,7 +39,7 @@ class GiftController extends Controller
                       ->take($req->fetchRecord);
         }
 
-        $gifts = $giftQuerysession()->get();
+        $gifts = $giftQuery->get();
 
         // ⭐ Image Path Conversion
         $convertToAsset = function ($value) {
@@ -81,7 +81,7 @@ class GiftController extends Controller
         try {
             $gift = Gift::query()->where('isActive', '=', '1');
             return response()->json([
-                'recordList' => $giftsession()->get(),
+                'recordList' => $gift->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception$e) {
@@ -121,11 +121,11 @@ class GiftController extends Controller
             DB::beginTransaction();
 
           $gift = Gift::where('id', '=', $req->giftId)
-            session()->get();
+            ->get();
 
             $userWallet = DB::table('user_wallets')
             ->where('userId', '=', $id)
-            session()->get();
+            ->get();
 
             if($gift[0]->amount > $userWallet[0]->amount){
                 return response()->json([
@@ -152,11 +152,11 @@ class GiftController extends Controller
             $commission = DB::table('commissions')
                 ->where('commissionTypeId', '=', '5')
                 ->where('astrologerId', '=', $req->astrologerId)
-                session()->get();
+                ->get();
             if ($commission && count($commission) > 0) {
                 $adminCommission = ($commission[0]->commission * $deduction) / 100;
             } else {
-                $syscommission = DB::table('systemflag')->where('name', 'GiftCommission')->select('value')session()->get();
+                $syscommission = DB::table('systemflag')->where('name', 'GiftCommission')->select('value')->get();
 
                 $adminCommission = ($syscommission[0]->value * $deduction) / 100;
             }
@@ -184,14 +184,14 @@ class GiftController extends Controller
             $astrologerUserId = DB::table('astrologers')
                 ->where('id', '=', $req->astrologerId)
                 ->selectRaw('userId,name')
-                session()->get();
+                ->get();
             $userRcd = DB::table('users')
                 ->where('id', '=', $id)
                 ->selectRaw('id,name')
-                session()->get();
+                ->get();
             $astrologerWallet = DB::table('user_wallets')
                 ->where('userId', '=', $astrologerUserId[0]->userId)
-                session()->get();
+                ->get();
 
             // $deduction = $userWallet[0]->amount - ($user_country ? ($gift[0]->amount * $inr_usd_conv_rate->value) : $gift[0]->amount); // commented
             $deduction = $userWallet[0]->amount - $gift[0]->amount;  // added
@@ -304,7 +304,7 @@ class GiftController extends Controller
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'user_device_details.userId')
                 ->WHERE('astrologers.id', '=', $req->astrologerId)
                 ->SELECT('user_device_details.*')
-                session()->get();
+                ->get();
 
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
                 $astroName = isset($astrologerUserId[0]->name) ? $astrologerUserId[0]->name : "";

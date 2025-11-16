@@ -37,7 +37,7 @@ class AstroHostController extends Controller
 
             $astrohost = Astrohost::query()
                 ->where('astrologerId', '=', $req->astrologerId)
-                session()->get();
+                ->get();
             error_log($astrohost);
             if ($astrohost && count($astrohost) > 0) {
                 $astrohost[0]->hostId = $req->hostId;
@@ -90,7 +90,7 @@ class AstroHostController extends Controller
 
             $astrohost = AStrohost::query()
                 ->where('astrologerId', '=', $req->astrologerId)
-                session()->get();
+                ->get();
             return response()->json([
                 'message' => 'Astrohost get sucessfully',
                 'recordList' => $astrohost,

@@ -33,7 +33,7 @@ class ApiAiAstrologerController extends Controller
                 
                 $aiAstrologers                      = AiAstrologer::whereNull('type')
                 ->orderBy('id','DESC')
-                session()->get()
+                ->get()
                 ->map(function($astro) {
                     $astro->primary_skills_names    = $astro->primarySkills()->pluck('name'); 
                     $astro->all_skills_names        = $astro->allSkills()->pluck('name'); 

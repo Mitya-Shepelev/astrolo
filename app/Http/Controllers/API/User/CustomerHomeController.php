@@ -47,7 +47,7 @@ class CustomerHomeController extends Controller
             ->limit(10)
             ->select('banners.*', 'banner_types.name as bannerType')
             ->orderBy('banners.id', 'DESC')
-            session()->get()
+            ->get()
             ->map(function ($item) use ($formatImageUrl) {
                 $item->bannerImage = $formatImageUrl($item->bannerImage);
                 return $item;
@@ -58,7 +58,7 @@ class CustomerHomeController extends Controller
             ->where('isActive', '1')
             ->orderBy('id', 'DESC')
             ->limit(10)
-            session()->get()
+            ->get()
             ->map(function ($item) use ($formatImageUrl) {
                 $item->blogImage = $formatImageUrl($item->blogImage ?? null);
                 $item->previewImage = $formatImageUrl($item->previewImage ?? null);
@@ -71,7 +71,7 @@ class CustomerHomeController extends Controller
             ->where('isActive', '1')
             ->orderBy('id', 'DESC')
             ->limit(10)
-            session()->get()
+            ->get()
             ->map(function ($item) use ($formatImageUrl) {
                 $item->categoryImage = $formatImageUrl($item->categoryImage ?? null);
                 return $item;
@@ -82,7 +82,7 @@ class CustomerHomeController extends Controller
             ->where('isActive', '1')
             ->orderBy('id', 'DESC')
             ->limit(10)
-            session()->get()
+            ->get()
             ->map(function ($item) use ($formatImageUrl) {
                 $item->coverImage = $formatImageUrl($item->coverImage ?? null);
                 $item->bannerImage = $formatImageUrl($item->bannerImage ?? null);
@@ -94,7 +94,7 @@ class CustomerHomeController extends Controller
             ->where('isActive', '1')
             ->orderBy('id', 'DESC')
             ->limit(10)
-            session()->get()
+            ->get()
             ->map(function ($item) use ($formatImageUrl) {
                 $item->previewImage = $formatImageUrl($item->previewImage ?? null);
                 $item->coverImage = $formatImageUrl($item->coverImage ?? null);
@@ -128,7 +128,7 @@ class CustomerHomeController extends Controller
             ->select('order_request.*', 'astrologers.name as astrologerName', 'astrologers.profileImage', 'callrequest.call_type')
             ->orderBy('order_request.id', 'DESC')
             ->limit(3)
-            session()->get()
+            ->get()
             ->map(function ($item) use ($formatImageUrl) {
                 $item->profileImage = $formatImageUrl($item->profileImage ?? null);
                 return $item;

@@ -38,7 +38,7 @@ class HoroscopeController extends Controller
         ])->json();
 
 
-        $signRcd = DB::table('hororscope_signs')->where('id', $horoscopeSignId->id)session()->get();
+        $signRcd = DB::table('hororscope_signs')->where('id', $horoscopeSignId->id)->get();
 
 
         return view('frontend.pages.dailyhoroscope', [

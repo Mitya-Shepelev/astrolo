@@ -38,7 +38,7 @@ class BlockAstrologerController extends Controller
                 $reviewsCount = $reviews->count();
                 $reviews->skip($paginationStart);
                 $reviews->take($this->limit);
-                $reportBlocks = $reviewssession()->get();
+                $reportBlocks = $reviews->get();
                 $totalPages = ceil($reviewsCount / $this->limit);
                 $totalRecords = $reviewsCount;
                 $start = ($this->limit * ($page - 1)) + 1;

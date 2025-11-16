@@ -18,20 +18,20 @@ class SystemFlagController extends Controller
     // dd('hello systemflag')
     try {
         if (Auth::guard('web')->check()) {
-            $flagGroup = DB::table('flaggroup')->whereNull('parentFlagGroupId')session()->get();
+            $flagGroup = DB::table('flaggroup')->whereNull('parentFlagGroupId')->get();
 
             for ($i = 0; $i < count($flagGroup); $i++) {
                 $subGroup = DB::table('flaggroup')
                     ->where('viewenable', 1)
                     ->where('parentFlagGroupId', $flagGroup[$i]->id)
-                    session()->get();
+                    ->get();
 
                 if ($subGroup && count($subGroup) > 0) {
                     for ($j = 0; $j < count($subGroup); $j++) {
                         $systemFlag = DB::table('systemflag')
                             ->where('isActive', 1)
                             ->where('flagGroupId', $subGroup[$j]->id)
-                            session()->get();
+                            ->get();
                         $subGroup[$j]->systemFlag = $systemFlag;
                     }
 
@@ -39,18 +39,18 @@ class SystemFlagController extends Controller
 
                     $systemFlag = DB::table('systemflag')
                         ->where('flagGroupId', $flagGroup[$i]->id)
-                        session()->get();
+                        ->get();
                     $flagGroup[$i]->systemFlag = $systemFlag;
                 } else {
                     $systemFlag = DB::table('systemflag')
                         ->where('flagGroupId', $flagGroup[$i]->id)
-                        session()->get();
+                        ->get();
                     $flagGroup[$i]->systemFlag = $systemFlag;
                     $flagGroup[$i]->subGroup = [];
                 }
             }
-            $language = Language::query()session()->get();
-            $mstData = MstControl::query()session()->get();
+            $language = Language::query()->get();
+            $mstData = MstControl::query()->get();
             $astroApiCallType = isset($mstData[0]) ? $mstData[0]->astro_api_call_type : null;
 
             return view('pages.system-flag', compact('flagGroup', 'language', 'astroApiCallType'));

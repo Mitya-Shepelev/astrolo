@@ -22,7 +22,7 @@ class AdsBannerController extends Controller
                 $adsBanner->where('channel', 'LIKE', '%' . $s . '%');
             }
             return response()->json([
-                'recordList' => $adsBannersession()->get(),
+                'recordList' => $adsBanner->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception$e) {

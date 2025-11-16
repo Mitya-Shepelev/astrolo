@@ -38,7 +38,7 @@ class FollowerController extends Controller
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages(), 'status' => 400], 400);
             }
-            $astrologerFollower = AstrologerFollowers::query()->where('userId', $id)->where('astrologerId', $req->astrologerId)session()->get();
+            $astrologerFollower = AstrologerFollowers::query()->where('userId', $id)->where('astrologerId', $req->astrologerId)->get();
             //Create a astrologer follower
             if (!($astrologerFollower && count($astrologerFollower) > 0)) {
                 $follower = AstrologerFollowers::create([
@@ -56,12 +56,12 @@ class FollowerController extends Controller
             ->JOIN('astrologers', 'astrologers.userId', '=', 'user_device_details.userId')
             ->WHERE('astrologers.id', '=', $req->astrologerId)
             ->SELECT('user_device_details.*','astrologers.userId as astrologerUserId', 'astrologers.name')
-            session()->get();
+            ->get();
 
              $user = DB::table('users')->where('users.id', '=', $id)
             ->join('user_device_details', 'user_device_details.userId', 'users.id')
             ->select('users.id','users.name','users.profile','user_device_details.fcmToken')
-            session()->get();
+            ->get();
 
 
              if ($userDeviceDetail && count($userDeviceDetail) > 0) {
@@ -130,7 +130,7 @@ class FollowerController extends Controller
                 $follower = $follower->skip($req->startIndex);
                 $follower = $follower->take($req->fetchRecord);
             }
-            $follower = $followersession()->get();
+            $follower = $follower->get();
             
                  $isFreeAvailable = true;
             $isFreeChat = DB::table('systemflag')->where('name', 'FirstFreeChat')->select('value')->first();
@@ -153,23 +153,23 @@ class FollowerController extends Controller
                     $languages = DB::table('languages')
                         ->whereIn('id', explode(',', $follow->languageKnown))
                         ->select('languageName')
-                        session()->get();
+                        ->get();
 
                     $allSkill = DB::table('skills')
                         ->whereIn('id', explode(',', $follow->allSkill))
-                        session()->get('name');
+                        ->get('name');
                     $languageKnown = $languages->pluck('languageName')->all();
                     $allSkill = $allSkill->pluck('name')->all();
                     $follow->languageKnown = implode(",", $languageKnown);
                     $follow->allSkill = implode(",", $allSkill);
                     $primarySkill = DB::table('skills')
                         ->whereIn('id', explode(',', $follow->primarySkill))
-                        session()->get('name');
+                        ->get('name');
                       $primary = $primarySkill->pluck('name')->all();
                        $follow->primarySkill = implode(",", $primary);
                     $review = DB::table('user_reviews')
                 ->where('astrologerId', '=', $follow->id)
-                session()->get();
+                ->get();
                     
                     $follow->rating = 0;
                     if ($review && count($review) > 0) {
@@ -184,7 +184,7 @@ class FollowerController extends Controller
             }
             $followerCount = AstrologerFollowers::query()
                 ->where('userId', '=', $id)
-                session()->get()->count();
+                ->get()->count();
 
             return response()->json([
                 'recordList' => $follower,
@@ -250,7 +250,7 @@ class FollowerController extends Controller
                 ->select('users.*');
             // session()->get();
             return response()->json([
-                'recordList' => $followersession()->get(),
+                'recordList' => $follower->get(),
                 'status' => 200,
                 'message' => "Get Follower Successfully",
                 'totalCount' => $follower->count(),

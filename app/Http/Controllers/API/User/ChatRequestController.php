@@ -146,9 +146,9 @@ class ChatRequestController extends Controller
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
                 ->WHERE('astrologers.id', '=', $req->astrologerId)
                 ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-                session()->get();
+                ->get();
 
-            $user = DB::table('users')->where('id', '=', $id)->select('name','id','profile')session()->get();
+            $user = DB::table('users')->where('id', '=', $id)->select('name','id','profile')->get();
              
             
             // 	$chatRequest=ChatRequest::latest()->first();
@@ -259,13 +259,13 @@ class ChatRequestController extends Controller
                 $chatRequest->take($req->fetchRecord);
             }
 
-            $keywords = DB::table('block-keywords')session()->get(['type','pattern']);
+            $keywords = DB::table('block-keywords')->get(['type','pattern']);
 
             return response()->json([
                 'message' => 'getChatRequest Successfully',
                 'status' => 200,
                 'recordList' => (object)[
-                    'chatRequest' => $chatRequestsession()->get(),
+                    'chatRequest' => $chatRequest->get(),
                     'keywords' => json_decode($keywords),
                 ]
             ], 200);
@@ -303,11 +303,11 @@ class ChatRequestController extends Controller
                 $userDeviceDetail = DB::table('user_device_details as usd')
                     ->WHERE('usd.userId', '=', $chatRequest->userId)
                     ->SELECT('usd.*')
-                    session()->get();
+                    ->get();
                 $astrologer = DB::table('astrologers')
                     ->where('id', '=', $chatRequest->astrologerId)
                     ->select('astrologers.name')
-                    session()->get();
+                    ->get();
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
                     $oneSignalService = new OneSignalService();
@@ -437,13 +437,13 @@ class ChatRequestController extends Controller
                 $userDeviceDetail = DB::table('user_device_details as us')
                     ->WHERE('us.userId', '=', $chatRequest->userId)
                     ->SELECT('us.*')
-                    session()->get();
+                    ->get();
 
                 $astrologer = DB::Table('astrologers')
                     ->leftjoin('user_device_details', 'user_device_details.userId', 'astrologers.userId')
                     ->where('astrologers.id', '=', $chatRequest->astrologerId)
                     ->select('astrologers.name', 'astrologers.profileImage', 'user_device_details.fcmToken','user_device_details.subscription_id','charge')
-                    session()->get();
+                    ->get();
                 
 
 
@@ -509,7 +509,7 @@ class ChatRequestController extends Controller
                     DB::table('user_notifications')->insert($notification);
                 }
 
-                    $keywords = DB::table('block-keywords')session()->get(['type','pattern']);
+                    $keywords = DB::table('block-keywords')->get(['type','pattern']);
 
                 return response()->json([
                     'recordList' => $keywords,
@@ -559,12 +559,12 @@ class ChatRequestController extends Controller
             $userDeviceDetail = DB::table('user_device_details')
                 ->WHERE('user_device_details.userId', '=', $chatRequest->userId)
                 ->SELECT('user_device_details.*')
-                session()->get();
+                ->get();
 
             $astrologer = DB::Table('astrologers')
                 ->where('id', '=', $chatRequest->astrologerId)
                 ->select('name', 'profileImage')
-                session()->get();
+                ->get();
               $blankimg='/build/assets/images/person.png';
 
             return response()->json([
@@ -601,12 +601,12 @@ class ChatRequestController extends Controller
             $chatData = DB::table('chatrequest')
                 ->where('senderId', '=', $req->userId)
                 ->where('receiverId', '=', $req->partnerId)
-                session()->get();
+                ->get();
             if (!($chatData && count($chatData) > 0)) {
                 $partnerChatData = DB::table('chatrequest')
                     ->where('senderId', '=', $req->partnerId)
                     ->where('receiverId', '=', $req->userId)
-                    session()->get();
+                    ->get();
                 if (!($partnerChatData && count($partnerChatData) > 0)) {
                     $chatId = $req->userId . '_' . $req->partnerId;
 
@@ -626,11 +626,11 @@ class ChatRequestController extends Controller
             $astrologer = DB::Table('astrologers')
                 ->where('id', '=', $firebaseChatData->astrologerId)
                 ->select('name', 'profileImage', 'userId')
-                session()->get();
+                ->get();
             $userDeviceDetail = DB::table('user_device_details')
                 ->WHERE('user_device_details.userId', '=', $astrologer[0]->userId)
                 ->SELECT('user_device_details.*')
-                session()->get();
+                ->get();
 
             $blankimg='/build/assets/images/person.png';
 
@@ -680,7 +680,7 @@ class ChatRequestController extends Controller
                 ->join('users', 'users.id', '=', 'chatrequest.userId')
                 ->where('chatrequest.id', '=', $req->chatId)
                 ->select('chatrequest.*', 'users.name', 'astrologers.name as astrologerName', 'astrologers.userId as astrologerUserId')
-                session()->get();
+                ->get();
 
             // $astrologercountry=Astrologer::where('id', $chatData[0]->astrologerId)->where('country','India')->first();
             $astrologercountry=Astrologer::where('id', $chatData[0]->astrologerId)->where('countryCode', '+91')->first();
@@ -711,7 +711,7 @@ class ChatRequestController extends Controller
             $deduction = 0;
             $charge = Astrologer::query()
                 ->where('id', '=', $chatData[0]->astrologerId)
-                session()->get();
+                ->get();
             $chargeAmount = $user_country ? $charge[0]->charge : convertusdtoinr($charge[0]->charge);
             if($charge[0]->emergencyChatStatus){
                $chargeAmount = $user_country ? $charge[0]->emergency_chat_charge : convertinrtousd($charge[0]->emergency_chat_charge);
@@ -735,7 +735,7 @@ class ChatRequestController extends Controller
                 $commission = DB::table('commissions')
                     ->where('commissionTypeId', '=', '1')
                     ->where('astrologerId', '=', $chatData[0]->astrologerId)
-                    session()->get();
+                    ->get();
 
                 // NewCommission
 
@@ -743,7 +743,7 @@ class ChatRequestController extends Controller
                   ->where('boosted_datetime','>=', Carbon::now()->subHours(24))
                   ->first();
 
-                  $syscommission = DB::table('systemflag')->where('name', 'ChatCommission')->select('value')session()->get(); // Fetch syscommission
+                  $syscommission = DB::table('systemflag')->where('name', 'ChatCommission')->select('value')->get(); // Fetch syscommission
 
                 if ($getBoostProfile) {
                     $boostCommission = ProfileBoost::first();
@@ -788,7 +788,7 @@ class ChatRequestController extends Controller
             if ($charge[0]->charge > 0) {
                 $wallet = DB::table('user_wallets')
                     ->where('userId', '=', $chatData[0]->userId)
-                    session()->get();
+                    ->get();
 
                     $wallets = array(
                         'userId' => $chatData[0]->userId,
@@ -811,7 +811,7 @@ class ChatRequestController extends Controller
 
                 $astrologerWallet = DB::table('user_wallets')
                     ->where('userId', $chatData[0]->astrologerUserId)
-                    session()->get();
+                    ->get();
                     $astrologerWall = array(
                         'userId' => $chatData[0]->astrologerUserId,
                         // 'amount' => $astrologerWallet && count($astrologerWallet) > 0 ? $astrologerWallet[0]->amount + ($astrologercountry ? ($astrologerCommission * $inr_usd_conv_rate->value) : $astrologerCommission): ($astrologercountry ? ($astrologerCommission * $inr_usd_conv_rate->value) : $astrologerCommission),
@@ -947,7 +947,7 @@ class ChatRequestController extends Controller
             ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
             ->WHERE('astrologers.id', '=', $chatData->astrologerId)
             ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-            session()->get();
+            ->get();
 
             $response = FCMService::send(
                 $userDeviceDetail,
@@ -1011,7 +1011,7 @@ class ChatRequestController extends Controller
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
                 ->WHERE('astrologers.id', '=', $chatData->astrologerId)
                 ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-                session()->get();
+                ->get();
 
 
             $currenttimestamp = Carbon::now();
@@ -1045,7 +1045,7 @@ class ChatRequestController extends Controller
             );
 
             // dd($response);
-             $keywords = DB::table('block-keywords')session()->get(['type','pattern']);
+             $keywords = DB::table('block-keywords')->get(['type','pattern']);
 
             return response()->json([
                 'message' => 'Chat Request Accepted Successfully',
@@ -1098,13 +1098,13 @@ class ChatRequestController extends Controller
 
             $sId = DB::Table('callrequest')
                 ->where('sId', '=', $req->sId)
-                session()->get();
+                ->get();
             // if (!($sId && count($sId) > 0)) {
                 $totalMin = $req->totalMin / 60;
                 $totalMin = round($totalMin);
                 $charge = Astrologer::query()
                     ->where('id', '=', $req->astrologerId)
-                    session()->get();
+                    ->get();
                 if($req->callType=='Video'){
                     $chargeAmount = $user_country ? $charge[0]->videoCallRate : convertusdtoinr($charge[0]->videoCallRate);
                 }else{
@@ -1115,11 +1115,11 @@ class ChatRequestController extends Controller
                 $commission = DB::table('commissions')
                     ->where('commissionTypeId', '=', '1')
                     ->where('astrologerId', '=', $req->astrologerId)
-                    session()->get();
+                    ->get();
                 if ($commission && count($commission) > 0) {
                     $adminCommission = ($commission[0]->commission * $deduction) / 100;
                 } else {
-                    $syscommission = DB::table('systemflag')->where('name', 'ChatCommission')->select('value')session()->get();
+                    $syscommission = DB::table('systemflag')->where('name', 'ChatCommission')->select('value')->get();
                     $adminCommission = ($syscommission[0]->value * $deduction) / 100;
                 }
                 $astrologerCommission = $deduction - $adminCommission;
@@ -1150,11 +1150,11 @@ class ChatRequestController extends Controller
                 $charge[0]->totalOrder = $charge[0]->totalOrder ? $charge[0]->totalOrder + 1 : 1;
                 $astrologerUserId = DB::table('astrologers')
                     ->where('id', '=', $req->astrologerId)
-                    session()->get();
+                    ->get();
                 if ($charge[0]->charge) {
                     $wallet = DB::table('user_wallets')
                         ->where('userId', '=', $req->userId)
-                        session()->get();
+                        ->get();
                         $wallets = array(
                             // 'amount' => $wallet[0]->amount - ($user_country ? ($deduction * $inr_usd_conv_rate->value) : $deduction),
                             'amount' => $wallet[0]->amount - $deduction,
@@ -1169,7 +1169,7 @@ class ChatRequestController extends Controller
                         ->join('astrologers', 'astrologers.userId', '=', 'user_wallets.userId')
                         ->where('astrologers.id', $req->astrologerId)
                         ->select('user_wallets.*')
-                        session()->get();
+                        ->get();
                         $astrologerWall = array(
                             'userId' => $astrologerUserId[0]->userId,
                             // 'amount' => $astrologerWallet && count($astrologerWallet) > 0 ? $astrologerWallet[0]->amount + ($astrologercountry ? ($astrologerCommission * $inr_usd_conv_rate->value) : $astrologerCommission) : ($astrologercountry ? ($astrologerCommission * $inr_usd_conv_rate->value) : $astrologerCommission),
@@ -1352,7 +1352,7 @@ class ChatRequestController extends Controller
             $id = $req->userId ? $req->userId : $id;
             $intakeData = DB::table('intakeform')
                 ->where('userId', '=', $id)
-                session()->get();
+                ->get();
 
                 $default_time = DB::table('systemflag')
                 ->where('name', '=', 'defaultcalltime')
@@ -1403,7 +1403,7 @@ class ChatRequestController extends Controller
                 ->where('userId', '=', $id)
                 ->where('astrologerId', '=', $req->astrologerId)
                 ->where('chatStatus', '=', 'Pending')
-                session()->get();
+                ->get();
             $isAvailable = false;
             if ($session && count($session) > 0) {
                 $isAvailable = true;
@@ -1433,7 +1433,7 @@ class ChatRequestController extends Controller
                 ->where('userId', '=', $id)
                 ->where('astrologerId', '=', $req->astrologerId)
                 ->where('callStatus', '=', 'Pending')
-                session()->get();
+                ->get();
             $isAvailable = false;
             if ($session && count($session) > 0) {
                 $isAvailable = true;
@@ -1522,7 +1522,7 @@ class ChatRequestController extends Controller
          
          $acceptedchatrequest=ChatRequest::where('chatStatus', 'Accepted')
              ->where('updated_at', '<', $oneMinuteAgo)
-             session()->get();
+             ->get();
              
            foreach ($acceptedchatrequest as $acceptedchat) {
              $rejectchatfromcustomer = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/rejectChatRequest',[
@@ -1532,7 +1532,7 @@ class ChatRequestController extends Controller
              
           $acceptedcallrequest=CallRequest::where('callStatus', 'Accepted')
          ->where('updated_at', '<', $oneMinuteAgo)
-         session()->get();
+         ->get();
          
           foreach ($acceptedcallrequest as $acceptedcall) {
              $rejectcallfromcustomer = Http::withoutVerifying()->post(url('/') . '/api/callRequest/rejectCallRequest',[
@@ -1546,7 +1546,7 @@ class ChatRequestController extends Controller
           // Handle Chat Requests
          $pendingChatRequests = ChatRequest::where('chatStatus', 'Pending')
              ->where('updated_at', '<', $oneMinuteAgo)
-             session()->get();
+             ->get();
       
          foreach ($pendingChatRequests as $chatRequest) {
              $rejectchatrequest = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/reject',[
@@ -1558,7 +1558,7 @@ class ChatRequestController extends Controller
          //     // Handle Call Requests
          $pendingCallRequests = CallRequest::where('callStatus', 'Pending')
              ->where('updated_at', '<', $oneMinuteAgo)
-             session()->get();
+             ->get();
      
          foreach ($pendingCallRequests as $callRequest) {
              $rejectcallRequest = Http::withoutVerifying()->post(url('/') . '/api/callRequest/reject',[
@@ -1657,7 +1657,7 @@ class ChatRequestController extends Controller
                ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
                ->WHERE('astrologers.id', '=', $chat->astrologerId)
                ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-               session()->get();
+               ->get();
                
             $response = FCMService::send(
                $userDeviceDetail,

@@ -36,21 +36,21 @@ class PartnerWiseEarningController extends Controller
                         $adminCommission->where('order_request.astrologerId',$request->astrologerId);
                     }
 
-                    $adminCommission = $adminCommissionsession()->get();
+                    $adminCommission = $adminCommission->get();
 
-                    $astrologers=DB::table('astrologers')session()->get();
+                    $astrologers=DB::table('astrologers')->get();
 
                 $adminCommissionCount = DB::table('admin_get_commissions')
                     ->join('order_request', 'order_request.id', '=', 'admin_get_commissions.orderId')
                     ->where('order_request.astrologerId', '!=', 'NULL')
                     ->select('order_request.astrologerId')
                     ->groupBy('order_request.astrologerId')->distinct()
-                    session()->get();
+                    ->get();
 
 
                 if ($adminCommission && count($adminCommission) > 0) {
                     foreach ($adminCommission as $commission) {
-                        $astrologerName = DB::table('astrologers')->where('id', '=', $commission->astrologerId)->select('name')session()->get();
+                        $astrologerName = DB::table('astrologers')->where('id', '=', $commission->astrologerId)->select('name')->get();
 
                         if (count($astrologerName) > 0) {
                             $commission->astrologerName = $astrologerName[0]->name;
@@ -65,7 +65,7 @@ class PartnerWiseEarningController extends Controller
                         ->where('order_request.astrologerId', '!=', 'NULL')
                         ->where('astrologers.id', '=', $commission->astrologerId)
                         ->where('admin_get_commissions.commissionTypeId', '=', '1')
-                        session()->get()
+                        ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -76,7 +76,7 @@ class PartnerWiseEarningController extends Controller
                             ->where('order_request.astrologerId', '!=', 'NULL')
                             ->where('astrologers.id', '=', $commission->astrologerId)
                             ->where('admin_get_commissions.commissionTypeId', '=', '2')
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -86,12 +86,12 @@ class PartnerWiseEarningController extends Controller
                             ->whereNotNull('order_request.astrologerId')
                             ->where('admin_get_commissions.commissionTypeId', 3)
                             ->where('astrologers.id', '=', $commission->astrologerId)
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
 
-                            $userOrder = UserOrder::where('orderType','aiChat')session()->get();
+                            $userOrder = UserOrder::where('orderType','aiChat')->get();
                             $aichatearning = $userOrder->sum('totalPayable');
 
                         $giftCommission = AdminGetCommission::join('order_request', 'order_request.id', '=', 'admin_get_commissions.orderId')
@@ -99,7 +99,7 @@ class PartnerWiseEarningController extends Controller
                         ->where('order_request.astrologerId', '!=', 'NULL')
                         ->where('astrologers.id', '=', $commission->astrologerId)
                         ->where('admin_get_commissions.commissionTypeId', '=', '5')
-                        session()->get() // Fetch all matching records
+                        ->get() // Fetch all matching records
                         ->sum(function ($commission) {
                             return $commission->amount; // Accessor logic is applied here
                         });
@@ -110,7 +110,7 @@ class PartnerWiseEarningController extends Controller
                         ->where('order_request.astrologerId', '!=', 'NULL')
                         ->where('astrologers.id', '=', $commission->astrologerId)
                         ->where('admin_get_commissions.commissionTypeId', '=', '6')
-                        session()->get() // Fetch all matching records
+                        ->get() // Fetch all matching records
                             ->sum(function ($commission) {
                                 return $commission->amount; // Accessor logic is applied here
                             });
@@ -120,7 +120,7 @@ class PartnerWiseEarningController extends Controller
                     ->where('order_request.astrologerId', '!=', 'NULL')
                     ->where('astrologers.id', '=', $commission->astrologerId)
                     ->where('admin_get_commissions.commissionTypeId', '=', '8')
-                    session()->get() // Fetch all matching records
+                    ->get() // Fetch all matching records
                         ->sum(function ($commission) {
                             return $commission->amount; // Accessor logic is applied here
                         });
@@ -174,10 +174,10 @@ class PartnerWiseEarningController extends Controller
                 ->select('order_request.astrologerId')
                 ->selectRaw('sum(admin_get_commissions.amount) as totalEarning')
                 ->groupBy('order_request.astrologerId')
-                session()->get();
+                ->get();
             if ($adminCommission && count($adminCommission) > 0) {
                 foreach ($adminCommission as $commission) {
-                    $astrologerName = DB::table('astrologers')->where('id', '=', $commission->astrologerId)->select('name')session()->get();
+                    $astrologerName = DB::table('astrologers')->where('id', '=', $commission->astrologerId)->select('name')->get();
                     $commission->astrologerName = $astrologerName[0]->name;
 
                     $totalCommission = AdminGetCommission::join('order_request', 'order_request.id', '=', 'admin_get_commissions.orderId')
@@ -185,7 +185,7 @@ class PartnerWiseEarningController extends Controller
                             ->where('order_request.astrologerId', '!=', 'NULL')
                             ->where('astrologers.id', '=', $commission->astrologerId)
                             // ->where('admin_get_commissions.commissionTypeId', '=', '2')
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -195,7 +195,7 @@ class PartnerWiseEarningController extends Controller
                         ->where('order_request.astrologerId', '!=', 'NULL')
                         ->where('astrologers.id', '=', $commission->astrologerId)
                         ->where('admin_get_commissions.commissionTypeId', '=', '1')
-                        session()->get()
+                        ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -204,7 +204,7 @@ class PartnerWiseEarningController extends Controller
                             ->where('order_request.astrologerId', '!=', 'NULL')
                             ->where('astrologers.id', '=', $commission->astrologerId)
                             ->where('admin_get_commissions.commissionTypeId', '=', '2')
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -213,7 +213,7 @@ class PartnerWiseEarningController extends Controller
                             ->whereNotNull('order_request.astrologerId')
                             ->where('admin_get_commissions.commissionTypeId', 3)
                             ->where('astrologers.id', '=', $commission->astrologerId)
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -223,7 +223,7 @@ class PartnerWiseEarningController extends Controller
                             ->whereNotNull('order_request.astrologerId')
                             ->where('admin_get_commissions.commissionTypeId', 6)
                             ->where('astrologers.id', '=', $commission->astrologerId)
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -232,7 +232,7 @@ class PartnerWiseEarningController extends Controller
                             ->whereNotNull('order_request.astrologerId')
                             ->where('admin_get_commissions.commissionTypeId', 8)
                             ->where('astrologers.id', '=', $commission->astrologerId)
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -241,7 +241,7 @@ class PartnerWiseEarningController extends Controller
                             ->whereNotNull('order_request.astrologerId')
                             ->where('admin_get_commissions.commissionTypeId', 5)
                             ->where('astrologers.id', '=', $commission->astrologerId)
-                            session()->get()
+                            ->get()
                             ->sum(function ($commission) {
                                 return $commission->amount;
                             });
@@ -278,10 +278,10 @@ class PartnerWiseEarningController extends Controller
             ->select('order_request.astrologerId')
             ->selectRaw('sum(admin_get_commissions.amount) as totalEarning')
             ->groupBy('order_request.astrologerId')
-            session()->get();
+            ->get();
         if ($adminCommission && count($adminCommission) > 0) {
             foreach ($adminCommission as $commission) {
-                $astrologerName = DB::table('astrologers')->where('id', '=', $commission->astrologerId)->select('name')session()->get();
+                $astrologerName = DB::table('astrologers')->where('id', '=', $commission->astrologerId)->select('name')->get();
                 $commission->astrologerName = $astrologerName[0]->name;
 
                 $totalCommission = AdminGetCommission::join('order_request', 'order_request.id', '=', 'admin_get_commissions.orderId')
@@ -289,7 +289,7 @@ class PartnerWiseEarningController extends Controller
                 ->where('order_request.astrologerId', '!=', 'NULL')
                 ->where('astrologers.id', '=', $commission->astrologerId)
                 // ->where('admin_get_commissions.commissionTypeId', '=', '2')
-                session()->get()
+                ->get()
                 ->sum(function ($commission) {
                     return $commission->amount;
                 });
@@ -301,7 +301,7 @@ class PartnerWiseEarningController extends Controller
                 ->where('order_request.astrologerId', '!=', 'NULL')
                 ->where('astrologers.id', '=', $commission->astrologerId)
                 ->where('admin_get_commissions.commissionTypeId', '=', '1')
-                session()->get()
+                ->get()
                     ->sum(function ($commission) {
                         return $commission->amount;
                     });
@@ -311,7 +311,7 @@ class PartnerWiseEarningController extends Controller
                     ->where('order_request.astrologerId', '!=', 'NULL')
                     ->where('astrologers.id', '=', $commission->astrologerId)
                     ->where('admin_get_commissions.commissionTypeId', '=', '2')
-                    session()->get()
+                    ->get()
                     ->sum(function ($commission) {
                         return $commission->amount;
                     });
@@ -320,7 +320,7 @@ class PartnerWiseEarningController extends Controller
                     ->whereNotNull('order_request.astrologerId')
                     ->where('admin_get_commissions.commissionTypeId', 3)
                     ->where('astrologers.id', '=', $commission->astrologerId)
-                    session()->get()
+                    ->get()
                     ->sum(function ($commission) {
                         return $commission->amount;
                     });
@@ -330,7 +330,7 @@ class PartnerWiseEarningController extends Controller
                     ->whereNotNull('order_request.astrologerId')
                     ->where('admin_get_commissions.commissionTypeId', 6)
                     ->where('astrologers.id', '=', $commission->astrologerId)
-                    session()->get()
+                    ->get()
                     ->sum(function ($commission) {
                         return $commission->amount;
                     });
@@ -339,7 +339,7 @@ class PartnerWiseEarningController extends Controller
                     ->whereNotNull('order_request.astrologerId')
                     ->where('admin_get_commissions.commissionTypeId', 8)
                     ->where('astrologers.id', '=', $commission->astrologerId)
-                    session()->get()
+                    ->get()
                     ->sum(function ($commission) {
                         return $commission->amount;
                     });
@@ -348,7 +348,7 @@ class PartnerWiseEarningController extends Controller
                     ->whereNotNull('order_request.astrologerId')
                     ->where('admin_get_commissions.commissionTypeId', 5)
                     ->where('astrologers.id', '=', $commission->astrologerId)
-                    session()->get()
+                    ->get()
                     ->sum(function ($commission) {
                         return $commission->amount;
                     });

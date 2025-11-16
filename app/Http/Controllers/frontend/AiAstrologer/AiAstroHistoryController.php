@@ -50,7 +50,7 @@ class AiAstroHistoryController extends Controller
                 $page = min($page, $totalPages);
 
                 // Retrieve chat history for the current page
-                $chatHistory = $chat->skip($paginationStart)->take($this->limit)session()->get();
+                $chatHistory = $chat->skip($paginationStart)->take($this->limit)->get();
 
                 // Calculate start and end records for the current page
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -98,7 +98,7 @@ class AiAstroHistoryController extends Controller
                  }
 
 
-                $chatHistory = $chatsession()->get();
+                $chatHistory = $chat->get();
                 // dd($chatHistory);
                 $chatCount = DB::table('ai_chat_histories')
                 ->join('aiastrologers', 'aiastrologers.id', '=', 'ai_chat_histories.ai_astrologer_id')
@@ -131,7 +131,7 @@ class AiAstroHistoryController extends Controller
                     ->orWhere('aiastrologers.name', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $chatHistory = $chatHistory->orderBy('id', 'DESC')session()->get();
+            $chatHistory = $chatHistory->orderBy('id', 'DESC')->get();
             $data = [
                 'title' => 'AI Chat History Report',
                 'date' => Carbon::now()->format('d-m-Y h:i'),
@@ -157,7 +157,7 @@ class AiAstroHistoryController extends Controller
                 ->orWhere('aiastrologers.name', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $chatHistory = $chatHistory->orderBy('id', 'DESC')session()->get();
+        $chatHistory = $chatHistory->orderBy('id', 'DESC')->get();
         $headers = array(
             "Content-type" => "text/csv",
         );

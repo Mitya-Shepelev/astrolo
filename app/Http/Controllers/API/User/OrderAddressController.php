@@ -155,7 +155,7 @@ class OrderAddressController extends Controller
                 $orderAddress->where('name', 'LIKE', '%' . $s . '%');
             }
             return response()->json([
-                'recordList' => $orderAddresssession()->get(),
+                'recordList' => $orderAddress->get(),
                 'status' => 200,
             ], 200);
         } catch (\Exception$e) {

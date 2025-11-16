@@ -35,15 +35,15 @@ class ChatController extends Controller
         if ($s = $request->input(key:'s')) {
             $astromallProduct->where('name', 'LIKE', '%' . $s . '%');
         }
-        $astromallProduct= $astromallProductsession()->get();
+        $astromallProduct= $astromallProduct->get();
 
 
         $getsystemflag = DB::table('systemflag')
-        session()->get();
+        ->get();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
 
         $currentDatetime = \Carbon\Carbon::now();
-        $pujalists = Puja::where('puja_status', 1)->where('puja_start_datetime','>',$currentDatetime)->where('created_by','admin')session()->get();
+        $pujalists = Puja::where('puja_status', 1)->where('puja_start_datetime','>',$currentDatetime)->where('created_by','admin')->get();
 
 
 

@@ -38,7 +38,7 @@ class HoroscopeController extends Controller
 
             foreach (['en','ta','ka','te','hi','ml','sp','fr','be'] as $langkey => $langvalue)
             {
-                $dailyHorscope = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/prediction/daily-moon', [
+                $dailyHorscope = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/prediction/daily-moon', [
                     'zodiac' => $i,
                     'date' => $currDate,
                     'show_same' => true,
@@ -88,7 +88,7 @@ class HoroscopeController extends Controller
 
             foreach (['en','ta','ka','te','hi','ml','sp','fr','be'] as $langkey => $langvalue)
             {
-                $dailyHorscope = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/prediction/weekly-moon', [
+                $dailyHorscope = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/prediction/weekly-moon', [
                     'zodiac' => $i,
                     'week' => "thisweek",
                     'show_same' => true,
@@ -132,7 +132,7 @@ class HoroscopeController extends Controller
         for ($i=1; $i <= 12 ; $i++) {
             foreach (['en','ta','ka','te','hi','ml','fr','sp','be'] as $langkey => $langvalue)
             {
-                $dailyHorscope = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/prediction/yearly', [
+                $dailyHorscope = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/prediction/yearly', [
                     'zodiac' => $i,
                     'year' => date('Y'),
                     'show_same' => true,
@@ -266,7 +266,7 @@ class HoroscopeController extends Controller
                 }
 
                 $Horoscope = $Horoscope->skip($paginationStart)->take($this->limit);
-                $dailyHoroscope = $Horoscopesession()->get();
+                $dailyHoroscope = $Horoscope->get();
 
 
 
@@ -319,7 +319,7 @@ class HoroscopeController extends Controller
     public function addHoro($hroscopeType, $horoTitle, $horoscopeSignId, $description, $oldSignId)
     {
         // return back()->with('error', 'This Option is disabled for Demo!');
-        $horoscope = DB::table('horoscope')->where('horoscopeSignId', $horoscopeSignId)->where('horoscopeType', $hroscopeType)session()->get();
+        $horoscope = DB::table('horoscope')->where('horoscopeSignId', $horoscopeSignId)->where('horoscopeType', $hroscopeType)->get();
         $data = array(
             'horoscopeType' => $hroscopeType,
             'title' => $horoTitle,
@@ -385,14 +385,14 @@ class HoroscopeController extends Controller
     public function redirectAddHoroscope()
     {
         $hororscopeSign = HororscopeSign::query();
-        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')session()->get();
+        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')->get();
         return view('pages.add-horoscope', compact('signs'));
     }
 
     public function redirectEditHoroscope(Request $req)
     {
         $horoscopeSignId = $req->horoscopeSignId;
-        $horoscope = DB::table('horoscope')->where('horoscopeSignId', $req->horoscopeSignId)session()->get();
+        $horoscope = DB::table('horoscope')->where('horoscopeSignId', $req->horoscopeSignId)->get();
         if ($horoscope && count($horoscope) > 0) {
             for ($i = 0; $i < count($horoscope); $i++) {
                 if ($horoscope[$i]->horoscopeType == 'Weekly') {
@@ -420,7 +420,7 @@ class HoroscopeController extends Controller
             'yearlydesc' => $yearlydesc,
         );
         $hororscopeSign = HororscopeSign::query();
-        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')session()->get();
+        $signs = $hororscopeSign->where('isActive', true)->orderBy('id', 'DESC')->get();
         return view('pages.edit-horoscope', compact('signs', 'horo', 'horoscopeSignId'));
     }
 	public function getyearlyHoroscope(Request $request)
@@ -444,7 +444,7 @@ class HoroscopeController extends Controller
 
                 $Horoscope = DB::table('horoscopes')->selectRaw('horoscopes.*, REPLACE(lucky_color_code, "#", "0xff") AS color_code')->where('start_date', '>=', $startOfYearFormatted)->where('end_date', '<=', $endOfYearFormatted)->where('type', config('constants.YEARLY_HORSCOPE'))->orderBy('created_at', 'DESC');
 
-            //   dd($Horoscopesession()->get());
+            //   dd($Horoscope->get());
 
                 $dailyHoroscopecount = $Horoscope->count();
 
@@ -464,7 +464,7 @@ class HoroscopeController extends Controller
 
                 $Horoscope = $Horoscope->skip($paginationStart);
                 $Horoscope = $Horoscope->take($this->limit);
-                $dailyHoroscope = $Horoscopesession()->get();
+                $dailyHoroscope = $Horoscope->get();
 
 
 

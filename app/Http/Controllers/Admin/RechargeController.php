@@ -82,7 +82,7 @@ class RechargeController extends Controller
                 $rechargeAmount->skip($paginationStart);
                 $rechargeAmount->take($this->limit);
                 $rechargeAmountCount = $rechargeAmount->count();
-                $rechargeAmount = $rechargeAmountsession()->get();
+                $rechargeAmount = $rechargeAmount->get();
                 
                 $totalPages = ceil($rechargeAmountCount / $this->limit);
                 $totalRecords = $rechargeAmountCount;

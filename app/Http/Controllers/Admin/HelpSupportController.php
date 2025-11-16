@@ -34,7 +34,7 @@ class HelpSupportController extends Controller
     {
         try {
             if (Auth::guard('web')->check()) {
-                $helpSupport = HelpSupport::query()session()->get();
+                $helpSupport = HelpSupport::query()->get();
                 return view('pages.help-support', compact('helpSupport'));
             } else {
                 return redirect(LOGINPATH);
@@ -90,10 +90,10 @@ class HelpSupportController extends Controller
             if (Auth::guard('web')->check()) {
                 $helpSupportSubCategory = DB::Table('help_support_quations')
                     ->where('helpSupportId', '=', $request->helpSupportId)
-                    session()->get();
+                    ->get();
                 if ($helpSupportSubCategory && count($helpSupportSubCategory) > 0) {
                     foreach ($helpSupportSubCategory as $support) {
-                        $subCategory = DB::table('help_support_quation_answers')->where('helpSupportQuationId', '=', $support->id)session()->get();
+                        $subCategory = DB::table('help_support_quation_answers')->where('helpSupportQuationId', '=', $support->id)->get();
                         if ($subCategory && count($subCategory) > 0) {
                             $support->isSubCategory = true;
                         } else {
@@ -140,7 +140,7 @@ class HelpSupportController extends Controller
             if (Auth::guard('web')->check()) {
                 $helpSupportSubSubCategory = DB::table('help_support_quation_answers')
                     ->where('helpSupportQuationId', $request->helpSupportSubCategoryId)
-                    session()->get();
+                    ->get();
                 return view('pages.help-support-sub-category', compact('helpSupportSubSubCategory'));
             } else {
                 return redirect(LOGINPATH);

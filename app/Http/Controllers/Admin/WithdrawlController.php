@@ -36,7 +36,7 @@ class WithdrawlController extends Controller
                 $withdrawRequest = $withdrawRequest->orderBy('id', 'DESC');
                 $withdrawRequest->skip($paginationStart);
                 $withdrawRequest->take($this->limit);
-                $withdrawlRequest = $withdrawRequestsession()->get();
+                $withdrawlRequest = $withdrawRequest->get();
 
                 $withdrawRequestCount = DB::table('withdrawrequest')
                     ->join('astrologers', 'astrologers.id', '=', 'withdrawrequest.astrologerId');
@@ -87,7 +87,7 @@ class WithdrawlController extends Controller
             $withdrawQuery->whereBetween('withdrawrequest.created_at', [$from, $to]);
         }
     
-        $withdrawData = $withdrawQuerysession()->get();
+        $withdrawData = $withdrawQuery->get();
     
         // Wallet amounts
         $walletQuery = DB::table('user_wallets')
@@ -106,7 +106,7 @@ class WithdrawlController extends Controller
             });
         }
     
-        $walletData = $walletQuerysession()->get()->keyBy('Astrologer');
+        $walletData = $walletQuery->get()->keyBy('Astrologer');
     
         // Prepare CSV
         $filename = 'tds_report_' . now()->format('Ymd_His') . '.csv';
@@ -190,7 +190,7 @@ class WithdrawlController extends Controller
             $withdrawQuery->whereBetween('withdrawrequest.created_at', [$from, $to]);
         }
     
-        $withdrawData = $withdrawQuerysession()->get();
+        $withdrawData = $withdrawQuery->get();
     
         $walletQuery = DB::table('user_wallets')
             ->join('astrologers', 'astrologers.id', '=', 'user_wallets.userId')
@@ -208,7 +208,7 @@ class WithdrawlController extends Controller
             });
         }
     
-        $walletData = $walletQuerysession()->get()->keyBy('Astrologer');
+        $walletData = $walletQuery->get()->keyBy('Astrologer');
     
         // Summary totals
         $totalAstrologers = $withdrawData->groupBy('Astrologer')->count();
@@ -299,7 +299,7 @@ class WithdrawlController extends Controller
             ->orderBy('withdrawrequest.id', 'DESC')
             ->skip($paginationStart)
             ->take($this->limit)
-            session()->get();
+            ->get();
 
         $totalPages = ceil($totalRecords / $this->limit);
         $start = ($this->limit * ($page - 1)) + 1;
@@ -368,7 +368,7 @@ class WithdrawlController extends Controller
                     ->join('user_device_details', 'user_device_details.userId', 'astrologers.userId')
                     ->where('withdrawrequest.id', '=', $request->del_id)
                     ->select('user_device_details.*','withdrawrequest.withdrawAmount')
-                    session()->get();
+                    ->get();
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
 
@@ -424,7 +424,7 @@ class WithdrawlController extends Controller
                 $amount = DB::table('user_wallets')
                 ->join('astrologers', 'astrologers.userId', '=', 'user_wallets.userId')
                 ->where('astrologers.id', '=', $withdrawreq->astrologerId)
-                ->select('amount', 'user_wallets.id')session()->get();
+                ->select('amount', 'user_wallets.id')->get();
 
                 $userWallet = array(
                     'amount' => $amount[0]->amount + $withdrawreq->withdrawAmount,
@@ -441,7 +441,7 @@ class WithdrawlController extends Controller
                     ->join('user_device_details', 'user_device_details.userId', 'astrologers.userId')
                     ->where('withdrawrequest.id', '=', $request->del_id)
                     ->select('user_device_details.*','withdrawrequest.withdrawAmount')
-                    session()->get();
+                    ->get();
                 if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
                        // One signal FOr notification send
@@ -505,7 +505,7 @@ class WithdrawlController extends Controller
             $query->whereBetween('created_at', [$from, $to]);
         }
 
-        $AdminGetTDScomm = $query->orderBy('id', 'desc')session()->get();
+        $AdminGetTDScomm = $query->orderBy('id', 'desc')->get();
         return view('pages.withdrawl', compact('AdminGetTDScomm'));
     }
 
@@ -592,7 +592,7 @@ class WithdrawlController extends Controller
         $walletData = (clone $wallet)->orderBy('payment.id', 'DESC')
             ->skip($paginationStart)
             ->take($this->limit)
-            session()->get();
+            ->get();
 
         $walletCount = (clone $wallet)->count();
 
@@ -665,7 +665,7 @@ public function downloadWalletHistoryCSV(Request $request)
             $wallet->whereBetween('payment.created_at', [$from, $to]);
         }
 
-        $walletData = $wallet->orderBy('payment.id', 'DESC')session()->get();
+        $walletData = $wallet->orderBy('payment.id', 'DESC')->get();
 
         if ($walletData->isEmpty()) {
             return back()->with('error', 'No records found to export.');
@@ -775,7 +775,7 @@ public function downloadWalletHistoryCSV(Request $request)
             $wallet->whereBetween('payment.created_at', [$from, $to]);
         }
 
-        $walletData = $wallet->orderBy('payment.id', 'DESC')session()->get();
+        $walletData = $wallet->orderBy('payment.id', 'DESC')->get();
 
         $generated_at = now()->format('d-m-Y h:i A');
 
@@ -826,7 +826,7 @@ public function downloadWalletHistoryCSV(Request $request)
     if (!$filtersApplied) {
         $wallet->take(10000);
     }
-    return $wallet->orderBy('payment.id', 'DESC')session()->get();
+    return $wallet->orderBy('payment.id', 'DESC')->get();
 }
 
 
@@ -851,7 +851,7 @@ public function downloadWalletHistoryCSV(Request $request)
     {
         try {
             if (Auth::guard('web')->check()) {
-                $methods=DB::table('withdrawmethods')session()->get();
+                $methods=DB::table('withdrawmethods')->get();
                 return view('pages.withdrawl-methods', compact('methods',));
             } else {
                 return redirect(LOGINPATH);

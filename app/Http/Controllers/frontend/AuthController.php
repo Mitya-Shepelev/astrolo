@@ -81,7 +81,7 @@ class AuthController extends Controller
                 $fullMobile = (string)$countryCode.$request->contactNo;
                 $response = Http::withHeaders([
                   'authkey' => $msg91AuthKey,
-                ])session()->get('https://control.msg91.com/api/v5/otp/verify', [
+                ])->get('https://control.msg91.com/api/v5/otp/verify', [
                     'otp' => $request->otp,
                     'mobile' => $fullMobile
                 ]);

@@ -29,7 +29,7 @@ class StoryController extends Controller
 
             $story = $story->join('astrologers', 'astrologers.id', 'astrologer_stories.astrologerId')
                             ->select('astrologer_stories.*', 'astrologers.name', 'astrologers.profileImage',DB::raw('(Select Count(story_view_counts.id) as StoryViewCount from story_view_counts where storyId=astrologer_stories.id) as StoryViewCount'))
-                            session()->get();
+                            ->get();
 
             $totalPages = (int) ceil($storyCount / $this->limit);
             $totalRecords = $storyCount;

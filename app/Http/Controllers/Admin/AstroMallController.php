@@ -99,7 +99,7 @@ class AstroMallController extends Controller
                 $totalPages = ceil($productCategoryCount / $this->limit);
                 $totalRecords = $productCategoryCount;
                 $productCategory->orderBy('id', 'DESC');
-                $astroMall = $productCategorysession()->get();
+                $astroMall = $productCategory->get();
                 $start = ($this->limit * ($page - 1)) + 1;
                 $end = ($this->limit * ($page - 1)) + $this->limit < $totalRecords ? ($this->limit * ($page - 1)) + $this->limit : $totalRecords;
                 return view('pages.astroMall', compact('astroMall', 'searchString', 'totalPages', 'totalRecords', 'start', 'end', 'page'));
@@ -118,7 +118,7 @@ class AstroMallController extends Controller
 
         try {
             if (Auth::guard('web')->check()) {
-                $productCategory = ProductCategory::query()session()->get();
+                $productCategory = ProductCategory::query()->get();
                 return view('pages.add-product')->with(['result' => $productCategory]);
             } else {
                 return redirect(LOGINPATH);
@@ -136,19 +136,19 @@ class AstroMallController extends Controller
                     ->join('product_categories', 'product_categories.id', '=', 'astromall_products.productCategoryId')
                     ->where('astromall_products.id', '=', $req->id)
                     ->select('astromall_products.*', 'product_categories.name as productCategory')
-                    session()->get();
+                    ->get();
                 $questionAnswer = DB::Table('product_details')
                     ->where('astromallProductId', '=', $req->id)
                     ->where('isActive', '=', 1)
                     ->select('question', 'answer', 'id')
-                    session()->get();
+                    ->get();
                 $productDetail[0]->questionAnswer = $questionAnswer;
 
                 $productReview = DB::table('user_reviews')
                     ->join('users', 'users.id', '=', 'user_reviews.userId')
                     ->where('astromallProductId', '=', $req->id)
                     ->select('user_reviews.*', 'users.name as userName', 'users.profile')
-                    session()->get();
+                    ->get();
                 $productDetail[0]->productReview = $productReview;
                 $astroMallDetail = $productDetail;
                 return view('pages.product-detail', compact('astroMallDetail'));
@@ -240,12 +240,12 @@ class AstroMallController extends Controller
                 $astromallProductCount = $astromallProduct->count();
                 $astromallProduct->skip($paginationStart);
                 $astromallProduct->take($this->limit);
-                $astromallProduct = $astromallProductsession()->get();
+                $astromallProduct = $astromallProduct->get();
                   // Fetch product details for each product
                 foreach ($astromallProduct as $product) {
                     $product->details = DB::table('product_details')
                         ->where('astromallProductId', $product->id)
-                        session()->get();
+                        ->get();
                 }
                 // dd($astromallProduct);
                 $totalPages = ceil($astromallProductCount / $this->limit);
@@ -369,8 +369,8 @@ class AstroMallController extends Controller
     public function editProduct(Request $req)
     {
         $product = AstromallProduct::find($req->id);
-        $product_faqs=DB::table('product_details')->where('astromallProductId',$product->id)session()->get();
-        $productCategory = ProductCategory::query()->where('isActive', '=', true)session()->get();
+        $product_faqs=DB::table('product_details')->where('astromallProductId',$product->id)->get();
+        $productCategory = ProductCategory::query()->where('isActive', '=', true)->get();
         return view('pages.edit-product')->with(['product' => $product, 'result' => $productCategory,'product_faqs'=>$product_faqs]);
     }
 

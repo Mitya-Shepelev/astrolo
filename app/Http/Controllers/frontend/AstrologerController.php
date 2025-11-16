@@ -48,7 +48,7 @@ class AstrologerController extends Controller
         ->where('userId', '=', $userId)
         ->where('astrologerId', '=', $astrologerId)
         ->where('callStatus', '=', 'Pending')
-        session()->get();
+        ->get();
         $isCallSessionavailable = true;
         if ($session && count($session) > 0) {
             $isCallSessionavailable = false;
@@ -58,7 +58,7 @@ class AstrologerController extends Controller
         ->where('userId', '=', $userId)
         ->where('astrologerId', '=', $astrologerId)
         ->where('chatStatus', '=', 'Pending')
-        session()->get();
+        ->get();
             $isChatSessionavailable = true;
             if ($session && count($session) > 0) {
                 $isChatSessionavailable = false;

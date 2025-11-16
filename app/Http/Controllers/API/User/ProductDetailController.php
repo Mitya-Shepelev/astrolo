@@ -23,7 +23,7 @@ class ProductDetailController extends Controller
             }
 
             return response()->json([
-                'recordList' => $productDetailssession()->get(),
+                'recordList' => $productDetails->get(),
                 'status' => 200
             ],200);
         } catch (\Exception $e) {

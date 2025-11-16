@@ -50,16 +50,16 @@ class AstrologerController extends Controller
         $skills = Skill::all();
         $country = Country::all();
 
-        $languages = DB::table('languages')session()->get();
-        $mainSourceBusiness = MainSourceOfBusiness::query()session()->get();
-        $highestQualification = HighestQualification::query()session()->get();
-        $qualifications = DegreeOrDiploma::query()session()->get();
-        $jobs = FulltimeJob::query()session()->get();
-        $countryTravel = TravelCountry::query()session()->get();
+        $languages = DB::table('languages')->get();
+        $mainSourceBusiness = MainSourceOfBusiness::query()->get();
+        $highestQualification = HighestQualification::query()->get();
+        $qualifications = DegreeOrDiploma::query()->get();
+        $jobs = FulltimeJob::query()->get();
+        $countryTravel = TravelCountry::query()->get();
         $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag',[
             'token' => $token,
         ])->json();
-        $documents = AstrologerDocument::query()session()->get();
+        $documents = AstrologerDocument::query()->get();
         $getsystemflag = collect($getsystemflag['recordList']);
         $appname = $getsystemflag->where('name', 'AppName')->first();
 
@@ -291,19 +291,19 @@ class AstrologerController extends Controller
                 $allSkill = DB::table('skills')
                     ->whereIn('id', $astrologer->allSkill)
                     ->select('name', 'id')
-                    session()->get();
+                    ->get();
                 $primarySkill = DB::table('skills')
                     ->whereIn('id', $astrologer->primarySkill)
                     ->select('name', 'id')
-                    session()->get();
+                    ->get();
                 $languageKnown = DB::table('languages')
                     ->whereIn('id', $astrologer->languageKnown)
                     ->select('languageName', 'id')
-                    session()->get();
+                    ->get();
                 $catgory = DB::table('astrologer_categories')
                     ->whereIn('id', $astrologer->astrologerCategoryId)
                     ->select('name', 'id')
-                    session()->get();
+                    ->get();
                 $astrologer->allSkill = $allSkill;
                 $astrologer->primarySkill = $primarySkill;
                 $astrologer->languageKnown = $languageKnown;
@@ -346,7 +346,7 @@ class AstrologerController extends Controller
         // dd($withdrawlrequest);
 
         $withdrawMethod = DB::table('withdrawmethods')
-        session()->get();
+        ->get();
 
         $getsystemflag = SystemFlag::all();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
@@ -404,7 +404,7 @@ class AstrologerController extends Controller
         ->where('created_by', 'astrologer')
         ->where('puja_start_datetime', '>', Carbon::now())
         ->select('id', 'puja_title', 'puja_place', 'puja_price', 'long_description', 'puja_start_datetime', 'puja_end_datetime','puja_images')
-        session()->get();
+        ->get();
         $astrologerId = astroauthcheck()['astrologerId'];
 
 $currentDatetime = \Carbon\Carbon::now();
@@ -430,7 +430,7 @@ $pujas = Puja::where(function ($query) use ($astrologerId, $currentDatetime) {
         'puja_end_datetime',
         'puja_images'
     )
-    session()->get();
+    ->get();
 
         $getsystemflag = SystemFlag::all();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
@@ -459,7 +459,7 @@ $pujas = Puja::where(function ($query) use ($astrologerId, $currentDatetime) {
         ->where('created_by', 'astrologer')
         ->where('puja_start_datetime', '>', Carbon::now())
         ->select('id', 'puja_title', 'puja_place', 'puja_price', 'long_description', 'puja_start_datetime', 'puja_end_datetime','puja_images')
-        session()->get();
+        ->get();
         $getsystemflag = SystemFlag::all();
         $currency = $getsystemflag->where('name', 'currencySymbol')->first();
         return view('frontend.astrologers.pages.astrologer-calls', [
@@ -532,11 +532,11 @@ $pujas = Puja::where(function ($query) use ($astrologerId, $currentDatetime) {
         if ($s = $request->input(key:'s')) {
             $astromallProduct->where('name', 'LIKE', '%' . $s . '%');
         }
-        $astromallProduct= $astromallProductsession()->get();
+        $astromallProduct= $astromallProduct->get();
 
 
         $getsystemflag = DB::table('systemflag')
-        session()->get();
+        ->get();
 
         return view('frontend.astrologers.pages.live-astrologer', [
             'liveAstrologer' => $liveAstrologer,

@@ -44,7 +44,7 @@ class SystemFlagController extends Controller
     public function getSubCategory(Request $req)
     {
         try {
-            $systemFlag = DB::table('systemflag')->join('sub_category', 'sub_category.parent_id', '=', 'systemflag.id')->where('name', 'Category')session()->get();
+            $systemFlag = DB::table('systemflag')->join('sub_category', 'sub_category.parent_id', '=', 'systemflag.id')->where('name', 'Category')->get();
             return response()->json([
                 'recordList' => $systemFlag,
                 'status' => 200,
@@ -61,11 +61,11 @@ class SystemFlagController extends Controller
     public function getAppLanguage(Request $req)
     {
         try {
-            $appLanguage = DB::table('systemflag')->where('name', 'Language')session()->get();
+            $appLanguage = DB::table('systemflag')->where('name', 'Language')->get();
             $appLanguage = array_map('intval', explode(',', $appLanguage[0]->value));
             $language = DB::table('languages')
                 ->whereIn('id', $appLanguage)
-                session()->get();
+                ->get();
             return response()->json([
                 'status' => 200,
                 'message' => 'Get Language Successfully',

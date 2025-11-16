@@ -50,14 +50,14 @@ class MasterAiChatBotController extends Controller
                 })
                 ->where('type','master')
                 ->orderBy('id','DESC')
-                session()->get();
+                ->get();
 
                 $totalRecords = $aiAstrologers->count();
                 // Calculate total pages
                 $totalPages = ceil($totalRecords / $this->limit);
                 // Adjust page number if it exceeds total pages
                 $page = min($page, $totalPages);
-                //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)session()->get();
+                //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)->get();
                 $aiAstrologers = $aiAstrologers->forPage($page, $this->limit);
                 // Calculate start and end records for the current page
                 $start = ($this->limit * ($page - 1)) + 1;

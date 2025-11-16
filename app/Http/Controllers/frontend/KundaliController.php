@@ -40,7 +40,7 @@ class KundaliController extends Controller
     // FIX: Ensure HH:MM format
     $time = Carbon::now($timezone)->format('H:i');
 
-    $Todayspanchang = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
+    $Todayspanchang = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
         'date'    => $date,
         'time'    => $time,  // no urlencode
         'tz'      => $this->getTimezoneOffset($timezone),

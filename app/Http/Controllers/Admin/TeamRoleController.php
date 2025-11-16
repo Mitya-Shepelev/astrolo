@@ -77,7 +77,7 @@ class TeamRoleController extends Controller
                 $teamRoleCount = $teamRole->count();
                 $teamRole->skip($paginationStart);
                 $teamRole->take($this->limit);
-                $teamRole = $teamRolesession()->get();
+                $teamRole = $teamRole->get();
                 $totalPages = ceil($teamRoleCount / $this->limit);
                 $totalRecords = $teamRoleCount;
                 $start = ($this->limit * ($page - 1)) + 1;
@@ -148,7 +148,7 @@ class TeamRoleController extends Controller
     {
         try {
             // return back()->with('error', 'This Option is disabled for Demo!');
-            $pages = DB::table('adminpages')session()->get();
+            $pages = DB::table('adminpages')->get();
             $rolePages = [];
             for ($i = 0; $i < count($pages); $i++) {
                 $childPages = DB::table('adminpages')->where('pageGroup', $pages[$i]->id)->first();
@@ -168,7 +168,7 @@ class TeamRoleController extends Controller
         try {
             // return back()->with('error', 'This Option is disabled for Demo!');
             $role = DB::table('teamrole')->where('id', $req->id)->first();
-            $pages = DB::table('adminpages')session()->get();
+            $pages = DB::table('adminpages')->get();
             $rolePages = [];
             for ($i = 0; $i < count($pages); $i++) {
                 $childPages = DB::table('adminpages')->where('pageGroup', $pages[$i]->id)->first();
@@ -177,7 +177,7 @@ class TeamRoleController extends Controller
                 }
             }
             $pages = $rolePages;
-            $rolePages = DB::table('rolepages')->where('teamRoleId', $req->id)session()->get();
+            $rolePages = DB::table('rolepages')->where('teamRoleId', $req->id)->get();
             for ($i = 0; $i < count($pages); $i++) {
                 $id = $pages[$i]->id;
                 $result = array_filter(json_decode($rolePages), function ($event) use ($id) {
@@ -204,13 +204,13 @@ class TeamRoleController extends Controller
                 $paginationStart = ($page - 1) * $this->limit;
 
                 $teamMember = DB::table('teammember')->join('teamrole', 'teamrole.id', 'teammember.teamRoleId')->where('teammember.isDelete', false);
-                $teamMem = DB::table('teamrole')session()->get();
+                $teamMem = DB::table('teamrole')->get();
                 $teamMember->orderBy('teammember.id', 'DESC');
                 $teamMemberCount = $teamMember->count();
                 $teamMember->skip($paginationStart);
                 $teamMember->take($this->limit);
                 $teamMembers = $teamMember->select('teammember.*', 'teamrole.name as teamRole');
-                $teamMembers = $teamMembersession()->get();
+                $teamMembers = $teamMember->get();
                 $totalPages = ceil($teamMemberCount / $this->limit);
                 $totalRecords = $teamMemberCount;
                 $start = ($this->limit * ($page - 1)) + 1;

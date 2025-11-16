@@ -300,9 +300,9 @@ public function addCallRequest(Request $req)
         $user = DB::table('users')->where('id', $id)->first();
 
         // Astrologer ke devices
-        $astrologerDevices = DB::table('user_device_details')->where('userId', $astrologer->userId)session()->get();
+        $astrologerDevices = DB::table('user_device_details')->where('userId', $astrologer->userId)->get();
         // User ke devices (fcmToken ke liye)
-        $userDevices = DB::table('user_device_details')->where('userId', $user->id)session()->get();
+        $userDevices = DB::table('user_device_details')->where('userId', $user->id)->get();
 
         $blankimg = asset('public/blank.png');
   $call='';
@@ -316,11 +316,11 @@ public function addCallRequest(Request $req)
             $blankimg='/build/assets/images/person.png';
 
 
-			//$user = DB::table('users')->where('id', '=', $id)->select('name')session()->get();
+			//$user = DB::table('users')->where('id', '=', $id)->select('name')->get();
 			 $user = DB::table('users')->where('users.id', '=', $id)
             ->join('user_device_details', 'user_device_details.userId', 'users.id')
             ->select('users.id','users.name','users.profile','user_device_details.fcmToken')
-            session()->get();
+            ->get();
 
 
 
@@ -330,7 +330,7 @@ public function addCallRequest(Request $req)
             ->JOIN('astrologers', 'astrologers.userId', '=', 'user_device_details.userId')
             ->WHERE('astrologers.id', '=', $req->astrologerId)
             ->SELECT('user_device_details.*','astrologers.userId as astrologerUserId', 'astrologers.name')
-            session()->get();
+            ->get();
 
 
 
@@ -338,7 +338,7 @@ public function addCallRequest(Request $req)
                 ->leftjoin('user_device_details', 'user_device_details.userId', 'astrologers.userId')
                 ->where('astrologers.id', '=', $callrequestdata->astrologerId)
                 ->select('astrologers.name', 'astrologers.profileImage', 'user_device_details.fcmToken')
-                session()->get();
+                ->get();
 
 
 
@@ -428,7 +428,7 @@ public function addCallRequest(Request $req)
             ->where('callStatus', 'Online')
             ->where('isVerified', '1')
             ->whereRaw('COALESCE(AstroFreePaid, 0) < ?', [$maxChatCallLimit]) // Skip astrologers who reached their limit
-            session()->get();
+            ->get();
 
         if ($eligibleAstrologers->isEmpty()) {
             return response()->json([
@@ -560,7 +560,7 @@ public function addCallRequest(Request $req)
                 $callRequest->skip($req->startIndex);
                 $callRequest->take($req->fetchRecord);
             }
-            $callRequest = $callRequestsession()->get();
+            $callRequest = $callRequest->get();
 
             if ($callRequest && count($callRequest) > 0) {
                 for ($i = 0; $i < count($callRequest); $i++) {
@@ -620,15 +620,15 @@ public function addCallRequest(Request $req)
                 $userDeviceDetail = DB::table('user_device_details as usd')
                     ->where('usd.userId', '=', $callRequest->userId)
                     ->select('usd.*')
-                    session()->get();
+                    ->get();
                 $astrologer = DB::table('astrologers')
                     ->where('id', '=', $callRequest->astrologerId)
                     ->select('astrologers.name')
-                    session()->get();
+                    ->get();
                 $call = DB::table('callrequest')
                     ->where('id', $req->callId)
                     ->select('call_type')
-                    session()->get();
+                    ->get();
 
                 $call_type = '';
                 if ($call[0]->call_type == '10') {
@@ -821,7 +821,7 @@ public function addCallRequest(Request $req)
             $userDeviceDetail = DB::table('user_device_details')
                 ->WHERE('user_device_details.userId', '=', $callRequest->userId)
                 ->SELECT('user_device_details.*')
-                session()->get();
+                ->get();
             $blankimg = '/build/assets/images/person.png';
 
             $astrologer = Astrologer::find($callRequest->astrologerId);
@@ -877,7 +877,7 @@ public function addCallRequest(Request $req)
                 ->leftjoin('user_device_details', 'user_device_details.userId', 'astrologers.userId')
                 ->where('astrologers.id', '=', $callRequest->astrologerId)
                 ->select('astrologers.name as name', 'astrologers.profileImage', 'user_device_details.fcmToken', 'astrologers.charge', 'astrologers.videoCallRate')
-                session()->get();
+                ->get();
             if ($callRequest->call_method == 'hms') {
 
                 if ($callRequest->call_duration < 120) {
@@ -922,7 +922,7 @@ public function addCallRequest(Request $req)
             $userDeviceDetail = DB::table('user_device_details')
                 ->WHERE('user_device_details.userId', '=', $callRequest->userId)
                 ->SELECT('user_device_details.*')
-                session()->get();
+                ->get();
 
             $user_wallet = DB::table('user_wallets')->where('userId', $callRequest->userId)->first();
             if ($user_wallet) {
@@ -1067,7 +1067,7 @@ public function addCallRequest(Request $req)
             $chargeAmount = 0;
             $charge = Astrologer::query()
                 ->where('id', '=', $callData->astrologerId)
-                session()->get();
+                ->get();
 
             if ($callData->call_type == 11) {
 
@@ -1100,7 +1100,7 @@ public function addCallRequest(Request $req)
                 $commission = DB::table('commissions')
                     ->where('commissionTypeId', '=', '2')
                     ->where('astrologerId', '=', $callData->astrologerId)
-                    session()->get();
+                    ->get();
 
                 // NewCommission
 
@@ -1108,7 +1108,7 @@ public function addCallRequest(Request $req)
                     ->where('boosted_datetime', '>=', Carbon::now()->subHours(24))
                     ->first();
 
-                $syscommission = DB::table('systemflag')->where('name', 'CallCommission')->select('value')session()->get(); // Fetch syscommission
+                $syscommission = DB::table('systemflag')->where('name', 'CallCommission')->select('value')->get(); // Fetch syscommission
 
                 if ($getBoostProfile) {
                     $boostCommission = ProfileBoost::first();
@@ -1151,7 +1151,7 @@ public function addCallRequest(Request $req)
             if ($charge[0]->charge > 0) {
                 $wallet = DB::table('user_wallets')
                     ->where('userId', '=', $callData->userId)
-                    session()->get();
+                    ->get();
                 $wallets = array(
                     'userId' => $callData->userId,
                     'amount' => (!$callData->isFreeSession || $callData->is_emergency) ? $wallet[0]->amount - $deduction : (($wallet && count($wallet) > 0) ? $wallet[0]->amount : 0),
@@ -1168,7 +1168,7 @@ public function addCallRequest(Request $req)
                 }
                 $astrologerWallet = DB::table('user_wallets')
                     ->where('userId', $callData->astrologerUserId)
-                    session()->get();
+                    ->get();
                 $astrologerWall = array(
                     'userId' => $callData->astrologerUserId,
                     'amount' => $astrologerWallet && count($astrologerWallet) > 0 ? $astrologerWallet[0]->amount + $astrologerCommission : $astrologerCommission,
@@ -1300,7 +1300,7 @@ public function addCallRequest(Request $req)
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
                 ->WHERE('astrologers.id', '=', $callData->astrologerId)
                 ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-                session()->get();
+                ->get();
 
             $response = FCMService::send(
                 $userDeviceDetail,
@@ -1413,7 +1413,7 @@ public function storeCallRecording(Request $req)
                 ->join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                 ->select('callrequest.*', 'astrologers.name as astrologerName')
                 ->where('callrequest.id', '=', $req->callId)
-                session()->get();
+                ->get();
             return response()->json([
                 'recordList' => $callData,
                 'status' => 200,
@@ -1547,7 +1547,7 @@ public function storeCallRecording(Request $req)
                 ->JOIN('astrologers', 'astrologers.userId', '=', 'device.userId')
                 ->WHERE('astrologers.id', '=', $call->astrologerId)
                 ->SELECT('device.*', 'astrologers.userId as astrologerUserId', 'astrologers.name')
-                session()->get();
+                ->get();
 
             $response = FCMService::send(
                 $userDeviceDetail,

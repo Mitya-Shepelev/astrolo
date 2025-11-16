@@ -28,7 +28,7 @@ class AstrologerCategoryController extends Controller
                 $astrologerCategory->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $astrologerCategorysession()->get(),
+                'recordList' => $astrologerCategory->get(),
                 'status' => 200,
                 'totalRecords' => $categoryCount,
             ], 200);
@@ -61,7 +61,7 @@ class AstrologerCategoryController extends Controller
         // Fetch all active astrologer categories
         $astrologerCategories = AstrologerCategory::query()
             ->where('isActive', '=', '1')
-            session()->get();
+            ->get();
 
         $result = [];
 
@@ -107,7 +107,7 @@ class AstrologerCategoryController extends Controller
                 $astrologers->take(25);
             }
 
-            $astrologers = $astrologerssession()->get();
+            $astrologers = $astrologers->get();
 
             $enrichedAstrologers = [];
 
@@ -122,7 +122,7 @@ class AstrologerCategoryController extends Controller
                     // Fetch reviews
                     $review = DB::table('user_reviews')
                         ->where('astrologerId', '=', $astro->id)
-                        session()->get();
+                        ->get();
 
                     $astro->rating = 0;
                     if ($review && count($review) > 0) {

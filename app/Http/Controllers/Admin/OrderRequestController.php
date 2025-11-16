@@ -54,7 +54,7 @@ class OrderRequestController extends Controller
                 $orderCount = $orderCount->count();
                 $orderRequest->skip($paginationStart);
                 $orderRequest->take($this->limit);
-                $orderRequest = $orderRequestsession()->get();
+                $orderRequest = $orderRequest->get();
                 if ($orderRequest && count($orderRequest) > 0) {
                     foreach ($orderRequest as $od) {
                         if ($od->gstPercent > 0) {
@@ -98,7 +98,7 @@ class OrderRequestController extends Controller
                         ->orWhere('users.contactNo', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $orderRequest = $orderRequestsession()->get();
+            $orderRequest = $orderRequest->get();
             if ($orderRequest && count($orderRequest) > 0) {
                 foreach ($orderRequest as $od) {
                     if ($od->gstPercent > 0) {
@@ -142,7 +142,7 @@ class OrderRequestController extends Controller
                     ->orWhere('users.contactNo', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $orderRequest = $orderRequestsession()->get();
+        $orderRequest = $orderRequest->get();
         if ($orderRequest && count($orderRequest) > 0) {
             foreach ($orderRequest as $od) {
                 if ($od->gstPercent > 0) {

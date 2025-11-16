@@ -31,7 +31,7 @@ class AppDesignController extends Controller
                 $appdesignCount = $appdesign->count();
                 $appdesign->skip($paginationStart);
                 $appdesign->take($this->limit);
-                $appdesign = $appdesignsession()->get();
+                $appdesign = $appdesign->get();
                 $totalPages = ceil($appdesignCount / $this->limit);
                 $totalRecords = $appdesignCount;
                 $start = ($this->limit * ($page - 1)) + 1;

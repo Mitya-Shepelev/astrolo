@@ -161,7 +161,7 @@ class TicketController extends Controller
                 $ticket = $ticket->take($req->fetchRecord);
             }
             return response()->json([
-                'recordList' => $ticketsession()->get(),
+                'recordList' => $ticket->get(),
                 'status' => 200,
                 'totalRecords' => $ticketCount,
             ], 200);
@@ -238,7 +238,7 @@ class TicketController extends Controller
             $ticketReview = DB::table('ticketreview')
                 ->where('userId', '=', $id)
                 ->where('ticketId', '=', $req->ticketId)
-                session()->get();
+                ->get();
             return response()->json([
                 'recordList' => $ticketReview,
                 'message' => 'review get successfully',
@@ -293,7 +293,7 @@ class TicketController extends Controller
                 ->join('tickets', 'tickets.userId', '=', 'ud.userId')
                 ->where('tickets.id', '=', $req->id)
                 ->select('ud.*')
-                session()->get();
+                ->get();
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
 
@@ -382,7 +382,7 @@ class TicketController extends Controller
                 ->join('tickets', 'tickets.userId', '=', 'user_device_details.userId')
                 ->where('tickets.id', '=', $req->id)
                 ->select('user_device_details.*')
-                session()->get();
+                ->get();
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
                   // One signal FOr notification send
@@ -423,7 +423,7 @@ class TicketController extends Controller
             $ticket = DB::table('tickets')
                 ->where('userId', '=', $id)
                 ->whereIn('ticketStatus', $status)
-                session()->get();
+                ->get();
             $isOpened = false;
             if ($ticket && count($ticket) > 0) {
                 $isOpened = true;
@@ -454,7 +454,7 @@ class TicketController extends Controller
                 ->join('tickets', 'tickets.userId', '=', 'user_device_details.userId')
                 ->where('tickets.id', '=', $req->ticketId)
                 ->select('user_device_details.*')
-                session()->get();
+                ->get();
             if ($userDeviceDetail && count($userDeviceDetail) > 0) {
 
 

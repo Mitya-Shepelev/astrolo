@@ -9,7 +9,7 @@ use App\Http\Controllers\API\Astrologer\AstrologerAssistantController;
 use App\Http\Controllers\API\Astrologer\AstrologerAvailabilityController;
 use App\Http\Controllers\API\Astrologer\AstrologerCategoryController;
 use App\Http\Controllers\API\Astrologer\AstrologerController;
-use App\Http\Controllers\API\Astrologer\AstrologerProductController;
+// use App\Http\Controllers\API\Astrologer\AstrologerProductController; // Controller does not exist
 use App\Http\Controllers\API\Astrologer\AstrologerStoryController;
 use App\Http\Controllers\API\Astrologer\BlogController;
 use App\Http\Controllers\API\Astrologer\LiveAstroController;
@@ -345,8 +345,8 @@ Route::post('astrologerAssistant/unBlock', [AstrologerAssistantController::class
 //Astrologer available
 Route::post('astrologerAvailable/add', [AstrologerAvailabilityController::class, 'addAstrologerAvailable']);
 
-//Astrologer Product
-Route::post('astrologerProduct/get', [AstrologerProductController::class, 'getAstrologerForProduct']);
+//Astrologer Product - COMMENTED OUT: Controller does not exist
+// Route::post('astrologerProduct/get', [AstrologerProductController::class, 'getAstrologerForProduct']);
 
 //chatRequest
 Route::post('chatcallrequest/deleteauto', [ChatRequestController::class, 'rejectChatCallAutomatic']);

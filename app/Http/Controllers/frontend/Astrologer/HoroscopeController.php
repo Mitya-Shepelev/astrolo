@@ -120,7 +120,7 @@ class HoroscopeController extends Controller
 
 
 
-        $Todayspanchang = Http::withoutVerifying()session()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
+        $Todayspanchang = Http::withoutVerifying()->get('https://api.vedicastroapi.com/v3-json/panchang/panchang', [
             'date' => $date,
             'time' => urlencode($time),
             'tz' => $this->getTimezoneOffset($timezone),
@@ -171,7 +171,7 @@ class HoroscopeController extends Controller
         ])->json();
 
 
-        $signRcd = DB::table('hororscope_signs')->where('id', $horoscopeSignId->id)session()->get();
+        $signRcd = DB::table('hororscope_signs')->where('id', $horoscopeSignId->id)->get();
         return view('frontend.astrologers.pages.dailyhoroscope', [
             'horoscope' => $horoscope,
             'gethoroscopesign' => $gethoroscopesign,
@@ -263,7 +263,7 @@ class HoroscopeController extends Controller
         $blog->viewer = $blog->viewer + 1;
         $blog->update();
 
-         $latestBlogs = Blog::where('slug','!=', $slug)->where('isActive', 1)->latest()->take(5)session()->get();
+         $latestBlogs = Blog::where('slug','!=', $slug)->where('isActive', 1)->latest()->take(5)->get();
          return view('frontend.astrologers.pages.blog-details', [
              'blog' => $blog,
              'latestBlogs'=>$latestBlogs

@@ -15,7 +15,7 @@ class DarkModeController extends Controller
     public function switch()
     {
         session([
-            'dark_mode' => session()->has('dark_mode') ? !session()session()->get('dark_mode') : true
+            'dark_mode' => session()->has('dark_mode') ? !session()->get('dark_mode') : true
         ]);
 
         return back();

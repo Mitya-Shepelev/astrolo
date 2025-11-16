@@ -63,7 +63,7 @@ class CallHistoryReportController extends Controller
                 $start = ($this->limit * ($page - 1)) + 1;
                 $end = min($this->limit * $page, $totalRecords);
 
-                $callHistory = $call->skip($paginationStart)->take($this->limit)session()->get();
+                $callHistory = $call->skip($paginationStart)->take($this->limit)->get();
 
                 return view('pages.call-history-report', compact('callHistory', 'searchString', 'totalPages', 'totalRecords', 'start', 'end', 'page','from_date', 'to_date'));
             } else {
@@ -88,7 +88,7 @@ class CallHistoryReportController extends Controller
                     ->orderBy('cal.id', 'DESC');
                 $call = $call->skip($paginationStart);
                 $call = $call->take($this->limit);
-                $callHistory = $callsession()->get();
+                $callHistory = $call->get();
                 $callCount = DB::table('callrequest')
                     ->join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                     ->join('users', 'users.id', '=', 'callrequest.userId')
@@ -123,7 +123,7 @@ class CallHistoryReportController extends Controller
                         ->orWhere('astrologers.contactNo', 'LIKE', '%' . $searchString . '%');
                 });
             }
-            $callHistory = $callHistorysession()->get();
+            $callHistory = $callHistory->get();
             $data = [
                 'title' => 'Call History Report',
                 'date' => Carbon::now()->format('d-m-Y h:i'),
@@ -153,7 +153,7 @@ class CallHistoryReportController extends Controller
                     ->orWhere('astrologers.contactNo', 'LIKE', '%' . $searchString . '%');
             });
         }
-        $callHistory = $callHistorysession()->get();
+        $callHistory = $callHistory->get();
         // $callHistory =
 
         $headers = array(

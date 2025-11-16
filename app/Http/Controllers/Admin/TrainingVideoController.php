@@ -32,7 +32,7 @@ class TrainingVideoController extends Controller
                 $videos = TrainingVideo::orderBy('id', 'DESC')
                     ->skip($paginationStart)
                     ->take($this->limit)
-                    session()->get();
+                    ->get();
     
                 $adsVideoCount = TrainingVideo::count();
     

@@ -37,7 +37,7 @@ class AdminGetTDSCommissionController extends Controller
             $query->whereBetween('created_at', [$from, $to]);
         }
 
-        $AdminGetTDScomm = $query->orderBy('id', 'desc')session()->get();
+        $AdminGetTDScomm = $query->orderBy('id', 'desc')->get();
         return view('pages.admin-get-tds-comm', compact('AdminGetTDScomm'));
     }
 

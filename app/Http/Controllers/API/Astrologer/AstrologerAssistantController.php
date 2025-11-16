@@ -96,15 +96,15 @@ class AstrologerAssistantController extends Controller
                 $allSkill = DB::table('skills')
                     ->whereIn('id', $astrologerAssistant->allSkill)
                     ->select('name', 'id')
-                    session()->get();
+                    ->get();
                 $primarySkill = DB::table('skills')
                     ->whereIn('id', $astrologerAssistant->primarySkill)
                     ->select('name', 'id')
-                    session()->get();
+                    ->get();
                 $languageKnown = DB::table('languages')
                     ->whereIn('id', $astrologerAssistant->languageKnown)
                     ->select('languageName', 'id')
-                    session()->get();
+                    ->get();
                 $astrologerAssistant->allSkill = $allSkill;
                 $astrologerAssistant->primarySkill = $primarySkill;
                 $astrologerAssistant->languageKnown = $languageKnown;
@@ -142,7 +142,7 @@ class AstrologerAssistantController extends Controller
             $astrologerAssistant = DB::Table('astrologer_assistants')
                 ->where('astrologerId', '=', $req->astrologerId)
                 ->where('isDelete', '=', false)
-                session()->get();
+                ->get();
 
             if ($s = $req->input(key:'s')) {
                 $astrologerAssistant->where('name', 'LIKE', '%' . $s . '%');
@@ -155,15 +155,15 @@ class AstrologerAssistantController extends Controller
                     $allSkill = DB::table('skills')
                         ->whereIn('id', $assistant->allSkill)
                         ->select('name', 'id')
-                        session()->get();
+                        ->get();
                     $primarySkill = DB::table('skills')
                         ->whereIn('id', $assistant->primarySkill)
                         ->select('name', 'id')
-                        session()->get();
+                        ->get();
                     $languageKnown = DB::table('languages')
                         ->whereIn('id', $assistant->languageKnown)
                         ->select('languageName', 'id')
-                        session()->get();
+                        ->get();
                     $assistant->allSkill = $allSkill;
                     $assistant->primarySkill = $primarySkill;
                     $assistant->languageKnown = $languageKnown;
@@ -239,15 +239,15 @@ class AstrologerAssistantController extends Controller
                     $allSkill = DB::table('skills')
                         ->whereIn('id', $astrologerAssistant->allSkill)
                         ->select('name', 'id')
-                        session()->get();
+                        ->get();
                     $primarySkill = DB::table('skills')
                         ->whereIn('id', $astrologerAssistant->primarySkill)
                         ->select('name', 'id')
-                        session()->get();
+                        ->get();
                     $languageKnown = DB::table('languages')
                         ->whereIn('id', $astrologerAssistant->languageKnown)
                         ->select('languageName', 'id')
-                        session()->get();
+                        ->get();
                     $astrologerAssistant->allSkill = $allSkill;
                     $astrologerAssistant->primarySkill = $primarySkill;
                     $astrologerAssistant->languageKnown = $languageKnown;

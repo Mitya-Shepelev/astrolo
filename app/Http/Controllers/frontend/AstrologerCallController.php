@@ -53,7 +53,7 @@ class AstrologerCallController extends Controller
         }
 
 
-        $getAstrologerCategory = AstrologerCategory::where('isActive',1)session()->get();
+        $getAstrologerCategory = AstrologerCategory::where('isActive',1)->get();
 
 
         $boostCutoff = Carbon::now()->subHours(24);

@@ -26,7 +26,7 @@ class BlogController extends Controller
         $blog->viewer = $blog->viewer + 1;
         $blog->update();
         // dd($blog);
-        $latestBlogs = Blog::where('slug','!=', $slug)->where('isActive', 1)->latest()->take(5)session()->get();
+        $latestBlogs = Blog::where('slug','!=', $slug)->where('isActive', 1)->latest()->take(5)->get();
         return view('frontend.pages.blog-details', [
             'blog' => $blog,
             'latestBlogs'=>$latestBlogs

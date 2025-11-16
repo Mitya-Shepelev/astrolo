@@ -18,7 +18,7 @@ class CommissionTypeController extends Controller
                 $commissionType->where('name', 'LIKE', '%' . $s . '%');
             }
             return response()->json([
-                'recordList' => $commissionTypesession()->get(),
+                'recordList' => $commissionType->get(),
                 'status' => 200
             ],200);
         } catch (\Exception $e) {

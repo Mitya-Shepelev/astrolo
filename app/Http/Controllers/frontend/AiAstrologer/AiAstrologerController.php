@@ -76,7 +76,7 @@ class AiAstrologerController extends Controller
                     })
                     ->whereNull('type')
                     ->orderBy('id','DESC')
-                    session()->get()
+                    ->get()
                     ->map(function ($astro) {
                         $astro->primary_skills_names = $astro->primarySkills()->pluck('name');
                         $astro->all_skills_names = $astro->allSkills()->pluck('name');
@@ -89,7 +89,7 @@ class AiAstrologerController extends Controller
                     $totalPages = ceil($totalRecords / $this->limit);
                     // Adjust page number if it exceeds total pages
                     $page = min($page, $totalPages);
-                    //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)session()->get();
+                    //  $aiAstrologers = $aiAstrologers->skip($paginationStart)->take($this->limit)->get();
                     $aiAstrologers = $aiAstrologers->forPage($page, $this->limit);
                     // Calculate start and end records for the current page
                     $start = ($this->limit * ($page - 1)) + 1;
@@ -272,7 +272,7 @@ class AiAstrologerController extends Controller
                     // if (authcheck()) {
                     $aiAstrologers = AiAstrologer::orderBy('id', 'desc')
                     ->whereNull('type')
-                    session()->get()
+                    ->get()
                     ->map(function($astro) {
                         $astro->primary_skills_names    = $astro->primarySkills()->pluck('name');
                         $astro->all_skills_names        = $astro->allSkills()->pluck('name');

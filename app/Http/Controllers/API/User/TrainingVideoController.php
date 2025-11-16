@@ -12,7 +12,7 @@ class TrainingVideoController extends Controller
     {
         try {
 
-            $getVideo = TrainingVideo::where('isActive', 1)session()->get();
+            $getVideo = TrainingVideo::where('isActive', 1)->get();
             $Count = TrainingVideo::where('isActive', 1)->count();
             return response()->json([
                 'recordList' => $getVideo,

@@ -18,10 +18,10 @@ class HelpSupportQuestionController extends Controller
 
             $helpSupportQuestion = DB::Table('help_support_quations')
                 ->where('helpSupportId', '=', $req->helpSupportId)
-                session()->get();
+                ->get();
             if ($helpSupportQuestion && count($helpSupportQuestion) > 0) {
                 foreach ($helpSupportQuestion as $support) {
-                    $subCategory = DB::table('help_support_quation_answers')->where('helpSupportQuationId', '=', $support->id)session()->get();
+                    $subCategory = DB::table('help_support_quation_answers')->where('helpSupportQuationId', '=', $support->id)->get();
                     if ($subCategory && count($subCategory) > 0) {
                         $support->isSubCategory = true;
                     } else {
@@ -47,7 +47,7 @@ class HelpSupportQuestionController extends Controller
         try {
             $helpSupportSubSubCategory = DB::table('help_support_quation_answers')
                 ->where('helpSupportQuationId', $req->helpSupportQuationId)
-                session()->get();
+                ->get();
             return response()->json([
                 'recordList' => $helpSupportSubSubCategory,
                 'status' => 200,
