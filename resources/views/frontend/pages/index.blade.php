@@ -4,7 +4,7 @@
 @php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
-session()->get();
+->get();
 
 
 $token = session()->get('token');
